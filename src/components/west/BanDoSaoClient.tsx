@@ -31,6 +31,7 @@ import {
   FoldedMapCard,
   WaxSealStamp,
 } from '@/components/west/WestChartPrimitives';
+import { ShareCard9x16Button } from '@/components/share/ShareCard9x16';
 
 const NATAL_HISTORY_KEY = 'tcc_natal_history_v1';
 const NATAL_HISTORY_EVENT = 'tcc-natal-history-change';
@@ -323,7 +324,7 @@ export function BanDoSaoClient({ places }: { places: readonly PlaceEntry[] }) {
     });
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/phuong-tay/ban-do-sao?${qs}`
+        `${window.location.origin}/chia-se/ban-do-sao?${qs}`
       );
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -544,7 +545,7 @@ export function BanDoSaoClient({ places }: { places: readonly PlaceEntry[] }) {
               ) : null}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleCopyShare}
@@ -557,6 +558,43 @@ export function BanDoSaoClient({ places }: { places: readonly PlaceEntry[] }) {
                 )}
                 <span>{copied ? 'Đã chép liên kết' : 'Chia sẻ bản đồ sao'}</span>
               </button>
+              <ShareCard9x16Button
+                realm="west"
+                badge="NATAL CHART"
+                headline={`Mặt Trời ${ZODIAC_SIGN_NAMES_VI[sunPlacement.sign]} · Mặt Trăng ${ZODIAC_SIGN_NAMES_VI[moonPlacement.sign]}`}
+                subtitle={
+                  chart.ascendant
+                    ? `Cung Mọc ${ZODIAC_SIGN_NAMES_VI[chart.ascendant.sign]}`
+                    : 'Bản Đồ Tinh Cầu Phương Tây'
+                }
+                highlights={[
+                  {
+                    label: 'Mặt Trời (Sun)',
+                    value: ZODIAC_SIGN_NAMES_VI[sunPlacement.sign],
+                  },
+                  {
+                    label: 'Mặt Trăng (Moon)',
+                    value: ZODIAC_SIGN_NAMES_VI[moonPlacement.sign],
+                  },
+                  {
+                    label: 'Cung Mọc (Rising)',
+                    value: chart.ascendant
+                      ? ZODIAC_SIGN_NAMES_VI[chart.ascendant.sign]
+                      : 'Ẩn (thiếu giờ/nơi sinh)',
+                  },
+                  {
+                    label: 'Hệ Nhà',
+                    value: chart.houseSystem ?? '—',
+                  },
+                ]}
+                sharePath={`/chia-se/ban-do-sao?${serializeBirthSearchParams({
+                  date: activeBirthInput.date,
+                  calendar: 'solar',
+                  time: activeBirthInput.time,
+                  placeId: placeSel.mode === 'preset' ? placeSel.placeId : undefined,
+                })}`}
+                fileName="ban-do-sao-9x16.png"
+              />
               <WaxSealStamp topText="NATAL" bottomText="CHART" />
             </div>
           </div>

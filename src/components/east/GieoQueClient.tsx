@@ -18,6 +18,7 @@ import {
   CinnabarSealStamp,
   HexagramLinesSvg,
 } from '@/components/east/EastScrollPrimitives';
+import { ShareCard9x16Button } from '@/components/share/ShareCard9x16';
 
 const HISTORY_STORAGE_KEY = 'tcc_gieo_que_history_v1';
 const HISTORY_EVENT_NAME = 'tcc-gieo-que-history-change';
@@ -290,7 +291,7 @@ export function GieoQueClient({
     if (!evaluatedResult || typeof window === 'undefined') {
       return;
     }
-    const url = `${window.location.origin}/phuong-dong/gieo-que?q=${evaluatedResult.code}`;
+    const url = `${window.location.origin}/chia-se/gieo-que?q=${evaluatedResult.code}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -449,7 +450,7 @@ export function GieoQueClient({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-3">
+              <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={handleCopyShareLink}
@@ -462,10 +463,33 @@ export function GieoQueClient({
                   )}
                   <span>
                     {copied
-                      ? 'Đã chép liên kết ?q='
+                      ? 'Đã chép liên kết chia sẻ'
                       : `Chia sẻ (?q=${evaluatedResult.code})`}
                   </span>
                 </button>
+
+                <ShareCard9x16Button
+                  realm="east"
+                  badge={`QUẺ ${evaluatedResult.primaryNumber}`}
+                  headline={primarySlice.fullName}
+                  subtitle={primarySlice.theme}
+                  highlights={[
+                    { label: 'Thượng quái', value: primarySlice.upperTrigramLabel },
+                    { label: 'Hạ quái', value: primarySlice.lowerTrigramLabel },
+                    {
+                      label: 'Quẻ Hỗ',
+                      value: `Quẻ ${nuclearSlice.number} (${nuclearSlice.shortName})`,
+                    },
+                    {
+                      label: 'Quẻ Biến',
+                      value: changedSlice
+                        ? `Quẻ ${changedSlice.number} (${changedSlice.shortName})`
+                        : 'Quẻ Tĩnh',
+                    },
+                  ]}
+                  sharePath={`/chia-se/gieo-que?q=${evaluatedResult.code}`}
+                  fileName={`que-${evaluatedResult.primaryNumber}-${evaluatedResult.code}.png`}
+                />
 
                 <CinnabarSealStamp label="CHU DỊCH" subLabel="QUẺ ẤN" />
               </div>

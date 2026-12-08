@@ -86,3 +86,11 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 3. **Tạm hoãn `natal-reference.json`**:
    - Theo chỉ đạo của người dùng ngày `2026-12-08`, giữ `signs-12.json` và `compatibility-west.json` ở trạng thái `draft`, và sẽ bổ sung kiểm tra đối chiếu với `natal-reference.json` (hành tinh lệch `< 0,1°`, Ascendant lệch `< 0,5°`) trước khi phát hành chính thức.
+
+## Giai đoạn 6: Chia sẻ và quyền riêng tư
+
+1. **Tải font TTF từ Google Fonts vào `src/assets/fonts/`**:
+   - Được người dùng cho phép tải trực tiếp từ kho chính thức `github.com/google/fonts`. `BeVietnamPro-Regular.ttf` (`132 KB`) và `BeVietnamPro-Bold.ttf` (`140 KB`) là font tĩnh (static TTF) hỗ trợ đầy đủ tiếng Việt, tổng dung lượng `272 KB` (dưới ngưỡng `500 KB` của `ImageResponse` Satori), nên được dùng trực tiếp trong `src/app/og/route.tsx`.
+
+2. **Điều hướng phía client tại `/chia-se/[tool]`**:
+   - `src/app/chia-se/[tool]/page.tsx` giữ nguyên cấu trúc Server Component trả đầy đủ thẻ Open Graph (`og:url` trỏ URL chia sẻ, `canonical` trỏ trang công cụ, `robots: { index: false, follow: false }`). Điều hướng sang công cụ đích chỉ chạy sau khi mount phía client qua `router.replace`, kèm thẻ `<a>` dự phòng cho môi trường tắt JavaScript (tuyệt đối không dùng HTTP redirect hay `meta refresh` để crawler mạng xã hội đọc trọn preview).

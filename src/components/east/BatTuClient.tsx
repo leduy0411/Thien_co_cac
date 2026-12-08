@@ -22,6 +22,7 @@ import {
   CinnabarSealStamp,
   NGU_HANH_LABELS,
 } from '@/components/east/EastScrollPrimitives';
+import { ShareCard9x16Button } from '@/components/share/ShareCard9x16';
 
 const BATTU_HISTORY_KEY = 'tcc_battu_history_v1';
 const BATTU_HISTORY_EVENT = 'tcc-battu-history-change';
@@ -232,7 +233,7 @@ export function BatTuClient() {
     });
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/phuong-dong/bat-tu?${qs}`
+        `${window.location.origin}/chia-se/bat-tu?${qs}`
       );
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -467,7 +468,7 @@ export function BatTuClient() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleCopyShareUrl}
@@ -478,8 +479,31 @@ export function BatTuClient() {
                 ) : (
                   <Copy className="w-4 h-4 text-metal" aria-hidden="true" />
                 )}
-                <span>{copied ? 'Đã chép link Bát Tự' : 'Sao chép liên kết'}</span>
+                <span>{copied ? 'Đã chép link chia sẻ' : 'Sao chép liên kết'}</span>
               </button>
+              <ShareCard9x16Button
+                realm="east"
+                badge="BÁT TỰ TỨ TRỤ"
+                headline={`Nhật Chủ ${chart.dayPillar.name}`}
+                subtitle={`${NGU_HANH_LABELS[chart.dayPillar.canElement]} · Tiết ${chart.activeSolarTerm.name}`}
+                highlights={[
+                  { label: 'Trụ Năm', value: chart.yearPillar.name },
+                  { label: 'Trụ Tháng', value: chart.monthPillar.name },
+                  { label: 'Trụ Ngày', value: chart.dayPillar.name },
+                  {
+                    label: 'Trụ Giờ',
+                    value: chart.hourPillar ? chart.hourPillar.name : 'Chưa rõ giờ',
+                  },
+                ]}
+                sharePath={`/chia-se/bat-tu?${serializeBirthSearchParams({
+                  date: activeInput.date,
+                  calendar: activeInput.calendar,
+                  isLeapMonth: activeInput.isLeapMonth,
+                  time: activeInput.time,
+                  tzOffsetMinutes: activeInput.tzOffsetMinutes,
+                })}`}
+                fileName="bat-tu-tu-tru.png"
+              />
               <CinnabarSealStamp label="TỨ TRỤ" subLabel="MỆNH CỤC" />
             </div>
           </div>

@@ -31,6 +31,7 @@ import {
   serializeBirthSearchParams,
 } from '@/lib/params';
 import { CinnabarSealStamp } from '@/components/east/EastScrollPrimitives';
+import { ShareCard9x16Button } from '@/components/share/ShareCard9x16';
 
 const TUVI_HISTORY_KEY = 'tcc_tuvi_history_v1';
 const TUVI_HISTORY_EVENT = 'tcc-tuvi-history-change';
@@ -333,7 +334,7 @@ export function TuViClient() {
     });
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/phuong-dong/tu-vi?${qs}`
+        `${window.location.origin}/chia-se/tu-vi?${qs}`
       );
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -754,19 +755,48 @@ export function TuViClient() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <button
-                  type="button"
-                  onClick={handleCopyShareUrl}
-                  className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/55 bg-bg text-surface-text cursor-pointer"
-                >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5 text-metal" aria-hidden="true" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 text-metal" aria-hidden="true" />
-                  )}
-                  <span>{copied ? 'Đã chép link' : 'Chia sẻ lá số'}</span>
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyShareUrl}
+                    className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/55 bg-bg text-surface-text cursor-pointer"
+                  >
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5 text-metal" aria-hidden="true" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 text-metal" aria-hidden="true" />
+                    )}
+                    <span>{copied ? 'Đã chép link' : 'Chia sẻ lá số'}</span>
+                  </button>
+                  <ShareCard9x16Button
+                    realm="east"
+                    badge={chart.cucName.toUpperCase()}
+                    headline={`${chart.lunarDay.yearPillar.name} · ${chart.menhElementName}`}
+                    subtitle={`${chart.gender === 'nam' ? 'Nam Mệnh' : 'Nữ Mệnh'} · Đại Hạn ${chart.direction === 'thuan' ? 'Thuận' : 'Nghịch'}`}
+                    highlights={[
+                      {
+                        label: 'Cung Mệnh',
+                        value: `${chart.palaces[chart.menhChiIndex].chiName} (${chart.palaces[chart.menhChiIndex].majorStars[0]?.name ?? 'Vô Chính Diệu'})`,
+                      },
+                      {
+                        label: 'Cung Thân',
+                        value: chart.palaces[chart.thanChiIndex].chiName,
+                      },
+                      { label: 'Bản Mệnh', value: chart.menhElementName },
+                      { label: 'Cục', value: chart.cucName },
+                    ]}
+                    sharePath={`/chia-se/tu-vi?${serializeBirthSearchParams({
+                      date: activeInput.date,
+                      calendar: activeInput.calendar,
+                      isLeapMonth: activeInput.isLeapMonth,
+                      time: activeInput.time,
+                      gender: activeInput.gender,
+                      tzOffsetMinutes: activeInput.tzOffsetMinutes,
+                    })}`}
+                    fileName="la-so-tu-vi.png"
+                  />
+                </div>
                 <span className="text-[11px] text-text-muted">
                   Bấm vào cung để nối Tam Hợp · Bấm vào sao xem chi tiết
                 </span>

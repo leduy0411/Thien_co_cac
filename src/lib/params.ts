@@ -32,7 +32,16 @@ export const shareToolParamSchema = z.enum(ALLOWED_SHARE_TOOLS, {
 export const dateParamSchema = z
   .string({ message: 'Vui lòng cung cấp ngày (d) theo định dạng YYYY-MM-DD.' })
   .max(10, 'Tham số ngày (d) vượt quá độ dài cho phép.')
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Tham số ngày (d) phải có định dạng YYYY-MM-DD.');
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Tham số ngày (d) phải có định dạng YYYY-MM-DD.')
+  .refine(
+    (val) => {
+      const y = Number.parseInt(val.slice(0, 4), 10);
+      const m = Number.parseInt(val.slice(5, 7), 10);
+      const d = Number.parseInt(val.slice(8, 10), 10);
+      return y >= 1900 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31;
+    },
+    { message: 'Ngày (d) phải nằm trong phạm vi năm 1900–2100.' }
+  );
 
 export const calendarParamSchema = z
   .enum(['s', 'l'], {
