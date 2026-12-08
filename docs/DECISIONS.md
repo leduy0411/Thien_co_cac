@@ -94,3 +94,10 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 2. **Điều hướng phía client tại `/chia-se/[tool]`**:
    - `src/app/chia-se/[tool]/page.tsx` giữ nguyên cấu trúc Server Component trả đầy đủ thẻ Open Graph (`og:url` trỏ URL chia sẻ, `canonical` trỏ trang công cụ, `robots: { index: false, follow: false }`). Điều hướng sang công cụ đích chỉ chạy sau khi mount phía client qua `router.replace`, kèm thẻ `<a>` dự phòng cho môi trường tắt JavaScript (tuyệt đối không dùng HTTP redirect hay `meta refresh` để crawler mạng xã hội đọc trọn preview).
+
+## Giai đoạn 7: Nội dung và SEO
+
+1. **Công bố đợt đầu đúng theo đặc tả Giai đoạn 7**:
+   - Đã chuyển `contentStatus` sang `'published'` cho **12 con giáp** (`zodiac-12.json`), **64 quẻ Kinh Dịch** (`hexagrams-64.json`), **14 chính tinh** (`stars-14.json`) và **12 cung hoàng đạo** (`signs-12.json`) để `generateStaticParams()` và `sitemap.ts` sinh tĩnh trọn vẹn `116` trang công khai (`14` trang tĩnh/công cụ + `102` trang chi tiết).
+   - Hai nhóm trang cặp (`compatibility-east.json` — `78` cặp hợp tuổi và `compatibility-west.json` — `78` cặp hợp cung) giữ ở `'draft'` (`noindex`, không vào `sitemap.xml`) cho đến khi bổ sung nội dung chuyên sâu riêng biệt cho từng cặp.
+   - Bổ sung JSON-LD (`WebApplication`, `BreadcrumbList`, `FAQPage`), liên kết chéo và mục Hỏi Đáp + ứng dụng để mỗi trang chi tiết đạt khung nội dung tối thiểu ~300 chữ.

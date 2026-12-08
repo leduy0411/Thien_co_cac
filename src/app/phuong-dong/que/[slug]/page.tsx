@@ -11,6 +11,8 @@ import {
   CinnabarSealStamp,
   HexagramLinesSvg,
 } from '@/components/east/EastScrollPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from '@/lib/seo';
 
 export function generateStaticParams(): Array<{ slug: string }> {
   return getPublishedHexagramParams();
@@ -57,8 +59,35 @@ export default async function QueDetailPage({
   const prevHex = getHexagramByNumber(hex.number === 1 ? 64 : hex.number - 1);
   const nextHex = getHexagramByNumber(hex.number === 64 ? 1 : hex.number + 1);
 
+  const faqs = [
+    {
+      question: `Quẻ ${hex.number} ${hex.fullName} được cấu thành từ hai quái nào?`,
+      answer: `Quẻ ${hex.fullName} có Thượng Quái (3 hào trên) là ${hex.upperTrigramLabel} và Hạ Quái (3 hào dưới) là ${hex.lowerTrigramLabel}, mang thông điệp trọng tâm "${hex.theme}".`,
+    },
+    {
+      question: `Quẻ Hỗ của quẻ ${hex.fullName} là quẻ nào?`,
+      answer: nuclearHex
+        ? `Khi lấy hào 2–4 làm hạ quái và hào 3–5 làm thượng quái, Quẻ Hỗ nội tại của ${hex.fullName} là Quẻ ${nuclearHex.number} (${nuclearHex.fullName}), phản ánh diễn biến tiềm ẩn bên trong sự việc.`
+        : `Quẻ Hỗ được lập từ bốn hào giữa (hào 2 đến hào 5) của quẻ chủ.`,
+    },
+    {
+      question: `Làm sao mở quẻ ${hex.fullName} trên bàn gieo đồng tiền?`,
+      answer: `Bạn có thể truy cập công cụ Gieo Quẻ với mã tĩnh ?q=${hex.staticCode} (hào 1 ở đầu chuỗi) hoặc tự tay gieo ba đồng tiền cổ để kiểm tra có hào động 6 hay 9 hay không.`,
+    },
+  ];
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Phương Đông', path: '/phuong-dong' },
+    { name: 'Gieo Quẻ', path: '/phuong-dong/gieo-que' },
+    { name: `Quẻ ${hex.number} · ${hex.fullName}`, path: `/phuong-dong/que/${hex.slug}` },
+  ]);
+  const faqJsonLd = buildFaqPageJsonLd(faqs);
+
   return (
     <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <nav aria-label="Đường dẫn" className="text-xs text-text-muted flex items-center gap-2">
         <Link href="/phuong-dong" className="hover:text-surface-text underline">
           Sảnh Phương Đông
@@ -163,6 +192,44 @@ export default async function QueDetailPage({
           </div>
         </div>
       </AntiqueScrollCard>
+
+      <section className="rounded border border-metal/40 bg-bg-elevated p-5 sm:p-6 space-y-4">
+        <h2 className="font-heading text-2xl font-bold text-surface-text">
+          Phương Pháp Đọc Quẻ {hex.fullName} Trong Chu Dịch
+        </h2>
+        <p className="text-sm text-text-muted leading-relaxed">
+          Trong phép bốc dịch bằng ba đồng tiền cổ, mỗi quẻ gồm sáu hào xếp từ dưới lên trên
+          (Sơ hào đến Thượng hào). Khi quẻ {hex.fullName} xuất hiện ở dạng tĩnh (mã{' '}
+          <code>{hex.staticCode}</code>), trọng tâm luận giải nằm ở tượng quái{' '}
+          {hex.upperTrigramLabel} trên {hex.lowerTrigramLabel} cùng nội dung{' '}
+          {nuclearHex ? (
+            <Link href={`/phuong-dong/que/${nuclearHex.slug}`} className="text-metal underline">
+              Quẻ Hỗ {nuclearHex.fullName}
+            </Link>
+          ) : (
+            'Quẻ Hỗ'
+          )}
+          . Nếu có hào động (giá trị 6 hoặc 9), bạn hãy xem thêm Quẻ Biến tại{' '}
+          <Link href="/phuong-dong/gieo-que" className="text-metal underline">
+            Bàn Gieo Quẻ Kinh Dịch
+          </Link>{' '}
+          để nắm bắt xu hướng chuyển hóa của hoàn cảnh.
+        </p>
+
+        <div className="space-y-3 pt-2 border-t border-metal/25">
+          <h3 className="font-heading text-lg font-bold text-metal">
+            Hỏi Đáp Nhanh Về Quẻ {hex.number}
+          </h3>
+          {faqs.map((faq) => (
+            <div key={faq.question} className="space-y-1">
+              <h4 className="text-sm font-semibold text-surface-text">{faq.question}</h4>
+              <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Điều hướng quẻ liền kề */}
       <div className="flex flex-wrap items-center justify-between gap-3">

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getAllPlaces } from '@/lib/west-data';
 import { HopDoiClient } from '@/components/west/HopDoiClient';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Hợp Đôi Bản Đồ Sao (Synastry Aspects)',
@@ -16,6 +18,21 @@ export default function HopDoiPage() {
 
   return (
     <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <JsonLd
+        data={buildWebApplicationJsonLd({
+          name: 'Hợp Đôi Bản Đồ Sao (Synastry) — Thiên Cơ Các',
+          description:
+            'Đối chiếu góc chiếu giao thoa giữa hai bản đồ sao cá nhân.',
+          path: '/phuong-tay/hop-doi',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Phương Tây', path: '/phuong-tay' },
+          { name: 'Hợp Đôi', path: '/phuong-tay/hop-doi' },
+        ])}
+      />
       <header className="space-y-2 border-b border-metal/35 pb-5">
         <p className="font-ritual text-xs uppercase tracking-[0.22em] text-metal">
           SYNASTRY CHART · COMPATIBILITY

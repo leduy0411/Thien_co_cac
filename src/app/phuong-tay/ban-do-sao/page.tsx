@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getAllPlaces } from '@/lib/west-data';
 import { BanDoSaoClient } from '@/components/west/BanDoSaoClient';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Lập Bản Đồ Sao Cá Nhân (Natal Chart & Big 3)',
@@ -17,6 +19,21 @@ export default function BanDoSaoPage() {
 
   return (
     <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <JsonLd
+        data={buildWebApplicationJsonLd({
+          name: 'Lập Bản Đồ Sao Cá Nhân (Natal Chart) — Thiên Cơ Các',
+          description:
+            'Tính 10 thiên thể, Cung Mọc, Thiên Đỉnh và 12 Nhà chuẩn múi giờ DST.',
+          path: '/phuong-tay/ban-do-sao',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Phương Tây', path: '/phuong-tay' },
+          { name: 'Bản Đồ Sao', path: '/phuong-tay/ban-do-sao' },
+        ])}
+      />
       <header className="space-y-2 border-b border-metal/35 pb-5">
         <p className="font-ritual text-xs uppercase tracking-[0.22em] text-metal">
           NATAL ASTROLOGIA · BIG 3

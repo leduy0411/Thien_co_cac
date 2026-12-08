@@ -7,13 +7,13 @@ import {
 } from '@/lib/engines/tu-vi-engine';
 
 describe('Engine Tử Vi Đẩu Số & 14 Chính Tinh (tu-vi-engine.ts)', () => {
-  it('stars-14.json đủ 14 chính tinh không trùng id/slug và đặt contentStatus = draft', () => {
+  it('stars-14.json đủ 14 chính tinh không trùng id/slug và đặt contentStatus = published', () => {
     const stars = getAllStars14();
     expect(stars).toHaveLength(14);
     const ids = new Set(stars.map((s) => s.id));
     expect(ids.size).toBe(14);
     for (const s of stars) {
-      expect(s.contentStatus).toBe('draft');
+      expect(s.contentStatus).toBe('published');
     }
   });
 

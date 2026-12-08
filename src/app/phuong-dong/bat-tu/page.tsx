@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { BatTuClient } from '@/components/east/BatTuClient';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Lập Lá Số Bát Tự Tứ Trụ Theo 12 Tiết Khí',
@@ -14,6 +16,21 @@ export const metadata: Metadata = {
 export default function BatTuPage() {
   return (
     <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <JsonLd
+        data={buildWebApplicationJsonLd({
+          name: 'Lập Lá Số Bát Tự Tứ Trụ — Thiên Cơ Các',
+          description:
+            'Tính Tứ Trụ chuẩn Lập Xuân & 12 Tiết Khí, cân bằng Ngũ Hành và Giờ Dạ Tý.',
+          path: '/phuong-dong/bat-tu',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Phương Đông', path: '/phuong-dong' },
+          { name: 'Bát Tự', path: '/phuong-dong/bat-tu' },
+        ])}
+      />
       <header className="space-y-2 border-b border-metal/35 pb-5">
         <p className="text-xs uppercase tracking-widest text-metal font-medium">
           Tứ Trụ Mệnh Lý · Chuẩn Tiết Khí

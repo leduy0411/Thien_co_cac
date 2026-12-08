@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { LichThienVanClient } from '@/components/west/LichThienVanClient';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Lịch Thiên Văn — Pha Trăng & Hành Tinh Nghịch Hành',
@@ -13,6 +15,21 @@ export const metadata: Metadata = {
 export default function LichThienVanPage() {
   return (
     <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <JsonLd
+        data={buildWebApplicationJsonLd({
+          name: 'Lịch Thiên Văn & Nghịch Hành — Thiên Cơ Các',
+          description:
+            'Theo dõi các pha Trăng Sóc – Vọng và trạng thái nghịch hành các hành tinh.',
+          path: '/phuong-tay/lich-thien-van',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Phương Tây', path: '/phuong-tay' },
+          { name: 'Lịch Thiên Văn', path: '/phuong-tay/lich-thien-van' },
+        ])}
+      />
       <header className="space-y-2 border-b border-metal/35 pb-5">
         <p className="font-ritual text-xs uppercase tracking-[0.22em] text-metal">
           EPHEMERIS · LUNAR CYCLES

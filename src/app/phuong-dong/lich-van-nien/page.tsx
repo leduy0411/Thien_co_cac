@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { LichVanNienClient } from '@/components/east/LichVanNienClient';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Lịch Vạn Niên Âm – Dương Việt Nam (UTC+7)',
@@ -14,6 +16,21 @@ export const metadata: Metadata = {
 export default function LichVanNienPage() {
   return (
     <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <JsonLd
+        data={buildWebApplicationJsonLd({
+          name: 'Lịch Vạn Niên Âm – Dương (UTC+7) — Thiên Cơ Các',
+          description:
+            'Đối chiếu lịch Âm – Dương Hồ Ngọc Đức, Can Chi ngày giờ, Tiết Khí và Giờ Hoàng Đạo.',
+          path: '/phuong-dong/lich-van-nien',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Phương Đông', path: '/phuong-dong' },
+          { name: 'Lịch Vạn Niên', path: '/phuong-dong/lich-van-nien' },
+        ])}
+      />
       <header className="space-y-2 border-b border-metal/35 pb-5">
         <p className="text-xs uppercase tracking-widest text-metal font-medium">
           Đông Phương Lịch Pháp · UTC+7

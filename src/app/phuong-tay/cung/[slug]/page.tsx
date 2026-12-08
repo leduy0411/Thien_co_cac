@@ -17,6 +17,8 @@ import {
   WEST_MODALITY_LABELS,
   WaxSealStamp,
 } from '@/components/west/WestChartPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from '@/lib/seo';
 
 export function generateStaticParams(): Array<{ slug: string }> {
   return getPublishedSignParams();
@@ -59,8 +61,32 @@ export default async function CungDetailPage({
   const trineB = allSigns[(sign.index + 8) % 12];
   const opposite = allSigns[(sign.index + 6) % 12];
 
+  const faqs = [
+    {
+      question: `Cung ${sign.nameVi} (${sign.nameLatin}) thuộc nguyên tố và phẩm chất nào?`,
+      answer: `${sign.nameVi} từ ${sign.degreeStart}° đến ${sign.degreeEnd}° Hoàng Đạo (${sign.dateRangeLabel}), thuộc ${WEST_ELEMENT_LABELS[sign.element]}, phẩm chất ${WEST_MODALITY_LABELS[sign.modality]} và do ${PLANET_NAMES_VI[sign.rulerPlanetId]} chủ quản.`,
+    },
+    {
+      question: `Cung ${sign.nameVi} tạo góc Tam Hợp (120°) và Đối Xung (180°) với cung nào?`,
+      answer: `Trên vòng tròn 12 cung Hoàng Đạo, ${sign.nameVi} cùng nguyên tố Tam Hợp với ${trineA.nameVi} và ${trineB.nameVi}; đồng thời nằm ở trục Đối Xung bổ trợ với ${opposite.nameVi}.`,
+    },
+    {
+      question: `Làm sao biết Mặt Trăng hoặc Cung Mọc của tôi có thuộc ${sign.nameVi} không?`,
+      answer: `Cung Mặt Trời chỉ dựa vào ngày sinh, còn Mặt Trăng và Cung Mọc (Rising) đòi hỏi giờ sinh và tọa độ nơi sinh chính xác để lập Bản Đồ Sao Cá Nhân.`,
+    },
+  ];
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Phương Tây', path: '/phuong-tay' },
+    { name: `Cung ${sign.nameVi}`, path: `/phuong-tay/cung/${sign.slug}` },
+  ]);
+  const faqJsonLd = buildFaqPageJsonLd(faqs);
+
   return (
     <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <nav aria-label="Đường dẫn" className="text-xs text-text-muted flex items-center gap-2">
         <Link href="/phuong-tay" className="hover:text-surface-text underline">
           Sảnh Phương Tây
@@ -180,6 +206,43 @@ export default async function CungDetailPage({
           </p>
         </div>
       </FoldedMapCard>
+
+      <section className="rounded border border-metal/40 bg-bg-elevated p-5 sm:p-6 space-y-4">
+        <h2 className="font-heading text-2xl font-bold text-surface-text">
+          Vai Trò Của Cung {sign.nameVi} Trong Bản Đồ Sao Cá Nhân
+        </h2>
+        <p className="text-sm text-text-muted leading-relaxed">
+          Bên cạnh Cung Mặt Trời quen thuộc, năng lượng của {sign.nameVi} ({sign.nameLatin}) còn
+          biểu hiện rõ nét khi đóng vai trò là Cung Mặt Trăng (đời sống cảm xúc), Cung Mọc
+          (diện mạo tiếp xúc thế giới) hoặc đỉnh các Nhà trong{' '}
+          <Link href="/phuong-tay/ban-do-sao" className="text-accent-text underline">
+            Bản Đồ Sao Natal Chart
+          </Link>
+          . Bạn cũng có thể đối chiếu tương tác giữa hai bản đồ sao cá nhân tại công cụ{' '}
+          <Link href="/phuong-tay/hop-doi" className="text-accent-text underline">
+            Hợp Đôi Synastry
+          </Link>{' '}
+          hoặc theo dõi chuyển động của {PLANET_NAMES_VI[sign.rulerPlanetId]} trên{' '}
+          <Link href="/phuong-tay/lich-thien-van" className="text-accent-text underline">
+            Lịch Thiên Văn
+          </Link>
+          .
+        </p>
+
+        <div className="space-y-3 pt-2 border-t border-metal/25">
+          <h3 className="font-heading text-lg font-bold text-metal">
+            Câu Hỏi Thường Gặp Về Cung {sign.nameVi}
+          </h3>
+          {faqs.map((faq) => (
+            <div key={faq.question} className="space-y-1">
+              <h4 className="text-sm font-semibold text-surface-text">{faq.question}</h4>
+              <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="rounded border border-metal/35 bg-bg-elevated p-4 space-y-2.5">
         <p className="text-xs uppercase tracking-wider text-metal font-medium">

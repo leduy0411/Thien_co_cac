@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { TuViClient } from '@/components/east/TuViClient';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Lập Lá Số Tử Vi Đẩu Số 12 Cung Việt Nam',
@@ -14,6 +16,21 @@ export const metadata: Metadata = {
 export default function TuViPage() {
   return (
     <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      <JsonLd
+        data={buildWebApplicationJsonLd({
+          name: 'Lập Lá Số Tử Vi Đẩu Số — Thiên Cơ Các',
+          description:
+            'An 12 cung Thiên Bàn, 14 chính tinh, phụ tinh, Đại Hạn, Tuần, Triệt và Tứ Hóa.',
+          path: '/phuong-dong/tu-vi',
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Phương Đông', path: '/phuong-dong' },
+          { name: 'Tử Vi', path: '/phuong-dong/tu-vi' },
+        ])}
+      />
       <header className="space-y-2 border-b border-metal/35 pb-5">
         <p className="text-xs uppercase tracking-widest text-metal font-medium">
           Tử Vi Đẩu Số · Thập Nhị Cung

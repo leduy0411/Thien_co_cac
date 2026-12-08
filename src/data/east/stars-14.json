@@ -11,7 +11,7 @@
     "strengths": "Bản lĩnh vững vàng trước biến động, có uy tín tự nhiên, biết lắng nghe người hiền tài và dung hòa nhiều luồng ý kiến.",
     "caution": "Khi thiếu sao phụ trợ dễ trở nên cô độc hoặc giữ tiêu chuẩn quá cao khiến người cộng tác khó theo kịp.",
     "palaceRole": "Đóng tại cung Mệnh hay Quan Lộc thường thiên về quản trị, hoạch định chiến lược hoặc giữ vị trí trung tâm điều phối.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thien-co",
@@ -25,7 +25,7 @@
     "strengths": "Sáng tạo phương án mới, nhìn thấy liên kết ẩn giữa các sự kiện, khéo tính toán từng bước và ham học hỏi.",
     "caution": "Dễ suy nghĩ nhiều dẫn đến phân tâm hoặc thay đổi kế hoạch quá nhanh trước khi kịp thử nghiệm đủ sâu.",
     "palaceRole": "Phát huy mạnh trong nghiên cứu, kỹ thuật, tư vấn, giáo dục và các công việc đòi hỏi tư duy hệ thống.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thai-duong",
@@ -39,7 +39,7 @@
     "strengths": "Nhiệt huyết lan tỏa, nhìn xa trông rộng, hành xử công khai rõ ràng và tạo được lòng tin nơi cộng đồng.",
     "caution": "Khi ở cung ban đêm (Hãm địa) dễ phải gánh vác nhiều việc thầm lặng hoặc hao tâm vì kỳ vọng quá lớn.",
     "palaceRole": "Thích hợp với các vai trò truyền đạt tri thức, đối ngoại, điều hành công vụ và xây dựng thương hiệu cá nhân.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "vu-khuc",
@@ -53,7 +53,7 @@
     "strengths": "Làm việc dứt khoát, chịu áp lực tốt, giỏi quản lý ngân sách, tài sản và giữ lời hứa bằng hành động cụ thể.",
     "caution": "Nét cứng cỏi đôi lúc tạo cảm giác khô khan hoặc thiếu kiên nhẫn với những khía cạnh cảm xúc tế vi.",
     "palaceRole": "Nổi trội ở cung Tài Bạch và Quan Lộc trong lĩnh vực tài chính, kỹ nghệ, sản xuất và quản trị vận hành.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thien-dong",
@@ -67,7 +67,7 @@
     "strengths": "Dễ gần, giàu lòng trắc ẩn, có khả năng kết nối mọi người trong bầu không khí nhẹ nhàng và không chuộng tranh đoạt.",
     "caution": "Dễ thiếu động lực bứt phá trong môi trường quá êm đềm, cần mục tiêu cụ thể để không trì hoãn.",
     "palaceRole": "Rất đẹp khi đóng cung Phúc Đức, Thiên Di hoặc gắn với văn hóa, ẩm thực, nghệ thuật và chăm sóc con người.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "liem-trinh",
@@ -81,7 +81,7 @@
     "strengths": "Giữ liêm sỉ, có khí phách bảo vệ lẽ phải, thẩm mỹ sắc sảo và sức hút giao tế đặc biệt.",
     "caution": "Khi gặp sát tinh dễ trở nên cố chấp hoặc tự tạo áp lực tinh thần nặng nề vì cầu toàn.",
     "palaceRole": "Hợp với pháp chế, kiểm tra chất lượng, đối ngoại cấp cao, thiết kế mỹ thuật và quản trị nhân sự.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thien-phu",
@@ -95,7 +95,7 @@
     "strengths": "Chín chắn, chu toàn hậu phương, giỏi quản trị nguồn lực hiện có và ít bị cuốn theo rủi ro nhất thời.",
     "caution": "Đôi khi quá thận trọng khiến bỏ lỡ cơ hội đổi mới nhanh hoặc ngại bước ra khỏi vùng an toàn.",
     "palaceRole": "Đóng tại Điền Trạch, Tài Bạch hoặc Mệnh đều trợ lực mạnh cho sự ổn định gia đạo và nền tảng vật chất.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thai-am",
@@ -109,7 +109,7 @@
     "strengths": "Ôn nhu, chu đáo, có năng khiếu thẩm mỹ, ghi nhớ chi tiết tốt và kiên trì bồi đắp từng ngày.",
     "caution": "Dễ nhạy cảm trước lời nhận xét hoặc suy tư quá lâu về những chuyện đã qua, đặc biệt khi lạc hãm.",
     "palaceRole": "Tỏa sáng ở cung ban đêm (Tuất, Hợi, Tý), phù hợp bất động sản, văn học, tâm lý và tài chính tích lũy.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "tham-lang",
@@ -123,7 +123,7 @@
     "strengths": "Khéo léo ứng xử, đa tài nhiều sở thích, nhanh bắt nhịp xu hướng mới và biết cách tạo không khí sinh động.",
     "caution": "Ham muốn mở rộng quá nhiều hướng cùng lúc dễ làm phân tán tâm trí nếu thiếu kỷ luật rèn giũa.",
     "palaceRole": "Thuận lợi trong ngoại giao, thương mại, giải trí, sáng tạo nội dung và các ngành dịch vụ cao cấp.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "cu-mon",
@@ -137,7 +137,7 @@
     "strengths": "Lập luận chặt chẽ, giỏi giảng giải, thẩm định thông tin kỹ lưỡng và có sức thuyết phục bằng lý lẽ.",
     "caution": "Lời nói thẳng quá dễ gây hiểu lầm thị phi nếu thiếu sự mềm mỏng và tinh thần lắng nghe.",
     "palaceRole": "Đắc lực cho sư phạm, luật pháp, nghiên cứu, viết lách, truyền thông chuyên sâu và thương thuyết.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thien-tuong",
@@ -151,7 +151,7 @@
     "strengths": "Đáng tin cậy, ăn mặc và cư xử chừng mực, giỏi làm cầu nối trung gian hòa giải giữa các bên.",
     "caution": "Dễ chịu ảnh hưởng bởi hoàn cảnh xung quanh (cặp sao giáp cung) và đôi khi thiếu độ bứt phá cá nhân.",
     "palaceRole": "Phù hợp vị trí quản lý điều phối, hành chính, ngoại giao, tư vấn và bảo trợ cộng đồng.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "thien-luong",
@@ -165,7 +165,7 @@
     "strengths": "Sống có nguyên tắc nhân văn, biết chia sẻ kinh nghiệm, điềm tĩnh nâng đỡ người yếu thế và ít màng tư lợi.",
     "caution": "Đôi lúc dễ mang tâm thế dạy bảo hoặc lo lắng bao đồng thay phần việc của người khác.",
     "palaceRole": "Rất hợp với y học, giáo dục, công tác thiện nguyện, thanh tra giám sát và cố vấn lâu năm.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "that-sat",
@@ -179,7 +179,7 @@
     "strengths": "Dũng cảm nhận việc khó, tự lập từ sớm, trung thực thẳng thắn và xoay chuyển tình thế nhanh trong khủng hoảng.",
     "caution": "Khí chất quá mạnh dễ dẫn đến vội vàng hoặc tạo cảm giác căng thẳng cho những người xung quanh.",
     "palaceRole": "Phát huy tốt ở môi trường cần khai phá thị trường, kỹ thuật chuyên sâu, quản trị khủng hoảng và kỷ luật cao.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   },
   {
     "id": "pha-quan",
@@ -193,6 +193,6 @@
     "strengths": "Dám thay đổi, nhìn ra hướng đi khác biệt, xông xáo dựng nghiệp từ con số không và giàu năng lượng cải tiến.",
     "caution": "Dễ thay đổi quá sớm trước khi công trình cũ kịp ổn định, dẫn tới hao tổn công sức nếu thiếu kế hoạch giữ thành quả.",
     "palaceRole": "Thích hợp với tái cấu trúc tổ chức, sáng tạo sản phẩm mới, kiến trúc, công nghệ và khởi nghiệp tiên phong.",
-    "contentStatus": "draft"
+    "contentStatus": "published"
   }
 ]

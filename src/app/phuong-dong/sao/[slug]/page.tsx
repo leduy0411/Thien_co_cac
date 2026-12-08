@@ -11,6 +11,8 @@ import {
   CinnabarSealStamp,
   NGU_HANH_LABELS,
 } from '@/components/east/EastScrollPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from '@/lib/seo';
 
 export function generateStaticParams(): Array<{ slug: string }> {
   return getPublishedStarParams();
@@ -60,9 +62,37 @@ export default async function SaoDetailPage({
   }
 
   const allStars = getAllStars14();
+  const sameGroupStars = allStars.filter(
+    (item) => item.group === star.group && item.slug !== star.slug
+  );
+
+  const faqs = [
+    {
+      question: `Sao ${star.name} thuộc chòm nào và Ngũ Hành gì trong Tử Vi?`,
+      answer: `${star.name} thuộc ${GROUP_LABELS[star.group]}, mang bản chất ${NGU_HANH_LABELS[star.element]} (${star.polarity === 'duong' ? 'Dương Tinh' : 'Âm Tinh'}), biểu trưng cho hình tượng "${star.archetype}".`,
+    },
+    {
+      question: `Khi nào sao ${star.name} phát huy mạnh nhất trên lá số Tử Vi?`,
+      answer: `${star.strengths} Ngoài vị trí Miếu/Vượng/Đắc địa, cần xem xét thêm các bộ phụ tinh hội chiếu như Tả – Hữu, Xương – Khúc, Khôi – Việt và ảnh hưởng của Tuần, Triệt hoặc Tứ Hóa.`,
+    },
+    {
+      question: `Làm sao biết sao ${star.name} đóng ở cung nào trên lá số của tôi?`,
+      answer: `Bạn chỉ cần nhập ngày, giờ sinh Âm hoặc Dương lịch tại công cụ Lập Lá Số Tử Vi để an đủ 12 cung Thiên Bàn và xem chính xác vị trí của ${star.name} cùng độ sáng Miếu/Vượng/Đắc/Bình/Hãm.`,
+    },
+  ];
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Phương Đông', path: '/phuong-dong' },
+    { name: 'Tử Vi', path: '/phuong-dong/tu-vi' },
+    { name: `Sao ${star.name}`, path: `/phuong-dong/sao/${star.slug}` },
+  ]);
+  const faqJsonLd = buildFaqPageJsonLd(faqs);
 
   return (
     <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <nav aria-label="Đường dẫn" className="text-xs text-text-muted flex items-center gap-2">
         <Link href="/phuong-dong" className="hover:text-surface-text underline">
           Sảnh Phương Đông
@@ -146,6 +176,49 @@ export default async function SaoDetailPage({
           </div>
         </div>
       </AntiqueScrollCard>
+
+      <section className="rounded border border-metal/40 bg-bg-elevated p-5 sm:p-6 space-y-4">
+        <h2 className="font-heading text-2xl font-bold text-surface-text">
+          Cách Luận Giải Sao {star.name} Trong Tổng Thể Lá Số
+        </h2>
+        <p className="text-sm text-text-muted leading-relaxed">
+          Trong Tử Vi Đẩu Số, không một chính tinh nào đứng tách rời hoàn toàn. Sức mạnh thực
+          tế của sao {star.name} phụ thuộc vào bộ Tam Hợp – Xung Chiếu tại cung an sao, vị trí
+          của Tuần Không, Triệt Lộ, Tứ Hóa (Lộc, Quyền, Khoa, Kỵ) và các sao cùng{' '}
+          {GROUP_LABELS[star.group]} như{' '}
+          {sameGroupStars.slice(0, 3).map((s, i) => (
+            <span key={s.slug}>
+              {i > 0 ? ', ' : ''}
+              <Link href={`/phuong-dong/sao/${s.slug}`} className="text-metal underline">
+                {s.name}
+              </Link>
+            </span>
+          ))}
+          . Bạn có thể lập{' '}
+          <Link href="/phuong-dong/tu-vi" className="text-metal underline">
+            Lá Số Tử Vi
+          </Link>{' '}
+          hoặc đối chiếu thêm{' '}
+          <Link href="/phuong-dong/bat-tu" className="text-metal underline">
+            Bát Tự Tứ Trụ
+          </Link>{' '}
+          để có góc nhìn đa chiều.
+        </p>
+
+        <div className="space-y-3 pt-2 border-t border-metal/25">
+          <h3 className="font-heading text-lg font-bold text-metal">
+            Câu Hỏi Thường Gặp Về Sao {star.name}
+          </h3>
+          {faqs.map((faq) => (
+            <div key={faq.question} className="space-y-1">
+              <h4 className="text-sm font-semibold text-surface-text">{faq.question}</h4>
+              <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="rounded border border-metal/35 bg-bg-elevated p-4 space-y-2.5">
         <p className="text-xs uppercase tracking-wider text-metal font-medium">

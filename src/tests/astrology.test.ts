@@ -35,7 +35,7 @@ describe('Dữ liệu Phương Tây & Địa điểm (places.json, signs-12.json
     const signs = getAllSigns();
     expect(signs).toHaveLength(12);
     for (const s of signs) {
-      expect(s.contentStatus).toBe('draft');
+      expect(s.contentStatus).toBe('published');
     }
 
     const pairs = getAllWestCompatibilities();

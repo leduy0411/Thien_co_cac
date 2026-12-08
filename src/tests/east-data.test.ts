@@ -14,7 +14,7 @@ import {
 } from '@/lib/east-data';
 
 describe('Kiểm thực cấu trúc dữ liệu Phương Đông (zodiac-12, hexagrams-64, compatibility-east)', () => {
-  it('zodiac-12.json đủ 12 Địa Chi theo thứ tự 0..11, khớp Ngũ Hành và đặt contentStatus = draft', () => {
+  it('zodiac-12.json đủ 12 Địa Chi theo thứ tự 0..11, khớp Ngũ Hành và đặt contentStatus = published', () => {
     const zodiacs = getAllZodiacs();
     expect(zodiacs).toHaveLength(12);
 
@@ -25,7 +25,7 @@ describe('Kiểm thực cấu trúc dữ liệu Phương Đông (zodiac-12, hexa
       expect(z.chiName).toBe(DIA_CHI[i]);
       expect(z.element).toBe(CHI_ELEMENTS[i]);
       expect(z.overview.length).toBeGreaterThan(30);
-      expect(z.contentStatus).toBe('draft');
+      expect(z.contentStatus).toBe('published');
       slugs.add(z.slug);
     }
     expect(slugs.size).toBe(12);
@@ -50,7 +50,7 @@ describe('Kiểm thực cấu trúc dữ liệu Phương Đông (zodiac-12, hexa
       expect(item.staticCode).toBe(engineStruct.staticCode);
       expect(item.nuclearNumber).toBe(evaluated.nuclearNumber);
       expect(item.summary.length).toBeGreaterThan(30);
-      expect(item.contentStatus).toBe('draft');
+      expect(item.contentStatus).toBe('published');
     }
   });
 
