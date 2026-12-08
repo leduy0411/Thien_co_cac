@@ -10,6 +10,21 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www\\.(?<apex>.*)",
+          },
+        ],
+        destination: "https://:apex/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

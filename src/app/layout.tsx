@@ -67,6 +67,12 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${beVietnamPro.variable} ${cinzel.variable}`}
     >
       <body className="antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:border focus:border-metal focus:bg-bg-elevated focus:text-surface-text focus:text-sm focus:font-medium"
+        >
+          Bỏ qua đến nội dung chính
+        </a>
         <RealmShellProvider>
           <RealmHeader />
           <main id="main-content" className="flex-1 flex flex-col">
