@@ -167,6 +167,21 @@ body {
   animation: fade-reveal-once 0.55s ease-out 1 both;
 }
 
+@keyframes natal-stroke-draw {
+  from {
+    stroke-dashoffset: 1400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.natal-draw-circle {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 0;
+  animation: natal-stroke-draw 1.1s ease-out 1 both;
+}
+
 /* Tạm dừng toàn bộ animation khi tab ẩn (visibilitychange) */
 [data-page-hidden="true"] .animate-lantern,
 [data-page-hidden="true"] .animate-wheel-slow,
@@ -214,10 +229,12 @@ body {
     transform: none !important;
   }
 
-  .animate-reveal-once {
+  .animate-reveal-once,
+  .natal-draw-circle {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .antique-hover-lift,

@@ -15,3 +15,5 @@ Theo mục `2` của đặc tả, toàn bộ họa tiết trang trí phải tự
 | La Kinh chi tiết 24 Sơn & 8 Quái SVG | `src/components/east/LaKinhSvg.tsx` | Tự dựng bằng mã SVG + `textPath` | MIT / Thuộc dự án | Sinh hoàn toàn bằng code, không dùng ký tự Unicode Bát Quái |
 | Đồng tiền cổ lỗ vuông lật 3D (SVG) | `src/components/east/GieoQueClient.tsx` | Tự dựng bằng mã SVG | MIT / Thuộc dự án | Lật bằng CSS `transform: rotateX/Y`, tự hạ về `fade` khi `prefers-reduced-motion` |
 | Đồ hình 6 hào Kinh Dịch & Ấn triện Chu Sa | `src/components/east/EastScrollPrimitives.tsx` | Tự dựng bằng mã SVG & CSS | MIT / Thuộc dự án | Hiển thị vạch Dương/Âm và dấu hào động 6 (`×`), 9 (`○`) |
+| Bộ 12 glyph cung hoàng đạo & 10 glyph hành tinh (`TODO-REVIEW`) | `src/components/west/AstroGlyphs.tsx` | Tự vẽ nét SVG đơn giản (chưa có SVG từ người dùng) | MIT / Thuộc dự án | Đánh dấu `TODO-REVIEW`, tuyệt đối không dùng ký tự Unicode |
+| Astrolabe chi tiết & Natal Chart SVG | `src/components/west/AstrolabeSvg.tsx`, `src/components/west/NatalChartSvg.tsx` | Tự dựng bằng mã SVG (`textPath`, `stroke-dashoffset`) | MIT / Thuộc dự án | Không dùng canvas, không dùng Unicode |

@@ -72,3 +72,17 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 3. **Dừng tại cuối Giai đoạn 4 do thiếu `src/tests/fixtures/tuvi-reference.json`**:
    - Theo mục `0.3` và mục `6` (Giai đoạn 4), không được tự soạn bộ lá số đối chiếu mẫu; đã hoàn thành toàn bộ mã nguồn, giao diện và test cấu trúc/Bát Tự, và tạm dừng hỏi người dùng cung cấp `src/tests/fixtures/tuvi-reference.json` (~20 lá số tham chiếu) để đối chiếu trước khi chuyển sang Giai đoạn 5.
+4. **Xác nhận tạm hoãn dữ liệu đối chiếu từ người dùng**:
+   - Theo chỉ đạo của người dùng ngày `2026-12-08`, tạm bỏ qua `tuvi-reference.json` và `natal-reference.json` ở giai đoạn dựng khung tính năng để giữ tiến độ; giữ `stars-14.json` ở trạng thái `draft`, và **bắt buộc bổ sung đối chiếu với nguồn tham chiếu trước khi phát hành chính thức**.
+
+## Giai đoạn 5: Phương Tây
+
+1. **Glyph SVG tự vẽ nét đơn giản đánh dấu `TODO-REVIEW`**:
+   - Thư mục `src/assets/glyphs/` chưa có tệp SVG do người dùng cung cấp, nên đã dựng trọn 12 glyph cung hoàng đạo và 10 glyph hành tinh bằng SVG nét mảnh trong `src/components/west/AstroGlyphs.tsx` (kèm `data-review-status="TODO-REVIEW"` và ghi nhận trong `docs/ASSETS.md`), tuyệt đối không dùng ký tự Unicode để tránh biến thành emoji.
+
+2. **Xử lý khi thiếu giờ sinh hoặc thiếu nơi sinh (`astrology-engine.ts` và `BanDoSaoClient.tsx`)**:
+   - Thiếu giờ sinh (`time === null`): engine tính cả 10 thiên thể tại `00:00` và `23:59` địa phương; bất kỳ hành tinh nào đổi cung trong ngày đều gắn `possibleSigns: [signAt00, signAt2359]` và phát `ambiguous-sign-unknown-time`; trên UI chỉ hiển thị thẻ Mặt Trời & Mặt Trăng (kèm ghi chú các thiên thể khác nếu đổi cung trong ngày), ẩn hoàn toàn thẻ Rising và 12 Nhà.
+   - Thiếu nơi sinh: ẩn Rising và 12 Nhà, chỉ hiển thị Mặt Trời & Mặt Trăng kèm thông báo rõ ràng.
+
+3. **Tạm hoãn `natal-reference.json`**:
+   - Theo chỉ đạo của người dùng ngày `2026-12-08`, giữ `signs-12.json` và `compatibility-west.json` ở trạng thái `draft`, và sẽ bổ sung kiểm tra đối chiếu với `natal-reference.json` (hành tinh lệch `< 0,1°`, Ascendant lệch `< 0,5°`) trước khi phát hành chính thức.

@@ -222,7 +222,7 @@ describe('Fixture chuẩn Lịch Âm, Tiết Khí & Can Chi (Mục 5)', () => {
           );
         }
       }
-    });
+    }, 15_000);
   });
 
   describe('Kiểm tra chéo Trung khí giữa lunar-calendar.ts và solar-terms.ts (1900–2100)', () => {

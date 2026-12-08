@@ -26,9 +26,9 @@ const EAST_NAV: readonly NavItem[] = [
 const WEST_NAV: readonly NavItem[] = [
   { label: 'Cổng Chọn', href: '/' },
   { label: 'Sảnh Phương Tây', href: '/phuong-tay' },
-  { label: 'Bản Đồ Sao', href: '/phuong-tay#ban-do-sao' },
-  { label: 'Hợp Đôi', href: '/phuong-tay#hop-doi' },
-  { label: 'Lịch Thiên Văn', href: '/phuong-tay#lich-thien-van' },
+  { label: 'Bản Đồ Sao', href: '/phuong-tay/ban-do-sao' },
+  { label: 'Hợp Đôi', href: '/phuong-tay/hop-doi' },
+  { label: 'Lịch Thiên Văn', href: '/phuong-tay/lich-thien-van' },
 ];
 
 export function RealmHeader() {
