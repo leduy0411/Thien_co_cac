@@ -29,3 +29,18 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 8. **Hai trang sảnh phân khu tạm thời (`/phuong-dong` và `/phuong-tay`) ở Giai đoạn 1**:
    - Cổng Chọn `/` có liên kết `<a>` dẫn vào hai phân khu và `RealmHeader` có nút chuyển Đông ⇄ Tây. Để người dùng bấm vào không gặp lỗi `404` ngay ở Giai đoạn 1 và kiểm chứng trực quan cả hai theme `[data-theme="east"]` và `[data-theme="west"]`, dự án tạo sẵn hai trang khung sảnh `/phuong-dong/page.tsx` và `/phuong-tay/page.tsx` (sẽ được hoàn thiện đầy đủ ở Giai đoạn 3 và Giai đoạn 5).
+
+## Giai đoạn 2: Engine lịch lõi và schema URL
+
+1. **Nguồn lịch thiên văn cho thuật toán Hồ Ngọc Đức (`lunar-calendar.ts`)**:
+   - Áp dụng đúng hệ quy tắc lịch Âm Việt Nam của Hồ Ngọc Đức theo múi giờ chuẩn `UTC+7` (`420` phút): ngày bắt đầu lúc `00:00 UTC+7`, tháng 11 Âm lịch là tháng chứa Đông Chí (`270°`), khi giữa hai tháng 11 có 13 tháng thì tháng đầu tiên không chứa Trung khí làm tháng nhuận.
+   - Thay vì dùng xấp xỉ đa thức Meeus rút gọn 3 số hạng (có thể trôi tới ~13 phút so với lịch thiên văn hiện đại và vượt ngưỡng kiểm tra chéo `< 5 phút`), `lunar-calendar.ts` tìm điểm Sóc bằng `SearchMoonPhase(0, ...)` và tìm 12 Trung khí bằng bisection trên kinh độ Mặt Trời biểu kiến `SunPosition` của `astronomy-engine` (sai số `< 0,5 giây`, đồng nhất dưới `0,02 phút` khi kiểm tra chéo với `SearchSunLongitude` của `solar-terms.ts` trên toàn bộ 201 năm `1900–2100`).
+
+2. **Kiểm biên `lunarToSolar` tại đầu năm Dương lịch 1900**:
+   - Các ngày Dương lịch đầu tháng `01/1900` (từ `1900-01-01` đến `1900-01-30`) thuộc tháng Chạp năm Âm lịch `1899` (`1/12/1899` đến `30/12/1899`). Để phép `lunarToSolar(solarToLunar(d))` round-trip trọn vẹn từ `1900-01-01` (`jd = 2415021`) đến `2100-12-31` (`jd = 2488434`), bảng tháng nội bộ cho phép tra năm Âm `1899` nhưng chặn biên nghiêm ngặt trên JDN Dương lịch đầu ra `[2415021..2488434]` (`1899-12-31` và `2101-01-01` đều ném `RangeError`).
+
+3. **Phạm vi phát cảnh báo `rat-hour-ambiguous`**:
+   - Khung giờ `23:00–23:59` (Dạ Tý / Tý muộn) là khoảng duy nhất có sự khác biệt giữa hai quy ước `'next-day-at-23'` (đổi sang ngày hôm sau từ `23:00`) và `'same-day-until-24'` (giữ ngày cũ đến `24:00`). Cả hai chế độ đều phát cảnh báo `'rat-hour-ambiguous'` khi `hour === 23`, khớp trực tiếp với bộ fixture Giờ Tý ở mục 5 (`00:30` không phát cảnh báo vì hai chế độ đồng nhất ngày và giờ).
+
+4. **Ngưỡng cảnh báo `near-term-boundary` mặc định là `30 phút`**:
+   - Trong `resolveBattuYearAndMonthAtUtc`, nếu thời điểm sinh cách ranh giới chuyển 1 trong 12 Tiết không quá `30 phút` (có thể truyền tham số tùy chỉnh), cờ `isNearTermBoundary` bật `true` để tầng Bát Tự phát cảnh báo `near-term-boundary`.
