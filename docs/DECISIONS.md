@@ -58,3 +58,17 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 4. **Ba tab Form nhập nhanh tại `/phuong-dong` trong Giai đoạn 3**:
    - Kết nối trực tiếp tới 3 công cụ đã hoàn chỉnh ở Giai đoạn 3 (`Lịch Vạn Niên`, `Xin Quẻ Dịch`, `Hợp Tuổi`) để không có liên kết chờ; sang Giai đoạn 4 sẽ bổ sung/mở rộng lối lập lá số `Bát Tự` và `Tử Vi`.
+
+## Giai đoạn 4: Bát Tự và Tử Vi
+
+1. **Xử lý khi không rõ giờ sinh (`time === null`) ở hai engine**:
+   - `bat-tu-engine.ts`: giữ đúng `hourPillar: null`, thống kê `elementCount` trên 6 chữ (Năm – Tháng – Ngày), phát `unknown-birth-time`, và kiểm tra xem trong ngày địa phương `00:00..23:59` có điểm chuyển Tiết Khí nào không để phát kèm `near-term-boundary`.
+   - `tu-vi-engine.ts`: kiểu `TuViChart` yêu cầu `hourPillar: CanChiPillar`; khi `time === null`, hệ thống tạm dùng giờ Tý (`00:00`) để dựng bàn mẫu tham khảo, đồng thời phát cảnh báo `unknown-birth-time` và ghi chú rõ trong `notes`.
+
+2. **Quy ước an sao Tử Vi Việt Nam cấu hình qua `TuViOptions` (`tu-vi-engine.ts`)**:
+   - `tuanRule: 'standard-vn'` xác định 2 cung Tuần Không theo tuần Giáp của Can Chi năm Âm lịch (`chiIndex - canIndex + 10`).
+   - `trietRule: 'year-can-vn'` xác định 2 cung Triệt Lộ theo Thiên Can năm Âm lịch (Giáp/Kỷ -> Thân-Dậu; Ất/Canh -> Ngọ-Mùi; Bính/Tân -> Thìn-Tỵ; Đinh/Nhâm -> Dần-Mão; Mậu/Quý -> Tý-Sửu).
+   - `tuHoaTable` tách hoàn toàn thành tham số trong `TuViOptions` (có bảng mặc định phổ biến tại Việt Nam `DEFAULT_TU_HOA_TABLE` cho 10 Thiên Can) để dễ dàng đổi quy ước cho Can Canh / Nhâm hoặc đối chiếu với `tuvi-reference.json` khi người dùng cung cấp.
+
+3. **Dừng tại cuối Giai đoạn 4 do thiếu `src/tests/fixtures/tuvi-reference.json`**:
+   - Theo mục `0.3` và mục `6` (Giai đoạn 4), không được tự soạn bộ lá số đối chiếu mẫu; đã hoàn thành toàn bộ mã nguồn, giao diện và test cấu trúc/Bát Tự, và tạm dừng hỏi người dùng cung cấp `src/tests/fixtures/tuvi-reference.json` (~20 lá số tham chiếu) để đối chiếu trước khi chuyển sang Giai đoạn 5.

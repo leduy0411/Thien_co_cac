@@ -3,6 +3,7 @@ import type { TrigramId } from '@/lib/engines/bat-quai-engine';
 import zodiacRaw from '@/data/east/zodiac-12.json';
 import hexagramsRaw from '@/data/east/hexagrams-64.json';
 import compatibilityRaw from '@/data/east/compatibility-east.json';
+import starsRaw from '@/data/east/stars-14.json';
 
 export type ContentStatus = 'draft' | 'published';
 
@@ -85,10 +86,26 @@ export interface EastCompatibilityEntry {
   contentStatus: ContentStatus;
 }
 
+export interface Star14Entry {
+  id: string;
+  slug: string;
+  name: string;
+  group: 'bac-dau' | 'nam-dau' | 'trung-thien';
+  element: NguHanh;
+  polarity: Polarity;
+  archetype: string;
+  summary: string;
+  strengths: string;
+  caution: string;
+  palaceRole: string;
+  contentStatus: ContentStatus;
+}
+
 const ZODIAC_LIST = zodiacRaw as unknown as readonly ZodiacEntry[];
 const HEXAGRAM_LIST = hexagramsRaw as unknown as readonly HexagramEntry[];
 const COMPATIBILITY_LIST =
   compatibilityRaw as unknown as readonly EastCompatibilityEntry[];
+const STARS_14_LIST = starsRaw as unknown as readonly Star14Entry[];
 
 export function filterPublishedParams<
   T extends { contentStatus: ContentStatus },
@@ -161,6 +178,18 @@ export function getHexagramByNumber(number: number): HexagramEntry | undefined {
 
 export function getAllEastCompatibilities(): readonly EastCompatibilityEntry[] {
   return COMPATIBILITY_LIST;
+}
+
+export function getAllStars14(): readonly Star14Entry[] {
+  return STARS_14_LIST;
+}
+
+export function getPublishedStarParams(): Array<{ slug: string }> {
+  return filterPublishedParams(STARS_14_LIST, (s) => ({ slug: s.slug }));
+}
+
+export function getStarBySlug(slug: string): Star14Entry | undefined {
+  return STARS_14_LIST.find((s) => s.slug === slug);
 }
 
 export function getPublishedEastPairParams(): Array<{ pair: string }> {

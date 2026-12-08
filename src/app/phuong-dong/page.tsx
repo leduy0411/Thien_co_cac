@@ -57,6 +57,50 @@ export default function EastRealmHubPage() {
         {/* Lối tắt công cụ chính Phương Đông */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Link
+            href="/phuong-dong/tu-vi"
+            className="rounded border border-metal/45 bg-bg-elevated p-6 flex flex-col justify-between gap-4 antique-hover-lift hover:border-metal"
+          >
+            <div className="space-y-2">
+              <span className="text-xs uppercase tracking-wider text-metal font-medium">
+                Tử Vi Đẩu Số · Thập Nhị Cung
+              </span>
+              <h2 className="font-heading text-2xl font-bold text-surface-text">
+                Lá Số Tử Vi Việt Nam
+              </h2>
+              <p className="text-sm text-text-muted leading-relaxed">
+                An 12 cung Thiên Bàn, 14 chính tinh, phụ tinh, Tuần – Triệt – Tứ Hóa và nối đường
+                Tam Hợp – Xung Chiếu trực quan.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-metal">
+              <span>Lập Lá Số Tử Vi</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </Link>
+
+          <Link
+            href="/phuong-dong/bat-tu"
+            className="rounded border border-metal/45 bg-bg-elevated p-6 flex flex-col justify-between gap-4 antique-hover-lift hover:border-metal"
+          >
+            <div className="space-y-2">
+              <span className="text-xs uppercase tracking-wider text-metal font-medium">
+                Tứ Trụ Mệnh Lý · Chuẩn Tiết Khí
+              </span>
+              <h2 className="font-heading text-2xl font-bold text-surface-text">
+                Bát Tự Tứ Trụ &amp; Ngũ Hành
+              </h2>
+              <p className="text-sm text-text-muted leading-relaxed">
+                Tính bốn trụ Năm – Tháng – Ngày – Giờ chuẩn điểm Lập Xuân và 12 Tiết, biểu đồ 5
+                hành và công tắc Giờ Dạ Tý.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-metal">
+              <span>Lập Lá Số Bát Tự</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </Link>
+
+          <Link
             href="/phuong-dong/lich-van-nien"
             className="rounded border border-metal/45 bg-bg-elevated p-6 flex flex-col justify-between gap-4 antique-hover-lift hover:border-metal"
           >
