@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   HỆ MÀU CỔ PHONG ĐÔNG – TÂY (ĐỒNG BỘ 1-1 VỚI src/lib/theme-tokens.ts)
+   Cấm tuyệt đối backdrop-filter và canvas chạy liên tục.
+   ========================================================================== */
+
+:root,
+[data-theme="east"] {
+  --bg: #14110f;
+  --bg-elevated: #1e1916;
+  --surface-text: #e8dcc0;
+  --text-muted: #bfb093;
+  --metal: #b08d3c;
+  --accent-primary: #b3261e;
+  --accent-secondary: #6b4f2a;
+  --accent-text: #f28b82;
+  --on-accent-primary: #fff8eb;
+  --on-accent-secondary: #fff8eb;
+  --ink-on-surface: #14110f;
+}
+
+[data-theme="west"] {
+  --bg: #0f1a2e;
+  --bg-elevated: #16243d;
+  --surface-text: #d9cfb4;
+  --text-muted: #b5ab90;
+  --metal: #b8923a;
+  --accent-primary: #3f7f74;
+  --accent-secondary: #8e2a2a;
+  --accent-text: #7fd4c5;
+  --on-accent-primary: #ffffff;
+  --on-accent-secondary: #fff8eb;
+  --ink-on-surface: #0f1a2e;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface-text: var(--surface-text);
+  --color-text-muted: var(--text-muted);
+  --color-metal: var(--metal);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent-primary: var(--on-accent-primary);
+  --color-on-accent-secondary: var(--on-accent-secondary);
+  --color-ink-on-surface: var(--ink-on-surface);
+
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-ritual: var(--font-cinzel), Georgia, serif;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--surface-text);
+  font-family: var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--surface-text);
+  font-family: var(--font-body);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow-x: hidden;
+}
+
+/* Vân giấy dó / giấy da tĩnh (SVG data-URI render 1 lần, không animate, < 1 KB) */
+.antique-grain {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(176, 141, 60, 0.08), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23b08d3c' fill-opacity='0.035'%3E%3Ccircle cx='14' cy='18' r='1'/%3E%3Ccircle cx='68' cy='32' r='0.8'/%3E%3Ccircle cx='96' cy='78' r='1.1'/%3E%3Ccircle cx='38' cy='94' r='0.9'/%3E%3Cpath d='M8 62h10v0.6H8zM74 104h12v0.6H74z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Đảm bảo vùng chạm tối thiểu 44x44 px */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Safe-area helpers cho thiết bị có tai thỏ / thanh điều hướng dưới */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* ==========================================================================
+   CHUYỂN ĐỘNG CỔ PHONG (CHỈ DÙNG transform VÀ opacity)
+   ========================================================================== */
+
+@keyframes lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes slow-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-wheel-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes fade-reveal-once {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-lantern {
+  transform-origin: 50% 0%;
+  animation: lantern-sway 5.5s ease-in-out infinite;
+}
+
+.animate-wheel-slow {
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin 84s linear infinite;
+}
+
+.animate-wheel-reverse {
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin-reverse 110s linear infinite;
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 4.4s ease-in-out infinite;
+}
+
+.animate-reveal-once {
+  animation: fade-reveal-once 0.55s ease-out 1 both;
+}
+
+/* Tạm dừng toàn bộ animation khi tab ẩn (visibilitychange) */
+[data-page-hidden="true"] .animate-lantern,
+[data-page-hidden="true"] .animate-wheel-slow,
+[data-page-hidden="true"] .animate-wheel-reverse,
+[data-page-hidden="true"] .animate-star-twinkle {
+  animation-play-state: paused !important;
+}
+
+/* Hiệu ứng hover CHỈ bật trên thiết bị có con trỏ tinh */
+@media (hover: hover) and (pointer: fine) {
+  .antique-hover-lift {
+    transition: transform 240ms ease, opacity 240ms ease, border-color 240ms ease;
+  }
+
+  .antique-hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .portal-pane-hover {
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+  }
+
+  .portal-pane-hover:hover .portal-ornament-scale {
+    transform: scale(1.04);
+  }
+}
+
+.portal-ornament-scale {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Focus rõ ràng cho điều hướng bàn phím */
+:focus-visible {
+  outline: 2px solid var(--metal);
+  outline-offset: 3px;
+}
+
+/* Tôn trọng prefers-reduced-motion: tắt xoay/lắc, chỉ dùng fade đơn giản */
+@media (prefers-reduced-motion: reduce) {
+  .animate-lantern,
+  .animate-wheel-slow,
+  .animate-wheel-reverse,
+  .animate-star-twinkle {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .animate-reveal-once {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .antique-hover-lift,
+  .portal-pane-hover,
+  .portal-ornament-scale {
+    transition: opacity 180ms linear !important;
+  }
+
+  .antique-hover-lift:hover,
+  .portal-pane-hover:hover .portal-ornament-scale {
+    transform: none !important;
+  }
+}
