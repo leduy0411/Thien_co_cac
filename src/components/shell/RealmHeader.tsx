@@ -17,9 +17,9 @@ const PORTAL_NAV: readonly NavItem[] = [
 const EAST_NAV: readonly NavItem[] = [
   { label: 'Cổng Chọn', href: '/' },
   { label: 'Sảnh Phương Đông', href: '/phuong-dong' },
-  { label: 'Lịch Vạn Niên', href: '/phuong-dong#lich-van-nien' },
-  { label: 'Gieo Quẻ', href: '/phuong-dong#gieo-que' },
-  { label: 'Bát Tự & Tử Vi', href: '/phuong-dong#tu-vi' },
+  { label: 'Lịch Vạn Niên', href: '/phuong-dong/lich-van-nien' },
+  { label: 'Gieo Quẻ', href: '/phuong-dong/gieo-que' },
+  { label: 'Hợp Tuổi', href: '/phuong-dong/hop-tuoi/ty-thin' },
 ];
 
 const WEST_NAV: readonly NavItem[] = [

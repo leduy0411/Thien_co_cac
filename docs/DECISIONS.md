@@ -44,3 +44,17 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 4. **Ngưỡng cảnh báo `near-term-boundary` mặc định là `30 phút`**:
    - Trong `resolveBattuYearAndMonthAtUtc`, nếu thời điểm sinh cách ranh giới chuyển 1 trong 12 Tiết không quá `30 phút` (có thể truyền tham số tùy chỉnh), cờ `isNearTermBoundary` bật `true` để tầng Bát Tự phát cảnh báo `near-term-boundary`.
+
+## Giai đoạn 3: Phương Đông cơ bản
+
+1. **Đặt `cacheComponents: false` trong `next.config.ts`**:
+   - Khung mẫu `create-next-app@16.5.1` bật sẵn `cacheComponents: true`, chế độ này cấm `generateStaticParams()` trả về mảng rỗng `[]` khi build. Vì ở Giai đoạn 3 toàn bộ mục trong `zodiac-12.json`, `hexagrams-64.json`, `compatibility-east.json` đều để `contentStatus: 'draft'` chờ người dùng duyệt (và ở Giai đoạn 7 hai nhóm cặp hợp tuổi/hợp cung vẫn giữ `draft`), tắt `cacheComponents: false` giúp Next.js App Router hỗ trợ tự nhiên `generateStaticParams() -> []`, chỉ sinh tĩnh đúng các mục `published`, còn trang `draft` vẫn mở được và gắn `robots: { index: false }`.
+
+2. **Tổ chức segment động `[pair]` cho đường dẫn `/phuong-dong/hop-tuoi/[a]-[b]`**:
+   - Next.js App Router yêu cầu tên thư mục động bọc trọn một tham số (`[pair]`), không hỗ trợ cú pháp hai biến trong một thư mục `[a]-[b]`. Route đặt tại `src/app/phuong-dong/hop-tuoi/[pair]/page.tsx`, giải mã `[a]-[b]` qua `resolveEastPairSlug`: nếu `indexA > indexB` sẽ gọi `permanentRedirect` trả mã HTTP `308` về đường dẫn chuẩn `b-a`.
+
+3. **Quy ước slug 12 Con Giáp không dấu gạch ngang (`Tý -> ty`, `Tỵ -> ti`)**:
+   - Mười hai Địa Chi dùng bộ slug đơn từ `ty, suu, dan, mao, thin, ti, ngo, mui, than, dau, tuat, hoi` để phân biệt rõ Tý và Tỵ, đồng thời giữ URL hợp tuổi `ty-suu`, `thin-ti` gọn sạch.
+
+4. **Ba tab Form nhập nhanh tại `/phuong-dong` trong Giai đoạn 3**:
+   - Kết nối trực tiếp tới 3 công cụ đã hoàn chỉnh ở Giai đoạn 3 (`Lịch Vạn Niên`, `Xin Quẻ Dịch`, `Hợp Tuổi`) để không có liên kết chờ; sang Giai đoạn 4 sẽ bổ sung/mở rộng lối lập lá số `Bát Tự` và `Tử Vi`.

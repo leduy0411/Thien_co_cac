@@ -1,0 +1,366 @@
+[
+  {
+    "chiIndex": 0,
+    "slug": "ty",
+    "chiName": "Tý",
+    "animalName": "Chuột",
+    "title": "Tuổi Tý (Chuột)",
+    "element": "thuy",
+    "polarity": "duong",
+    "hoursRange": "23:00 – 00:59",
+    "direction": "Chính Bắc",
+    "sampleYears": [
+      1960,
+      1972,
+      1984,
+      1996,
+      2008,
+      2020,
+      2032
+    ],
+    "tamHopSlugs": [
+      "thin",
+      "than"
+    ],
+    "lucHopSlug": "suu",
+    "tuongXungSlug": "ngo",
+    "overview": "Đứng đầu vòng Địa Chi, người tuổi Tý mang khí Dương Thủy linh hoạt, nhạy bén trước chuyển động của hoàn cảnh và giỏi tích lũy nguồn lực từ những khởi đầu nhỏ.",
+    "temperament": "Tư duy quan sát tinh tế, phản ứng nhanh, kín đáo trong việc giữ gìn kế hoạch riêng nhưng thân thiện khi giao tiếp.",
+    "careerAndCraft": "Phù hợp với công việc cần phân tích số liệu, điều phối nguồn lực, nghiên cứu hoặc thương mại đòi hỏi sự xoay xở khéo léo.",
+    "harmonyAdvice": "Nên rèn sự kiên định dài hạn để tránh phân tán sức lực vào quá nhiều hướng cùng lúc.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 1,
+    "slug": "suu",
+    "chiName": "Sửu",
+    "animalName": "Trâu",
+    "title": "Tuổi Sửu (Trâu)",
+    "element": "tho",
+    "polarity": "am",
+    "hoursRange": "01:00 – 02:59",
+    "direction": "Đông Bắc thiên Bắc",
+    "sampleYears": [
+      1961,
+      1973,
+      1985,
+      1997,
+      2009,
+      2021,
+      2033
+    ],
+    "tamHopSlugs": [
+      "ti",
+      "dau"
+    ],
+    "lucHopSlug": "ty",
+    "tuongXungSlug": "mui",
+    "overview": "Thuộc hành Âm Thổ trầm ổn của tiết cuối đông, tuổi Sửu đại diện cho sức bền bỉ, trọng chữ tín và tinh thần vun đắp nền tảng vững chắc theo năm tháng.",
+    "temperament": "Điềm đạm, thực tế, ít phô trương lời nói mà lấy kết quả thực hành làm thước đo giá trị.",
+    "careerAndCraft": "Thế mạnh ở các lĩnh vực kỹ thuật, quản trị vận hành, kiến trúc, nông nghiệp bền vững và tài chính dài hạn.",
+    "harmonyAdvice": "Cần mở lòng đón nhận góc nhìn mới để tránh trở nên khắt khe hoặc bảo thủ khi thời cuộc thay đổi.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 2,
+    "slug": "dan",
+    "chiName": "Dần",
+    "animalName": "Hổ",
+    "title": "Tuổi Dần (Hổ)",
+    "element": "moc",
+    "polarity": "duong",
+    "hoursRange": "03:00 – 04:59",
+    "direction": "Đông Bắc thiên Đông",
+    "sampleYears": [
+      1962,
+      1974,
+      1986,
+      1998,
+      2010,
+      2022,
+      2034
+    ],
+    "tamHopSlugs": [
+      "ngo",
+      "tuat"
+    ],
+    "lucHopSlug": "hoi",
+    "tuongXungSlug": "than",
+    "overview": "Mở đầu mùa xuân tại điểm Lập Xuân, Dương Mộc của tuổi Dần mang sinh khí khai mở, quả cảm và luôn sẵn sàng dẫn dắt những hành trình mới.",
+    "temperament": "Thẳng thắn, nghĩa khí, giàu nhiệt huyết bảo vệ lẽ phải và không ngại thử thách lớn.",
+    "careerAndCraft": "Phát huy tốt trong vai trò tiên phong, khởi sự dự án, quản lý đội nhóm, nghệ thuật biểu đạt hoặc hoạt động cộng đồng.",
+    "harmonyAdvice": "Biết lắng nghe nhịp độ của tập thể và tiết chế sự nóng vội sẽ giúp uy tín thêm bền lâu.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 3,
+    "slug": "mao",
+    "chiName": "Mão",
+    "animalName": "Mèo",
+    "title": "Tuổi Mão (Mèo)",
+    "element": "moc",
+    "polarity": "am",
+    "hoursRange": "05:00 – 06:59",
+    "direction": "Chính Đông",
+    "sampleYears": [
+      1963,
+      1975,
+      1987,
+      1999,
+      2011,
+      2023,
+      2035
+    ],
+    "tamHopSlugs": [
+      "mui",
+      "hoi"
+    ],
+    "lucHopSlug": "tuat",
+    "tuongXungSlug": "dau",
+    "overview": "Âm Mộc giữa mùa xuân đem lại cho tuổi Mão nét mềm mại, tinh tường về thẩm mỹ và khả năng hóa giải xung đột bằng sự ôn hòa.",
+    "temperament": "Nhã nhặn, khéo thu xếp quan hệ, chuộng không gian yên tĩnh nhưng bên trong có chính kiến rõ ràng.",
+    "careerAndCraft": "Hợp với biên tập, thiết kế, ngoại giao, giáo dục, y dược chăm sóc và tư vấn chuyên môn sâu.",
+    "harmonyAdvice": "Khi đứng trước quyết định then chốt, nên dứt khoát bày tỏ lập trường thay vì né tránh va chạm.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 4,
+    "slug": "thin",
+    "chiName": "Thìn",
+    "animalName": "Rồng",
+    "title": "Tuổi Thìn (Rồng)",
+    "element": "tho",
+    "polarity": "duong",
+    "hoursRange": "07:00 – 08:59",
+    "direction": "Đông Nam thiên Đông",
+    "sampleYears": [
+      1964,
+      1976,
+      1988,
+      2000,
+      2012,
+      2024
+    ],
+    "tamHopSlugs": [
+      "ty",
+      "than"
+    ],
+    "lucHopSlug": "dau",
+    "tuongXungSlug": "tuat",
+    "overview": "Dương Thổ giao mùa cuối xuân hội tụ thủy khí, tạo nên tầm nhìn rộng mở, hoài bão lớn và sức sáng tạo phóng khoáng cho người tuổi Thìn.",
+    "temperament": "Hào sảng, giàu cảm hứng, thích hướng tới những mục tiêu mang tầm vóc tập thể và có sức truyền lửa.",
+    "careerAndCraft": "Thuận lợi khi theo đuổi hoạch định chiến lược, sáng tạo văn hóa, công nghệ mới và điều hành tổ chức.",
+    "harmonyAdvice": "Chú trọng chi tiết thực thi từng bước nhỏ sẽ giúp lý tưởng cao rộng chạm đất vững vàng.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 5,
+    "slug": "ti",
+    "chiName": "Tỵ",
+    "animalName": "Rắn",
+    "title": "Tuổi Tỵ (Rắn)",
+    "element": "hoa",
+    "polarity": "am",
+    "hoursRange": "09:00 – 10:59",
+    "direction": "Đông Nam thiên Nam",
+    "sampleYears": [
+      1965,
+      1977,
+      1989,
+      2001,
+      2013,
+      2025
+    ],
+    "tamHopSlugs": [
+      "suu",
+      "dau"
+    ],
+    "lucHopSlug": "than",
+    "tuongXungSlug": "hoi",
+    "overview": "Mang ngọn lửa chớm hạ ấm mà sâu, tuổi Tỵ nổi bật ở trực giác sắc sảo, chiều sâu chiêm nghiệm và sự tập trung cao độ vào mục tiêu đã chọn.",
+    "temperament": "Điềm tĩnh bên ngoài, sắc bén bên trong, cẩn trọng thẩm định trước khi đặt niềm tin.",
+    "careerAndCraft": "Phù hợp với nghiên cứu học thuật, phân tích chiến lược, tâm lý, pháp chế và nghệ thuật tinh xảo.",
+    "harmonyAdvice": "Chia sẻ thẳng thắn tâm tư với người đồng hành giúp giảm bớt áp lực tự gánh vác một mình.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 6,
+    "slug": "ngo",
+    "chiName": "Ngọ",
+    "animalName": "Ngựa",
+    "title": "Tuổi Ngọ (Ngựa)",
+    "element": "hoa",
+    "polarity": "duong",
+    "hoursRange": "11:00 – 12:59",
+    "direction": "Chính Nam",
+    "sampleYears": [
+      1966,
+      1978,
+      1990,
+      2002,
+      2014,
+      2026
+    ],
+    "tamHopSlugs": [
+      "dan",
+      "tuat"
+    ],
+    "lucHopSlug": "mui",
+    "tuongXungSlug": "ty",
+    "overview": "Ứng với chính ngọ rực rỡ của mùa hạ, tuổi Ngọ giàu năng lượng tự do, cởi mở và luôn khát khao dịch chuyển để mở rộng chân trời.",
+    "temperament": "Nhiệt thành, minh bạch, ghét sự gò bó hình thức và dễ kết nối bạn bè bốn phương.",
+    "careerAndCraft": "Hợp với truyền thông, du lịch, đối ngoại, kinh doanh năng động, thể thao và sáng tạo độc lập.",
+    "harmonyAdvice": "Duy trì kỷ luật hoàn tất phần việc cuối cùng là chìa khóa biến nhiệt huyết thành thành tựu bền vững.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 7,
+    "slug": "mui",
+    "chiName": "Mùi",
+    "animalName": "Dê",
+    "title": "Tuổi Mùi (Dê)",
+    "element": "tho",
+    "polarity": "am",
+    "hoursRange": "13:00 – 14:59",
+    "direction": "Tây Nam thiên Nam",
+    "sampleYears": [
+      1967,
+      1979,
+      1991,
+      2003,
+      2015,
+      2027
+    ],
+    "tamHopSlugs": [
+      "mao",
+      "hoi"
+    ],
+    "lucHopSlug": "ngo",
+    "tuongXungSlug": "suu",
+    "overview": "Âm Thổ cuối hạ hàm chứa mộc hỏa ôn ấm, giúp người tuổi Mùi giàu lòng trắc ẩn, tinh tế trong cảm xúc và coi trọng sự gắn kết gia đình.",
+    "temperament": "Nhân hậu, kiên nhẫn lắng nghe, giàu mỹ cảm nhưng đôi khi suy tư nhiều trước biến động.",
+    "careerAndCraft": "Thích hợp với thủ công mỹ nghệ, kiến tạo không gian sống, ẩm thực, công tác xã hội và sư phạm.",
+    "harmonyAdvice": "Tin tưởng hơn vào năng lực bản thân sẽ giúp bạn chủ động nắm bắt cơ hội đúng thời điểm.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 8,
+    "slug": "than",
+    "chiName": "Thân",
+    "animalName": "Khỉ",
+    "title": "Tuổi Thân (Khỉ)",
+    "element": "kim",
+    "polarity": "duong",
+    "hoursRange": "15:00 – 16:59",
+    "direction": "Tây Nam thiên Tây",
+    "sampleYears": [
+      1968,
+      1980,
+      1992,
+      2004,
+      2016,
+      2028
+    ],
+    "tamHopSlugs": [
+      "ty",
+      "thin"
+    ],
+    "lucHopSlug": "ti",
+    "tuongXungSlug": "dan",
+    "overview": "Dương Kim đầu thu sắc sảo đem lại cho tuổi Thân trí tuệ ứng biến nhanh nhạy, óc hài hước và khả năng giải quyết bài toán phức tạp.",
+    "temperament": "Ham học hỏi, linh động, giỏi kết nối đa ngành và nhanh chóng nắm bắt quy luật kỹ thuật mới.",
+    "careerAndCraft": "Nổi trội trong kỹ thuật phần mềm, cơ khí chính xác, thương thuyết, tài chính và đổi mới quy trình.",
+    "harmonyAdvice": "Đặt trọng tâm vào chiều sâu và sự chân thành giúp các mối gắn kết vượt qua tính nhất thời.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 9,
+    "slug": "dau",
+    "chiName": "Dậu",
+    "animalName": "Gà",
+    "title": "Tuổi Dậu (Gà)",
+    "element": "kim",
+    "polarity": "am",
+    "hoursRange": "17:00 – 18:59",
+    "direction": "Chính Tây",
+    "sampleYears": [
+      1969,
+      1981,
+      1993,
+      2005,
+      2017,
+      2029
+    ],
+    "tamHopSlugs": [
+      "suu",
+      "ti"
+    ],
+    "lucHopSlug": "thin",
+    "tuongXungSlug": "mao",
+    "overview": "Âm Kim giữa mùa thu tinh luyện như ngọc quý, biểu trưng cho sự chuẩn mực, chỉn chu và tinh thần trách nhiệm rõ ràng của tuổi Dậu.",
+    "temperament": "Ngăn nắp, coi trọng nguyên tắc và danh dự, có con mắt phát hiện sai sót nhỏ rất tốt.",
+    "careerAndCraft": "Phù hợp kiểm toán, biên tập chất lượng, y khoa, chế tác tinh vi, tổ chức sự kiện và hành chính.",
+    "harmonyAdvice": "Góp ý bằng lời lẽ dung hòa và bao dung hơn với nhịp độ của người khác sẽ tăng sức thuyết phục.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 10,
+    "slug": "tuat",
+    "chiName": "Tuất",
+    "animalName": "Chó",
+    "title": "Tuổi Tuất (Chó)",
+    "element": "tho",
+    "polarity": "duong",
+    "hoursRange": "19:00 – 20:59",
+    "direction": "Tây Bắc thiên Tây",
+    "sampleYears": [
+      1970,
+      1982,
+      1994,
+      2006,
+      2018,
+      2030
+    ],
+    "tamHopSlugs": [
+      "dan",
+      "ngo"
+    ],
+    "lucHopSlug": "mao",
+    "tuongXungSlug": "thin",
+    "overview": "Dương Thổ cuối thu giữ gìn chính khí, tạo nên bản lĩnh trung thực, tận tụy bảo vệ người thân và nguyên tắc công bằng cho tuổi Tuất.",
+    "temperament": "Chân thành, đáng tin cậy, phân định rạch ròi đúng sai và luôn đứng mũi chịu sào khi cần.",
+    "careerAndCraft": "Phát huy năng lực trong bảo trợ pháp lý, an toàn hệ thống, quản lý chất lượng, giáo dục và dịch vụ công.",
+    "harmonyAdvice": "Giảm bớt lo âu phòng thủ trước cái mới để tâm thế luôn nhẹ nhàng, thư thái.",
+    "contentStatus": "draft"
+  },
+  {
+    "chiIndex": 11,
+    "slug": "hoi",
+    "chiName": "Hợi",
+    "animalName": "Lợn",
+    "title": "Tuổi Hợi (Lợn)",
+    "element": "thuy",
+    "polarity": "am",
+    "hoursRange": "21:00 – 22:59",
+    "direction": "Tây Bắc thiên Bắc",
+    "sampleYears": [
+      1971,
+      1983,
+      1995,
+      2007,
+      2019,
+      2031
+    ],
+    "tamHopSlugs": [
+      "mao",
+      "mui"
+    ],
+    "lucHopSlug": "dan",
+    "tuongXungSlug": "ti",
+    "overview": "Khép lại vòng mười hai Địa Chi bằng Âm Thủy đầu đông dung nạp vạn vật, tuổi Hợi mang phong thái khoan dung, phúc hậu và ưa cuộc sống an hòa.",
+    "temperament": "Rộng lượng, chân chất, ít tính toán thiệt hơn nhỏ nhặt và biết trân trọng niềm vui giản dị.",
+    "careerAndCraft": "Thuận lợi với dịch vụ hiếu khách, hậu cần, chăm sóc sức khỏe, văn hóa ẩm thực và nghiên cứu nhân văn.",
+    "harmonyAdvice": "Thiết lập ranh giới rõ ràng trong cam kết tài chính và công việc để sự tốt bụng không bị lạm dụng.",
+    "contentStatus": "draft"
+  }
+]

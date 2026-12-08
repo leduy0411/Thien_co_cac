@@ -222,8 +222,10 @@ body {
 
   .antique-hover-lift,
   .portal-pane-hover,
-  .portal-ornament-scale {
+  .portal-ornament-scale,
+  .coin-3d-flip {
     transition: opacity 180ms linear !important;
+    transform: none !important;
   }
 
   .antique-hover-lift:hover,

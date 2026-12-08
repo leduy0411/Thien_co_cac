@@ -12,3 +12,6 @@ Theo mục `2` của đặc tả, toàn bộ họa tiết trang trí phải tự
 | Cartouche & Vòng chia độ sơ cấp (SVG) | `src/components/ornaments/AntiqueOrnaments.tsx` | Tự dựng bằng mã SVG trong dự án | MIT / Thuộc dự án | Trang trí viền khung Phương Tây |
 | Vân giấy tĩnh (SVG noise / pattern tĩnh) | `src/app/globals.css` | Data-URI SVG tĩnh tự sinh (render 1 lần, không animate) | MIT / Thuộc dự án | Dung lượng < 2 KB, thay ảnh nền nặng |
 | Bộ icon giao diện cơ bản | Gói `lucide-react@1.88.0` | Lucide Contributors | ISC License | Chỉ dùng cho điều hướng, loa, menu, đóng/mở |
+| La Kinh chi tiết 24 Sơn & 8 Quái SVG | `src/components/east/LaKinhSvg.tsx` | Tự dựng bằng mã SVG + `textPath` | MIT / Thuộc dự án | Sinh hoàn toàn bằng code, không dùng ký tự Unicode Bát Quái |
+| Đồng tiền cổ lỗ vuông lật 3D (SVG) | `src/components/east/GieoQueClient.tsx` | Tự dựng bằng mã SVG | MIT / Thuộc dự án | Lật bằng CSS `transform: rotateX/Y`, tự hạ về `fade` khi `prefers-reduced-motion` |
+| Đồ hình 6 hào Kinh Dịch & Ấn triện Chu Sa | `src/components/east/EastScrollPrimitives.tsx` | Tự dựng bằng mã SVG & CSS | MIT / Thuộc dự án | Hiển thị vạch Dương/Âm và dấu hào động 6 (`×`), 9 (`○`) |
