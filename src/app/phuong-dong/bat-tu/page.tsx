@@ -1,6 +1,10 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { BatTuClient } from '@/components/east/BatTuClient';
+import { SolarTermsCalibration } from '@/components/east/SolarTermsCalibration';
+import { VerticalHanWatermark } from '@/components/east/VerticalHanWatermark';
+import { OrnateDivider } from '@/components/ornaments/AntiqueOrnaments';
+import { HorizontalScrollBanner } from '@/components/east/HorizontalScrollBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
@@ -31,17 +35,17 @@ export default function BatTuPage() {
           { name: 'Bát Tự', path: '/phuong-dong/bat-tu' },
         ])}
       />
-      <header className="space-y-2 border-b border-metal/35 pb-5">
-        <p className="text-xs uppercase tracking-widest text-metal font-medium">
-          Tứ Trụ Mệnh Lý · Chuẩn Tiết Khí
-        </p>
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold text-surface-text">
-          Lập Lá Số Bát Tự Tứ Trụ
-        </h1>
-        <p className="text-sm sm:text-base text-text-muted max-w-2xl">
-          Đổi năm chính xác tại Lập Xuân (315°) và đổi tháng theo 12 Tiết; hỗ trợ chọn quy ước
-          Giờ Dạ Tý và không rõ giờ sinh.
-        </p>
+      <header className="relative overflow-hidden pb-4 space-y-4">
+        <VerticalHanWatermark han="八字" />
+        <div className="relative z-10">
+          <HorizontalScrollBanner
+            as="h1"
+            eyebrow="Tứ trụ tạo hóa · Chuẩn 24 Tiết Khí"
+            title="Lập Lá Số Bát Tự"
+            subtitle="Đổi năm tại Lập Xuân (315°) & đổi tháng theo 12 Tiết · Hỗ trợ Giờ Dạ Tý và không rõ giờ sinh"
+          />
+        </div>
+        <OrnateDivider className="pt-1" />
       </header>
 
       <Suspense
@@ -53,6 +57,9 @@ export default function BatTuPage() {
       >
         <BatTuClient />
       </Suspense>
+
+      {/* Vòng 24 Tiết Khí đồng bộ 4 Thẻ Hiệu Chỉnh Lịch Pháp */}
+      <SolarTermsCalibration compact />
     </section>
   );
 }

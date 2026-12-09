@@ -99,5 +99,16 @@ Tài liệu này ghi lại mọi quyết định thiết kế và kỹ thuật k
 
 1. **Công bố đợt đầu đúng theo đặc tả Giai đoạn 7**:
    - Đã chuyển `contentStatus` sang `'published'` cho **12 con giáp** (`zodiac-12.json`), **64 quẻ Kinh Dịch** (`hexagrams-64.json`), **14 chính tinh** (`stars-14.json`) và **12 cung hoàng đạo** (`signs-12.json`) để `generateStaticParams()` và `sitemap.ts` sinh tĩnh trọn vẹn `116` trang công khai (`14` trang tĩnh/công cụ + `102` trang chi tiết).
-   - Hai nhóm trang cặp (`compatibility-east.json` — `78` cặp hợp tuổi và `compatibility-west.json` — `78` cặp hợp cung) giữ ở `'draft'` (`noindex`, không vào `sitemap.xml`) cho đến khi bổ sung nội dung chuyên sâu riêng biệt cho từng cặp.
+   - Hai nhóm trang cặp (`compatibility-east.json` — `78` cặp hợp tuổi) giữ ở `'draft'` (`noindex`, không vào `sitemap.xml`) cho đến khi bổ sung nội dung chuyên sâu riêng biệt cho từng cặp.
    - Bổ sung JSON-LD (`WebApplication`, `BreadcrumbList`, `FAQPage`), liên kết chéo và mục Hỏi Đáp + ứng dụng để mỗi trang chi tiết đạt khung nội dung tối thiểu ~300 chữ.
+
+## Giai đoạn Tái cấu trúc: Chuyển 100% sang Huyền học Phương Đông & Hiệu ứng Cổ phong
+
+1. **Gỡ bỏ hoàn toàn phân khu Phương Tây, giữ `astronomy-engine` cho 24 Tiết Khí & Sóc**:
+   - Đã xóa trọn bộ `src/app/phuong-tay/`, `src/components/west/`, `src/data/west/`, `src/data/places.json`, `src/lib/west-data.ts`, `src/lib/engines/astrology-engine.ts`, `src/tests/astrology.test.ts` cùng cổng chia 50/50 cũ.
+   - Giữ nguyên gói `astronomy-engine` trong `package.json` vì `solar-terms.ts` và `lunar-calendar.ts` dùng nó để giải phương trình kinh độ Mặt Trời 24 Tiết Khí và Sóc cho Bát Tự / Lịch Âm.
+   - Khóa toàn site theo bảng màu Cổ phong Phương Đông (`#14110f`, `#e8dcc0`, `#b08d3c`, `#b3261e`, `#6b4f2a`), đưa trực tiếp 6 mục Phương Đông lên Header (*Tử Vi, Bát Tự, Gieo Quẻ, Lịch Vạn Niên, 12 Con Giáp, 14 Chính Tinh*) và tạo thêm 2 trang thư mục `/phuong-dong/con-giap` & `/phuong-dong/sao` (`sitemap.ts` xuất bản đúng `102` URL Phương Đông).
+
+2. **Bốn hệ thống hiệu ứng cổ phong thuần SVG + CSS (`transform`, `opacity`, `stroke-dashoffset`)**:
+   - Không dùng `<canvas>`, không dùng `backdrop-filter`, tự động tạm dừng khi tab ẩn (`visibilitychange`) và hạ về tĩnh khi `prefers-reduced-motion: reduce`.
+   - Gồm: (1) Vòng Tinh Bàn 12 Địa Chi ở `z-0` & Ấn triện đỏ chu sa đóng xuống (`.animate-seal-stamp`), (2) `SolarTermsCalibration.tsx` quét 24 Tiết Khí đồng bộ 4 thẻ hiệu chỉnh lịch pháp ở `/` và `/phuong-dong/bat-tu`, (3) Thiên Bàn Tử Vi 4×4 phủ 4 tia nối Tứ Hóa tự vẽ từ tâm kèm cột Nhận diện Cách Cục (`detectTuViPatterns`), và (4) Giao diện sách cổ kẻ cột dọc đóng dấu độ sáng (*Miếu, Vượng, Đắc, Bình, Hãm*) theo nhịp kèm `BigDipperConstellation.tsx`.

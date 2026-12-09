@@ -1,72 +1,99 @@
-export type RealmTheme = 'east' | 'west';
-
 export interface ThemePalette {
-  /** Nền chính (Mực / Chàm đêm) */
+  /** Nền chính — mực đêm lam (#0a0f1a) */
   bg: string;
-  /** Nền thẻ nâng nhẹ trên nền chính */
+  /** Nền sâu nhất — đêm sâu tiên sơn (#05080f) */
+  bgDeep: string;
+  /** Nền thẻ (#121b2a) — tên cũ `bgElevated` trỏ cùng giá trị */
   bgElevated: string;
-  /** Bề mặt chữ / giấy cổ (Giấy dó / Giấy da) */
+  /** Nền thẻ (#121b2a) */
+  surface: string;
+  /** Nền nổi bật khi hover (#1a2638) */
+  surfaceRaised: string;
+  /** Chữ chính ánh trăng (#e8eef2) — tên cũ `surfaceText` / `text` */
   surfaceText: string;
-  /** Chữ phụ trên nền tối */
+  /** Chữ chính ánh trăng (#e8eef2) */
+  moon: string;
+  /** Chữ chính (#e8eef2) */
+  text: string;
+  /** Chữ phụ sương lạnh (#9fb0bf) */
   textMuted: string;
-  /** Kim loại, viền (Vàng đồng / Đồng thau) */
+  /** Linh quang ngọc bích — màu nhấn CHÍNH (#6fd3c1) */
+  jade: string;
+  /** Ngọc thẫm — viền & nền nút phụ (#2e7d73) */
+  jadeDeep: string;
+  /** Kim quang / phù chú — dùng rất tiết chế (#e3c77a) */
+  spiritGold: string;
+  /** Bí danh tương thích cho lớp cũ (ánh ngọc bích #6fd3c1 thay vàng cung đình) */
   metal: string;
-  /** Nhấn chính — chỉ làm nền nút, viền, icon, dấu ấn (Chu sa / Xanh rỉ đồng) */
+  /** Đỏ chu sa — CHỈ dùng cho ấn triện, hào động, nền nút chính; không dùng cho chữ (#c0392b) */
+  cinnabar: string;
+  /** Bí danh tương thích của --cinnabar (#c0392b) */
   accentPrimary: string;
-  /** Nhấn phụ — chỉ làm nền nút phụ, viền phụ, dấu sáp (Nâu ố / Đỏ sáp) */
+  /** Nền nút phụ ngọc thẫm (#2e7d73) */
   accentSecondary: string;
-  /** Chữ nhấn sắc sáng trên nền tối */
+  /** Chữ đỏ trên nền tối (#f07167) */
+  cinnabarText: string;
+  /** Bí danh tương thích của --cinnabar-text (#f07167) */
   accentText: string;
-  /** Chữ sáng đặt trên nền nhấn chính (WCAG >= 4.5:1) */
+  /** Chữ sáng đặt trên nền đỏ chu sa (#fff8eb, WCAG >= 5.15:1) */
   onAccentPrimary: string;
-  /** Chữ sáng đặt trên nền nhấn phụ (WCAG >= 4.5:1) */
+  /** Chữ sáng đặt trên nền ngọc thẫm (#f4faf9, WCAG >= 4.63:1) */
   onAccentSecondary: string;
-  /** Chữ mực sẫm khi đặt trên bề mặt cuộn giấy dó / bản đồ giấy da */
+  /** Chữ mực lam sẫm đặt trên nền sáng ánh trăng / ngọc (#0a0f1a) */
   inkOnSurface: string;
 }
 
 export const CSS_VARIABLE_NAMES: Record<keyof ThemePalette, string> = {
   bg: '--bg',
+  bgDeep: '--bg-deep',
   bgElevated: '--bg-elevated',
+  surface: '--surface',
+  surfaceRaised: '--surface-raised',
   surfaceText: '--surface-text',
+  moon: '--moon',
+  text: '--text',
   textMuted: '--text-muted',
+  jade: '--jade',
+  jadeDeep: '--jade-deep',
+  spiritGold: '--spirit-gold',
   metal: '--metal',
+  cinnabar: '--cinnabar',
   accentPrimary: '--accent-primary',
   accentSecondary: '--accent-secondary',
+  cinnabarText: '--cinnabar-text',
   accentText: '--accent-text',
   onAccentPrimary: '--on-accent-primary',
   onAccentSecondary: '--on-accent-secondary',
   inkOnSurface: '--ink-on-surface',
 };
 
-export const THEME_TOKENS: Record<RealmTheme, ThemePalette> = {
-  east: {
-    bg: '#14110f',
-    bgElevated: '#1e1916',
-    surfaceText: '#e8dcc0',
-    textMuted: '#bfb093',
-    metal: '#b08d3c',
-    accentPrimary: '#b3261e',
-    accentSecondary: '#6b4f2a',
-    accentText: '#f28b82',
-    onAccentPrimary: '#fff8eb',
-    onAccentSecondary: '#fff8eb',
-    inkOnSurface: '#14110f',
-  },
-  west: {
-    bg: '#0f1a2e',
-    bgElevated: '#16243d',
-    surfaceText: '#d9cfb4',
-    textMuted: '#b5ab90',
-    metal: '#b8923a',
-    accentPrimary: '#3f7f74',
-    accentSecondary: '#8e2a2a',
-    accentText: '#7fd4c5',
-    onAccentPrimary: '#ffffff',
-    onAccentSecondary: '#fff8eb',
-    inkOnSurface: '#0f1a2e',
-  },
+export const EAST_THEME_PALETTE: ThemePalette = {
+  bg: '#0a0f1a',
+  bgDeep: '#05080f',
+  bgElevated: '#121b2a',
+  surface: '#121b2a',
+  surfaceRaised: '#1a2638',
+  surfaceText: '#e8eef2',
+  moon: '#e8eef2',
+  text: '#e8eef2',
+  textMuted: '#9fb0bf',
+  jade: '#6fd3c1',
+  jadeDeep: '#2e7d73',
+  spiritGold: '#e3c77a',
+  metal: '#6fd3c1',
+  cinnabar: '#c0392b',
+  accentPrimary: '#c0392b',
+  accentSecondary: '#2e7d73',
+  cinnabarText: '#f07167',
+  accentText: '#f07167',
+  onAccentPrimary: '#fff8eb',
+  onAccentSecondary: '#f4faf9',
+  inkOnSurface: '#0a0f1a',
 };
+
+export const THEME_TOKENS = {
+  east: EAST_THEME_PALETTE,
+} as const;
 
 export const WCAG_THRESHOLDS = {
   normalText: 4.5,
@@ -80,77 +107,52 @@ export interface ContrastPairRule {
   minRatio: number;
 }
 
+const TEXT_COLORS: ReadonlyArray<[keyof ThemePalette, string]> = [
+  ['moon', 'Chữ chính ánh trăng (--moon)'],
+  ['textMuted', 'Chữ phụ sương lạnh (--text-muted)'],
+  ['jade', 'Linh quang ngọc bích (--jade)'],
+  ['spiritGold', 'Kim quang bùa chú (--spirit-gold)'],
+  ['cinnabarText', 'Chữ đỏ chu sa (--cinnabar-text)'],
+];
+
+const SURFACE_COLORS: ReadonlyArray<[keyof ThemePalette, string]> = [
+  ['bgDeep', 'nền đêm sâu (--bg-deep)'],
+  ['bg', 'nền mực đêm lam (--bg)'],
+  ['surface', 'nền thẻ (--surface)'],
+  ['surfaceRaised', 'nền nổi bật (--surface-raised)'],
+];
+
 export const CONTRAST_PAIR_RULES: readonly ContrastPairRule[] = [
+  ...TEXT_COLORS.flatMap(([fg, fgLabel]) =>
+    SURFACE_COLORS.map(([bg, bgLabel]) => ({
+      label: `${fgLabel} trên ${bgLabel}`,
+      foreground: fg,
+      background: bg,
+      minRatio: WCAG_THRESHOLDS.normalText,
+    }))
+  ),
   {
-    label: 'Văn bản chính trên nền gốc',
-    foreground: 'surfaceText',
-    background: 'bg',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Văn bản chính trên nền thẻ nâng',
-    foreground: 'surfaceText',
-    background: 'bgElevated',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Văn bản phụ trên nền gốc',
-    foreground: 'textMuted',
-    background: 'bg',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Văn bản phụ trên nền thẻ nâng',
-    foreground: 'textMuted',
-    background: 'bgElevated',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Chữ nhấn sáng (--accent-text) trên nền gốc',
-    foreground: 'accentText',
-    background: 'bg',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Chữ nhấn sáng (--accent-text) trên nền thẻ nâng',
-    foreground: 'accentText',
-    background: 'bgElevated',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Chữ kim loại trên nền gốc',
-    foreground: 'metal',
-    background: 'bg',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Chữ kim loại trên nền thẻ nâng',
-    foreground: 'metal',
-    background: 'bgElevated',
-    minRatio: WCAG_THRESHOLDS.normalText,
-  },
-  {
-    label: 'Chữ sáng trên nền nút nhấn chính',
+    label: 'Chữ sáng trên nền ấn/nút đỏ chu sa (--cinnabar)',
     foreground: 'onAccentPrimary',
-    background: 'accentPrimary',
+    background: 'cinnabar',
     minRatio: WCAG_THRESHOLDS.normalText,
   },
   {
-    label: 'Chữ sáng trên nền nút nhấn phụ',
+    label: 'Chữ sáng trên nền ngọc thẫm (--jade-deep)',
     foreground: 'onAccentSecondary',
-    background: 'accentSecondary',
+    background: 'jadeDeep',
     minRatio: WCAG_THRESHOLDS.normalText,
   },
   {
-    label: 'Chữ mực sẫm trên bề mặt giấy cổ',
+    label: 'Chữ mực lam trên nền sáng ánh trăng (--moon)',
     foreground: 'inkOnSurface',
-    background: 'surfaceText',
+    background: 'moon',
     minRatio: WCAG_THRESHOLDS.normalText,
   },
   {
-    label: 'Tiêu đề lớn kim loại trên nền thẻ nâng (WCAG Large Text >= 3:1)',
-    foreground: 'metal',
-    background: 'bgElevated',
-    minRatio: WCAG_THRESHOLDS.largeText,
+    label: 'Chữ mực lam trên nút linh quang ngọc bích (--jade)',
+    foreground: 'inkOnSurface',
+    background: 'jade',
+    minRatio: WCAG_THRESHOLDS.normalText,
   },
-] as const;
+];

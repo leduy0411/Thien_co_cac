@@ -1,0 +1,722 @@
+[
+  {
+    "so": 17,
+    "ten": "Trạch Lôi Tùy",
+    "ten_han": "澤雷隨",
+    "thuong_quai": "Đoài",
+    "ha_quai": "Chấn",
+    "ma": "100110",
+    "tom_tat": "Quẻ Trạch Lôi Tùy tượng trưng cho đạo tùy thời mà thuận theo điều chính đáng, trên vui vẻ mà dưới năng động, biết buông bỏ cái tôi cố chấp để hòa nhịp cùng thời thế và lòng người.",
+    "giaiNghiaDoiThuong": "Trong cuộc sống, quẻ Tùy nhắc nhở rằng sức mạnh không nằm ở việc cưỡng ép hoàn cảnh mà ở sự linh hoạt nắm bắt thời cơ và biết lắng nghe người hiểu việc. Khi ta thuận theo lẽ phải, điều chỉnh cách làm cho hợp tình hợp lý và biết nghỉ ngơi đúng lúc, mọi việc tự nhiên hanh thông mà chẳng cần tốn sức đối đầu.",
+    "nenLam": [
+      "Lắng nghe ý kiến đóng góp từ người có kinh nghiệm và sẵn sàng điều chỉnh kế hoạch khi hoàn cảnh thay đổi",
+      "Chủ động mở rộng giao tiếp chân thành, vượt ra khỏi khuôn khổ quen thuộc để tìm cộng sự cùng chí hướng",
+      "Giữ vững nguyên tắc đạo đức cốt lõi trong khi linh hoạt về phương pháp thực hiện",
+      "Biết sắp xếp thời gian làm việc và nghỉ ngơi điều độ, thuận theo nhịp sinh học tự nhiên"
+    ],
+    "khongNenLam": [
+      "A dua chạy theo đám đông mù quáng hoặc chiều chuộng lợi ích ngắn hạn mà đánh mất lập trường",
+      "Cố chấp giữ mãi lối mòn cũ kỹ dù thời thế và nhu cầu thực tế đã thay đổi rõ rệt",
+      "Vì ham cầu sự ủng hộ hay công trạng riêng mà gây nghi kỵ với người đứng đầu hoặc đồng đội",
+      "Cố gắng gồng sức làm việc liên tục vào lúc thời cơ đã lắng xuống cần tĩnh dưỡng"
+    ],
+    "khiaCanh": {
+      "congViec": "Công việc thuận lợi khi bạn biết phối hợp ăn ý với tập thể, lắng nghe định hướng đúng đắn và kịp thời thích ứng với biến chuyển của thị trường. Tránh tự ý hành động đơn độc hoặc bảo thủ khăng khăng làm theo ý riêng.",
+      "taiChinh": "Tài chính ổn định và có cơ hội tăng tiến nếu bạn đi theo xu hướng lành mạnh, hợp tác cùng đối tác đáng tin cậy. Không nên đầu tư theo tâm lý bầy đàn hoặc ham món lợi nhỏ trước mắt mà bỏ lỡ nguồn lợi bền vững.",
+      "tinhCam": "Tình cảm hài hòa khi hai bên biết nhường nhịn, thấu hiểu và nương theo cảm xúc của nhau thay vì tranh phần hơn. Người độc thân có nhân duyên tốt qua việc chủ động ra ngoài giao lưu, gặp gỡ rộng rãi.",
+      "sucKhoe": "Cần đặc biệt chú trọng quy luật nghỉ ngơi đúng giờ, buổi tối nên buông bỏ lo toan để cơ thể hồi phục năng lượng. Tránh thức khuya làm việc quá sức khiến tinh thần mệt mỏi, dễ sinh rối loạn tiêu hóa hoặc mất ngủ."
+    },
+    "thoan_tu": {
+      "han": "隨：元亨，利貞，無咎。",
+      "phien_am": "Tùy: Nguyên hanh, lợi trinh, vô cữu.",
+      "dich": "Tùy: Rất hanh thông, giữ vững chính đạo thì có lợi, không có lỗi lầm.",
+      "giai_thich": "Đạo Tùy cốt ở chỗ biết thuận theo thời thế và theo về điều thiện, nhờ sự hài hòa giữa kẻ trên người dưới mà mọi việc thông suốt lớn lao. Tuy nhiên, thuận theo hoàn toàn khác với a dua hùa theo, nên nhất định phải giữ vững lòng chính trực thì mới gặt hái lợi ích bền lâu và tránh khỏi mọi sai lầm."
+    },
+    "dai_tuong": {
+      "han": "象曰：澤中有雷，隨。君子以嚮晦入宴息。",
+      "phien_am": "Tượng viết: Trạch trung hữu lôi, Tùy. Quân tử dĩ hướng hối nhập yến tức.",
+      "dich": "Tượng truyện nói rằng: Trong đầm có sấm, đó là quẻ Tùy. Người quân tử xem tượng ấy mà khi trời ngả chiều tối thì lui vào nghỉ ngơi yên tĩnh.",
+      "giai_thich": "Sấm thu tiếng ẩn mình trong đầm nước là dấu hiệu tự nhiên của sự chuyển từ động sang tĩnh. Người quân tử học theo quy luật trời đất, làm việc hăng hái lúc ngày sáng và biết thu mình nghỉ ngơi khi đêm xuống để dưỡng tâm sức cho chặng đường dài."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Cửu",
+        "han": "初九：官有渝，貞吉。出門交有功。",
+        "phien_am": "Sơ Cửu: Quan hữu du, trinh cát. Xuất môn giao hữu công.",
+        "dich": "Chủ kiến hay chức phận có sự thay đổi, giữ chính đạo thì tốt lành. Bước ra khỏi cửa giao thiệp rộng rãi ắt có công lao.",
+        "giai_thich": "Khi hào này động, hoàn cảnh hoặc định hướng ban đầu của bạn sẽ có chuyển biến cần linh hoạt thích nghi. Hãy mạnh dạn bước ra ngoài kết giao công tâm, không thiên vị bè phái thì ắt đạt thành quả rõ rệt."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Lục Nhị",
+        "han": "六二：係小子，失丈夫。",
+        "phien_am": "Lục Nhị: Hệ tiểu tử, thất trượng phu.",
+        "dich": "Quyến luyến gắn bó với kẻ nhỏ mọn ở gần, để mất bậc trượng phu chính đáng.",
+        "giai_thich": "Lời hào nhắc nhở bạn không thể cùng lúc theo đuổi hai đối tượng trái ngược nhau. Nếu chỉ vì tiện lợi hay tình cảm riêng tư gần gũi mà bám víu vào việc nhỏ hoặc người thiếu tầm nhìn, bạn sẽ bỏ lỡ cơ hội lớn và quý nhân đích thực."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Lục Tam",
+        "han": "六三：係丈夫，失小子。隨有求得，利居貞。",
+        "phien_am": "Lục Tam: Hệ trượng phu, thất tiểu tử. Tùy hữu cầu đắc, lợi cư trinh.",
+        "dich": "Gắn bó theo bậc trượng phu, buông bỏ kẻ nhỏ mọn. Theo như vậy có điều cầu mong ắt đạt được, nên giữ vững sự chính đáng mà an định.",
+        "giai_thich": "Bạn cần dứt khoát từ bỏ những mối bận tâm vụn vặt để hướng về người tài đức hoặc mục tiêu lớn lao hơn. Khi đã chọn đúng chỗ dựa và mục tiêu xứng đáng, hãy kiên định giữ vững phẩm hạnh, chớ dùng mưu mẹo cầu cạnh."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Cửu Tứ",
+        "han": "九四：隨有獲，貞凶。有孚在道，以明，何咎。",
+        "phien_am": "Cửu Tứ: Tùy hữu hoạch, trinh hung. Hữu phu tại đạo, dĩ minh, hà cữu.",
+        "dich": "Theo mà thu được nhiều lòng người và thành quả, dù giữ chính cũng có thể gặp hung hiểm. Nhưng nếu có lòng chí thành hợp chính đạo, lại xử sự sáng suốt rõ ràng thì có lỗi gì đâu.",
+        "giai_thich": "Khi bạn đạt được uy tín và thành tích nổi bật ở vị trí gần cấp trên, rất dễ nảy sinh sự đố kỵ hoặc hiểu lầm về quyền lực. Hãy hành xử minh bạch, đặt lợi ích chung lên hàng đầu và bày tỏ lòng thành tín rõ ràng để hóa giải mọi nghi ngờ."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Cửu Ngũ",
+        "han": "九五：孚于嘉，吉。",
+        "phien_am": "Cửu Ngũ: Phu vu gia, cát.",
+        "dich": "Thành tín gắn bó với điều tốt đẹp và bậc hiền tài, tốt lành.",
+        "giai_thich": "Đây là hào rất đẹp, báo hiệu sự tin cậy vững bền giữa bạn với những con người tử tế hoặc dự án mang giá trị chân chính. Hãy hết lòng ủng hộ lẽ phải và trọng dụng người có đức tài, mọi việc sẽ tiến triển thuận lợi."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Lục",
+        "han": "上六：拘係之，乃從維之。王用亨于西山。",
+        "phien_am": "Thượng Lục: Câu hệ chi, nãi tòng duy chi. Vương dụng hưởng vu Tây Sơn.",
+        "dich": "Giữ chặt lấy, rồi lại buộc ràng thêm cho bền vững. Bậc vương dùng lòng thành ấy tế lễ nơi Tây Sơn.",
+        "giai_thich": "Sự gắn kết đã đạt tới độ sâu nặng, bền chặt từ lòng thành kính tự nguyện chứ không phải sự ép buộc. Nếu bạn giữ trọn tâm niệm chí thành và tinh thần cống hiến vô tư, bạn sẽ cảm hóa được lòng người và dựng nên nền tảng lâu dài."
+      }
+    ]
+  },
+  {
+    "so": 18,
+    "ten": "Sơn Phong Cổ",
+    "ten_han": "山風蠱",
+    "thuong_quai": "Cấn",
+    "ha_quai": "Tốn",
+    "ma": "011001",
+    "tom_tat": "Quẻ Sơn Phong Cổ phản ánh tình trạng tích tụ hư hỏng lâu ngày do trì trệ, đồng thời mở ra vận hội lớn để chấn chỉnh, cải cách và kiến tạo lại từ gốc rễ.",
+    "giaiNghiaDoiThuong": "Gió thổi dưới chân núi bị chặn lại nên khí tù đọng, giống như công việc hay mối quan hệ để lâu không chăm chút dễ sinh vấn đề ngầm. Quẻ Cổ không đáng sợ mà là lời hiệu triệu mạnh mẽ: chỉ cần bạn thẳng thắn nhìn vào khuyết điểm, tìm rõ căn nguyên trước khi sửa và kiên trì theo dõi sau khi đổi mới, nghịch cảnh sẽ hóa thành bước ngoặt khởi sắc.",
+    "nenLam": [
+      "Thẳng thắn rà soát lại những tồn đọng kéo dài trong công việc, tài chính và nếp sống để xử lý tận gốc",
+      "Phân tích kỹ nguyên nhân gây sai sót trước khi hành động và lập kế hoạch giám sát cẩn mật sau khi sửa chữa",
+      "Chấn hưng tinh thần bản thân và tập thể bằng kỷ luật rõ ràng đi kèm sự giáo dưỡng, nâng cao năng lực",
+      "Chọn cách tiếp cận phù hợp từng đối tượng: kiên quyết với thói quen xấu nhưng mềm mỏng, khéo léo với người thân"
+    ],
+    "khongNenLam": [
+      "Lờ đi những dấu hiệu hư hỏng ban đầu hoặc chần chừ trì hoãn khiến rắc rối nhỏ trở thành khủng hoảng lớn",
+      "Cải cách nóng vội, cứng nhắc áp đặt gây tổn thương tình cảm gia đình hoặc làm rạn nứt quan hệ cộng tác",
+      "Đổ lỗi hoàn toàn cho tiền nhân hay hoàn cảnh mà không chịu đứng ra gánh vác trách nhiệm khắc phục",
+      "Chỉ sửa chữa qua loa bề nổi cho xong chuyện mà bỏ mặc căn nguyên cũ tiếp tục tái diễn"
+    ],
+    "khiaCanh": {
+      "congViec": "Đã đến lúc tái cấu trúc quy trình, thanh lọc những thói quen làm việc trì trệ và giải quyết dứt điểm sai sót cũ. Nếu bạn dũng cảm đảm nhận việc khó và cải tổ bài bản, uy tín cùng cơ hội thăng tiến sẽ mở rộng đáng kể.",
+      "taiChinh": "Cần kiểm tra kỹ sổ sách, khoản nợ cũ, hợp đồng tồn đọng hoặc những lỗ hổng chi tiêu kéo dài. Dứt khoát cắt bỏ khoản thất thoát và thiết lập lại kỷ luật ngân sách sẽ giúp tài chính sớm khởi sắc trở lại.",
+      "tinhCam": "Những khúc mắc cũ tích tụ lâu ngày cần được khơi thông bằng sự chân thành và mềm mỏng thay vì im lặng né tránh. Khi cả hai cùng nhìn nhận sai sót để sửa đổi, tình cảm gia đình sẽ được chữa lành và bền chặt hơn.",
+      "sucKhoe": "Đề phòng các chứng bệnh mạn tính, suy nhược do tích tụ mệt mỏi lâu ngày hoặc thói quen sinh hoạt thiếu điều độ. Nên chủ động thăm khám định kỳ, thanh lọc cơ thể và thay đổi nếp ăn ngủ lành mạnh ngay từ bây giờ."
+    },
+    "thoan_tu": {
+      "han": "蠱：元亨，利涉大川。先甲三日，後甲三日。",
+      "phien_am": "Cổ: Nguyên hanh, lợi thiệp đại xuyên. Tiên giáp tam nhật, hậu giáp tam nhật.",
+      "dich": "Cổ: Rất hanh thông, có lợi khi vượt sông lớn. Trước ngày Giáp ba ngày, sau ngày Giáp ba ngày.",
+      "giai_thich": "Sự đổ nát cực điểm chính là lúc cần công cuộc chấn hưng mạnh mẽ, nếu biết dấn thân vượt qua thử thách lớn thì sẽ đạt tới hanh thông rực rỡ. Trước ngày Giáp ba ngày là ngày Tân (biết tự đổi mới, truy xét căn nguyên), sau ngày Giáp ba ngày là ngày Đinh (dặn dò cẩn trọng, duy trì thành quả), dạy ta làm việc cải cách phải chu đáo cả trước lẫn sau."
+    },
+    "dai_tuong": {
+      "han": "象曰：山下有風，蠱。君子以振民育德。",
+      "phien_am": "Tượng viết: Sơn hạ hữu phong, Cổ. Quân tử dĩ chấn dân dục đức.",
+      "dich": "Tượng truyện nói rằng: Dưới núi có gió, đó là quẻ Cổ. Người quân tử xem tượng ấy mà chấn hưng dân chúng và nuôi dưỡng đức hạnh.",
+      "giai_thich": "Gió thổi dưới núi làm lay động vạn vật, núi vững chãi làm chỗ nương tựa. Người quân tử trước thời buổi suy vi biết khơi dậy tinh thần phấn chấn cho mọi người chung quanh, đồng thời tự bồi đắp phẩm hạnh vững vàng từ bên trong để làm nền tảng đổi mới lâu dài."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Lục",
+        "han": "初六：幹父之蠱，有子，考無咎，厲終吉。",
+        "phien_am": "Sơ Lục: Cán phụ chi cổ, hữu tử, khảo vô cữu, lệ chung cát.",
+        "dich": "Sửa chữa việc hư hỏng của cha để lại; có người con gánh vác như thế nên người cha quá cố không mang lỗi; tuy có phần nguy khó nhưng sau cùng tốt lành.",
+        "giai_thich": "Vấn đề mới chớm phát sinh từ nền nếp cũ nên vẫn còn dễ uốn nắn nếu bạn kịp thời ra tay. Đừng chủ quan xem nhẹ, hãy giữ thái độ cẩn trọng và tinh thần trách nhiệm cao thì kết quả cuối cùng sẽ rất tốt đẹp."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Cửu Nhị",
+        "han": "九二：幹母之蠱，不可貞。",
+        "phien_am": "Cửu Nhị: Cán mẫu chi cổ, bất khả trinh.",
+        "dich": "Sửa chữa việc hư hỏng của mẹ để lại, không nên quá cứng nhắc cố chấp.",
+        "giai_thich": "Khi xử lý sai sót liên quan đến người thân, chuyện nội bộ hoặc đối tượng giàu cảm xúc, bạn cần dùng sự mềm dẻo, kiên nhẫn và lời lẽ khéo léo để thuyết phục. Quá gay gắt hay cố chấp đúng sai sẽ dễ làm hỏng tình cảm mà việc cũng khó thành."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Cửu Tam",
+        "han": "九三：幹父之蠱，小有悔，無大咎。",
+        "phien_am": "Cửu Tam: Cán phụ chi cổ, tiểu hữu hối, vô đại cữu.",
+        "dich": "Sửa chữa việc hư hỏng của cha để lại, có chút hối tiếc nhỏ nhưng không có lỗi lớn.",
+        "giai_thich": "Tính cách quyết liệt giúp bạn nhanh chóng dẹp bỏ cái sai, song cách làm hơi vội vàng cứng rắn có thể khiến người xung quanh phật lòng đôi chút. Dù có chút áy náy nhỏ nhưng vì động cơ ngay thẳng và giải quyết được việc nên không gây hậu quả lớn."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Lục Tứ",
+        "han": "六四：裕父之蠱，往見吝。",
+        "phien_am": "Lục Tứ: Dụ phụ chi cổ, vãng kiến lận.",
+        "dich": "Khoan dung trì hoãn trước việc hư hỏng của cha để lại, cứ thế tiến tới ắt thấy đáng tiếc hổ thẹn.",
+        "giai_thich": "Sự cả nể, nhu nhược hoặc để mặc sai sót trôi qua sẽ khiến rắc rối ngày càng phình to ngoài tầm kiểm soát. Bạn cần chấm dứt thái độ chần chừ, tìm người có năng lực hỗ trợ và hành động dứt khoát ngay."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Lục Ngũ",
+        "han": "六五：幹父之蠱，用譽。",
+        "phien_am": "Lục Ngũ: Cán phụ chi cổ, dụng dự.",
+        "dich": "Sửa chữa việc hư hỏng của cha để lại, được tiếng khen ngợi.",
+        "giai_thich": "Bạn biết phát huy vị thế trung dung và khéo léo nhờ cậy những cộng sự tài năng để chỉnh đốn lại toàn cục. Nhờ biết dùng người đúng chỗ và làm việc hợp đạo lý, công cuộc sửa sai của bạn sẽ đem lại danh tiếng tốt đẹp."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Cửu",
+        "han": "上九：不事王侯，高尚其事。",
+        "phien_am": "Thượng Cửu: Bất sự vương hầu, cao thượng kỳ sự.",
+        "dich": "Không phụng sự vương hầu, giữ chí hướng và việc làm của mình cho thanh cao.",
+        "giai_thich": "Khi đã đứng ngoài guồng xoáy tranh đoạt quyền lợi thế tục, bạn chọn giữ gìn nhân cách độc lập và theo đuổi giá trị tinh thần thanh sạch. Đây là lúc thích hợp để chuyên tâm tu dưỡng, nghiên cứu hoặc làm những việc có ích theo lý tưởng riêng."
+      }
+    ]
+  },
+  {
+    "so": 19,
+    "ten": "Địa Trạch Lâm",
+    "ten_han": "地澤臨",
+    "thuong_quai": "Khôn",
+    "ha_quai": "Đoài",
+    "ma": "110000",
+    "tom_tat": "Quẻ Địa Trạch Lâm biểu thị khí thế lớn mạnh đang tiến lên đầy sinh lực, lấy đức độ bao dung và sự dẫn dắt sáng suốt để cảm hóa lòng người, song luôn nhắc nhở biết phòng xa lúc thịnh.",
+    "giaiNghiaDoiThuong": "Đất cao bao bọc lấy đầm nước sâu, vừa thể hiện sự gần gũi chăm lo của người dẫn dắt vừa báo hiệu vận trình đang đi lên rõ rệt. Quẻ Lâm mang đến thời cơ mở mang sự nghiệp và kết nối nhân tâm, nhưng đồng thời khuyên bạn đừng vì đang thuận lợi mà chủ quan, hãy biết nhìn xa trông rộng để giữ thành quả dài lâu.",
+    "nenLam": [
+      "Tận dụng giai đoạn vận khí đang tăng trưởng để triển khai kế hoạch quan trọng một cách bài bản",
+      "Chú trọng đào tạo, chia sẻ kiến thức và nâng đỡ người dưới quyền bằng tấm lòng chân thành, bao dung",
+      "Chủ động lắng nghe, trọng dụng người hiền tài và xây dựng sự đồng thuận từ nền tảng cơ sở",
+      "Lập phương án dự phòng từ sớm khi mọi việc còn đang thuận buồm xuôi gió để ứng phó biến động về sau"
+    ],
+    "khongNenLam": [
+      "Tự mãn, kiêu ngạo khi thấy thành công bước đầu mà quên mất quy luật thịnh rồi sẽ đến lúc suy",
+      "Dùng lời nói ngọt ngào sáo rỗng, hứa hẹn suông để lấy lòng người khác thay vì hành động thực chất",
+      "Nóng vội mở rộng quá mức khả năng quản lý mà thiếu kế hoạch kiểm soát rủi ro dài hạn",
+      "Xa cách thực tế, áp đặt mệnh lệnh từ trên xuống mà không tìm hiểu tâm tư của người xung quanh"
+    ],
+    "khiaCanh": {
+      "congViec": "Sự nghiệp bước vào đà thăng tiến rõ rệt, dễ nhận được sự tín nhiệm và cơ hội lãnh đạo hoặc mở rộng dự án. Cần duy trì phong thái khiêm tốn, trọng dụng người tài và chuẩn bị sẵn kịch bản dự phòng cho chu kỳ tiếp theo.",
+      "taiChinh": "Tài vận khởi sắc, dòng tiền tăng trưởng tích cực nhờ nền tảng tích lũy và cơ hội hợp tác tốt. Nên dành một phần lợi nhuận vào quỹ dự trữ an toàn thay vì dốc hết vốn liếng vào những cuộc chơi mạo hiểm.",
+      "tinhCam": "Mối quan hệ ấm áp, gần gũi và ngày càng sâu sắc nhờ sự quan tâm chân thành và lòng bao dung lẫn nhau. Tránh dùng lời ngon tiếng ngọt thiếu thành thật vì sự tin cậy mới là gốc rễ của hạnh phúc lâu dài.",
+      "sucKhoe": "Thể trạng nhìn chung sung mãn, tinh thần phấn chấn và khả năng hồi phục tốt. Tuy vậy không nên ỷ vào sức khỏe đang tốt mà làm việc quá độ hay ăn uống thả phanh, cần duy trì dưỡng sinh đều đặn."
+    },
+    "thoan_tu": {
+      "han": "臨：元亨，利貞。至于八月有凶。",
+      "phien_am": "Lâm: Nguyên hanh, lợi trinh. Chí vu bát nguyệt hữu hung.",
+      "dich": "Lâm: Rất hanh thông, giữ vững chính đạo thì có lợi. Đến tháng tám thì có điều hung hiểm.",
+      "giai_thich": "Hai hào dương từ dưới vươn lên đầy sức sống khiến thời vận rất hanh thông, chỉ cần giữ vững sự ngay thẳng thì mọi sự đều sinh lợi lớn. Câu 'đến tháng tám có hung' nhắc nhở quy luật âm dương tiêu trưởng của trời đất: khi đang ở thời hưng thịnh nhất phải biết lo xa, chuẩn bị trước lúc khí thế suy giảm."
+    },
+    "dai_tuong": {
+      "han": "象曰：澤上有地，臨。君子以教思無窮，容保民無疆。",
+      "phien_am": "Tượng viết: Trạch thượng hữu địa, Lâm. Quân tử dĩ giáo tư vô cùng, dung bảo dân vô cương.",
+      "dich": "Tượng truyện nói rằng: Trên đầm có đất, đó là quẻ Lâm. Người quân tử xem tượng ấy mà giữ tấm lòng giáo hóa không cùng, bao dung che chở dân chúng không bờ bến.",
+      "giai_thich": "Đầm sâu có nguồn nước bất tận, đất rộng chở che muôn loài không phân biệt. Người quân tử noi theo đức ấy mà bền bỉ dìu dắt, truyền trao điều hay lẽ phải cho người đời và mở rộng tấm lòng nhân hậu để bảo bọc cộng đồng."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Cửu",
+        "han": "初九：咸臨，貞吉。",
+        "phien_am": "Sơ Cửu: Hàm lâm, trinh cát.",
+        "dich": "Cảm thông cùng tiến tới, giữ chính đạo thì tốt lành.",
+        "giai_thich": "Bước khởi đầu có sự đồng lòng và thiện cảm từ xung quanh giúp bạn thuận lợi tiến lên. Hãy giữ vững tâm thế ngay thẳng, làm việc bằng thực lực chân chính thì đường tiến thân sẽ hanh thông vững chắc."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Cửu Nhị",
+        "han": "九二：咸臨，吉，無不利。",
+        "phien_am": "Cửu Nhị: Hàm lâm, cát, vô bất lợi.",
+        "dich": "Cảm thông cùng tiến tới, tốt lành, không gì là không có lợi.",
+        "giai_thich": "Đây là thời điểm sức mạnh nội tại hòa hợp cùng sự ủng hộ của cấp trên và tập thể, tạo nên vận hội đặc biệt thuận lợi. Cứ tự tin triển khai dự định đúng đắn, bạn sẽ đạt kết quả trọn vẹn trên nhiều phương diện."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Lục Tam",
+        "han": "六三：甘臨，無攸利。既憂之，無咎。",
+        "phien_am": "Lục Tam: Cam lâm, vô du lợi. Ký ưu chi, vô cữu.",
+        "dich": "Dùng lời ngọt ngào nịnh hót để tiếp cận, chẳng có lợi ích gì. Nhưng nếu biết lo ngại mà sửa mình thì không có lỗi.",
+        "giai_thich": "Lấy sự khéo miệng hay ve vuốt bề ngoài để cầu lợi sẽ sớm bị nhìn thấu và không mang lại kết quả bền vững. Nếu bạn kịp thời tỉnh ngộ, lo lắng chấn chỉnh lại thái độ cho chân thực thì vẫn tránh được sai lầm."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Lục Tứ",
+        "han": "六四：至臨，無咎。",
+        "phien_am": "Lục Tứ: Chí lâm, vô cữu.",
+        "dich": "Đến gần một cách chân thành tột mực, không có lỗi.",
+        "giai_thich": "Dù ở vị trí cao hay có kinh nghiệm hơn, bạn vẫn khiêm nhường hạ mình lắng nghe và cộng tác chân tình với người dưới có thực tài. Sự tôn trọng tận tâm ấy giúp công việc trôi chảy và tránh mọi vấp váp."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Lục Ngũ",
+        "han": "六五：知臨，大君之宜，吉。",
+        "phien_am": "Lục Ngũ: Trí lâm, đại quân chi nghi, cát.",
+        "dich": "Dùng sự sáng suốt để cai quản, thật hợp với đạo của bậc đại quân, tốt lành.",
+        "giai_thich": "Trí tuệ lớn của người lãnh đạo không phải là ôm đồm làm thay mọi thứ, mà là biết nhận diện và giao quyền cho đúng người hiền tài. Khi bạn giữ tâm sáng suốt và tin cậy người xứng đáng, đại sự tất thành."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Lục",
+        "han": "上六：敦臨，吉，無咎。",
+        "phien_am": "Thượng Lục: Đôn lâm, cát, vô cữu.",
+        "dich": "Lấy lòng đôn hậu chân thành mà đối đãi, tốt lành, không có lỗi.",
+        "giai_thich": "Dù đã ở cuối chặng đường hay không còn trực tiếp tranh đua, tấm lòng đôn hậu, rộng lượng và thiện chí giúp đỡ người đi sau vẫn đem lại phúc lành lớn. Sự tử tế chân thành luôn là tấm khiên bảo vệ bạn khỏi mọi lỗi lầm."
+      }
+    ]
+  },
+  {
+    "so": 20,
+    "ten": "Phong Địa Quán",
+    "ten_han": "風地觀",
+    "thuong_quai": "Tốn",
+    "ha_quai": "Khôn",
+    "ma": "000011",
+    "tom_tat": "Quẻ Phong Địa Quán đề cao sự quan sát sâu rộng và tấm gương đạo đức tự thân: nhìn rõ thời cuộc, soi xét chính mình và cảm hóa người khác bằng sự thành kính trang nghiêm.",
+    "giaiNghiaDoiThuong": "Gió thổi lướt khắp mặt đất chạm đến mọi ngóc ngách, biểu trưng cho cái nhìn bao quát, tinh tường và sức lan tỏa tự nhiên của nhân cách. Gặp quẻ Quán, bạn chưa nên vội vã hành động lớn mà hãy lùi lại quan sát kỹ bức tranh toàn cảnh, tự kiểm điểm lại lời nói việc làm của mình và giữ thái độ nghiêm túc, mẫu mực trong từng chi tiết nhỏ.",
+    "nenLam": [
+      "Tĩnh tâm quan sát toàn diện tình hình và lắng nghe phản hồi thực tế trước khi đưa ra quyết định lớn",
+      "Tự soi xét lại động cơ, năng lực và hành vi của bản thân để xác định đúng lúc nên tiến hay nên lui",
+      "Giữ phong thái điềm đạm, thành tín và mẫu mực từ những việc nhỏ để tạo uy tín tự nhiên",
+      "Học hỏi tầm nhìn rộng mở từ những bậc thầy, môi trường chuẩn mực hoặc mô hình thành công đi trước"
+    ],
+    "khongNenLam": [
+      "Đánh giá con người và sự việc qua cái nhìn phiến diện, nông cạn hoặc chỉ nghe lời đồn thổi một chiều",
+      "Hành động hấp tấp theo cảm tính khi chưa nắm rõ bản chất vấn đề và các hệ quả lâu dài",
+      "Chỉ lo phô trương hình thức lễ nghi rườm rà bên ngoài mà đánh mất lòng thành kính thật sự bên trong",
+      "Nhìn ngó soi mói lỗi lầm của người khác mà quên tự phản tỉnh khuyết điểm của chính mình"
+    ],
+    "khiaCanh": {
+      "congViec": "Đây là giai đoạn thích hợp để nghiên cứu, đánh giá chiến lược, học hỏi chuyên môn và hoàn thiện quy chuẩn cá nhân hơn là liều lĩnh mở rộng ồ ạt. Nếu bạn giữ tác phong gương mẫu và tầm nhìn xa, quý nhân sẽ nhận ra giá trị của bạn.",
+      "taiChinh": "Nên giữ thái độ thận trọng, dành thời gian khảo sát kỹ thị trường và kiểm tra minh bạch mọi thông tin trước khi xuống tiền. Tránh đầu tư theo cảm xúc nhất thời hay những lời quảng cáo hào nhoáng thiếu cơ sở.",
+      "tinhCam": "Cần nhìn sâu vào nhu cầu thật sự và giá trị sống của nhau thay vì chỉ chú ý vẻ bề ngoài hay những tiểu tiết vụn vặt. Sự tôn trọng, chân thành và cách sống mẫu mực sẽ nuôi dưỡng lòng tin bền vững trong gia đình.",
+      "sucKhoe": "Hãy lắng nghe kỹ các tín hiệu tinh tế của cơ thể, chú ý cân bằng giữa tinh thần và thể chất qua thiền định, đi bộ hoặc hít thở sâu. Môi trường sống thoáng đãng và tâm trí tĩnh tại là liều thuốc quý nhất lúc này."
+    },
+    "thoan_tu": {
+      "han": "觀：盥而不薦，有孚顒若。",
+      "phien_am": "Quán: Quán nhi bất tiến, hữu phu ngung nhược.",
+      "dich": "Quán: Như lúc mới rửa tay chuẩn bị tế lễ mà chưa dâng lễ vật, có lòng chí thành và vẻ trang nghiêm đáng kính ngưỡng.",
+      "giai_thich": "Trong nghi lễ xưa, khoảnh khắc người chủ tế vừa rửa tay thanh tịnh chuẩn bị hành lễ là lúc tâm ý tập trung và thành kính nhất, chưa bị phân tán bởi thủ tục dâng lễ phức tạp về sau. Quẻ dạy rằng sức cảm hóa lớn nhất đến từ nội tâm chân thành, trang nghiêm và nhất quán, khiến người xung quanh tự nhiên kính phục noi theo."
+    },
+    "dai_tuong": {
+      "han": "象曰：風行地上，觀。先王以省方，觀民設教。",
+      "phien_am": "Tượng viết: Phong hành địa thượng, Quán. Tiên vương dĩ tỉnh phương, quán dân thiết giáo.",
+      "dich": "Tượng truyện nói rằng: Gió thổi trên mặt đất, đó là quẻ Quán. Các bậc tiên vương xem tượng ấy mà đi tuần du xem xét bốn phương, quan sát dân tình để đặt ra phép giáo hóa.",
+      "giai_thich": "Gió thổi khắp chốn giúp nhận biết địa thế, phong tục của từng vùng đất. Người có trách nhiệm dẫn dắt cần đi sâu vào thực tế, thấu hiểu hoàn cảnh và tâm tư của mọi người trước khi đặt ra quy định hay định hướng giáo dục phù hợp."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Lục",
+        "han": "初六：童觀，小人無咎，君子吝。",
+        "phien_am": "Sơ Lục: Đồng quán, tiểu nhân vô cữu, quân tử lận.",
+        "dich": "Nhìn ngó nông cạn như trẻ thơ; người tầm thường thì không có lỗi, nhưng người quân tử thì đáng hổ thẹn.",
+        "giai_thich": "Tầm nhìn hiện tại của bạn có thể còn hạn hẹp, mới chỉ thấy bề mặt mà chưa nắm được quy luật sâu xa. Với việc thường nhật điều đó chưa gây hại ngay, nhưng nếu bạn mang hoài bão lớn thì cần mở mang tri thức và học hỏi nghiêm túc hơn."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Lục Nhị",
+        "han": "六二：闚觀，利女貞。",
+        "phien_am": "Lục Nhị: Khuy quán, lợi nữ trinh.",
+        "dich": "Nhìn qua khe cửa, chỉ có lợi cho sự chính bền của người giữ việc nội trợ.",
+        "giai_thich": "Cách nhìn từ một góc hẹp bên trong khiến bạn chỉ nắm được một phần nhỏ của sự thật. Nếu đang lo liệu việc gia đình hay phần việc cụ thể kín đáo thì vẫn ổn thỏa, nhưng để gánh vác đại sự bạn cần bước ra ngoài mở rộng tầm mắt."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Lục Tam",
+        "han": "六三：觀我生，進退。",
+        "phien_am": "Lục Tam: Quán ngã sinh, tiến thoái.",
+        "dich": "Tự quan sát đạo đức và hành vi của bản thân mình để quyết định nên tiến hay nên lui.",
+        "giai_thich": "Bạn đang đứng ở ngã rẽ quan trọng giữa tiến bước và rút lui. Thay vì nhìn ngó người khác để chạy theo, hãy đánh giá trung thực năng lực, phẩm hạnh và hoàn cảnh hiện tại của chính mình để lựa chọn bước đi sáng suốt nhất."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Lục Tứ",
+        "han": "六四：觀國之光，利用賓于王。",
+        "phien_am": "Lục Tứ: Quán quốc chi quang, lợi dụng tân vu vương.",
+        "dich": "Chiêm ngưỡng vẻ sáng ngời thịnh trị của đất nước, có lợi khi được làm thượng khách nơi bậc vương giả.",
+        "giai_thich": "Tầm nhìn sáng suốt giúp bạn nhận ra những giá trị tốt đẹp và cơ hội lớn ở tầm vĩ mô. Đây là thời điểm thuận lợi để bạn ra mắt tài năng, hợp tác với tổ chức uy tín hoặc cống hiến dưới trướng người lãnh đạo minh triết."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Cửu Ngũ",
+        "han": "九五：觀我生，君子無咎。",
+        "phien_am": "Cửu Ngũ: Quán ngã sinh, quân tử vô cữu.",
+        "dich": "Quan sát đức hạnh và việc làm của chính mình, giữ được đức người quân tử thì không có lỗi.",
+        "giai_thich": "Ở vị trí được nhiều người trông vào, mọi lời nói và hành động của bạn đều có sức ảnh hưởng sâu rộng. Hãy thường xuyên tự kiểm điểm xem cách sống của mình có thực sự đem lại điều tốt đẹp cho tập thể hay không để xứng đáng với niềm tin."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Cửu",
+        "han": "上九：觀其生，君子無咎。",
+        "phien_am": "Thượng Cửu: Quán kỳ sinh, quân tử vô cữu.",
+        "dich": "Quan sát lại cả đời đức hạnh của mình, giữ trọn đức người quân tử thì không có lỗi.",
+        "giai_thich": "Dù không còn ở trung tâm quyền lực, nhân cách và dấu ấn cả đời của bạn vẫn là tấm gương để người đời chiêm nghiệm. Hãy giữ vững sự cẩn trọng và liêm chính cho đến phút cuối để tiếng thơm còn mãi không tì vết."
+      }
+    ]
+  },
+  {
+    "so": 21,
+    "ten": "Hỏa Lôi Phệ Hạp",
+    "ten_han": "火雷噬嗑",
+    "thuong_quai": "Ly",
+    "ha_quai": "Chấn",
+    "ma": "100101",
+    "tom_tat": "Quẻ Hỏa Lôi Phệ Hạp mang hình tượng cắn đứt vật cản mắc giữa hai hàm để miệng khép lại được, tượng trưng cho sự quyết đoán, minh bạch và kỷ cương nhằm loại bỏ chướng ngại cản trở sự hòa hợp.",
+    "giaiNghiaDoiThuong": "Trong công việc cũng như cuộc sống, có những lúc sự hòa hợp bị ngăn cách bởi hiểu lầm kéo dài, quy định mập mờ hay người cố tình gây cản trở. Quẻ Phệ Hạp khuyên bạn không được né tránh mà cần kết hợp sự sáng suốt (Lửa) với hành động dứt khoát (Sấm), xử lý thẳng thắn, công minh đúng mức để khơi thông bế tắc và lập lại trật tự.",
+    "nenLam": [
+      "Nhận diện rõ điểm nghẽn hoặc nguyên nhân gây mâu thuẫn để giải quyết dứt điểm, không để kéo dài",
+      "Thiết lập nguyên tắc, thỏa thuận và ranh giới minh bạch, xử lý mọi việc công bằng không thiên vị",
+      "Kết hợp sự thấu đáo sáng suốt với thái độ kiên quyết, dám chịu khó để vượt qua trở ngại cứng đầu",
+      "Chấn chỉnh kịp thời các sai phạm ngay khi còn nhỏ để ngăn ngừa hậu quả nghiêm trọng về sau"
+    ],
+    "khongNenLam": [
+      "Cả nể bao che cho sai phạm hoặc lảng tránh đối thoại thẳng thắn khiến hiểu lầm ngày càng sâu sắc",
+      "Xử lý nóng giận cảm tính, trừng phạt quá đà hoặc thiếu chứng cứ rõ ràng gây oan ức và oán hận",
+      "Cố chấp ngoan cố bỏ ngoài tai những lời góp ý và cảnh báo chân thành từ người xung quanh",
+      "Ký kết hoặc thỏa thuận mập mờ thiếu văn bản, điều khoản ràng buộc rõ ràng khi hợp tác"
+    ],
+    "khiaCanh": {
+      "congViec": "Xuất hiện trở ngại, tranh chấp quyền lợi hoặc khâu ách tắc cần bạn đứng ra phân xử minh bạch và chấn chỉnh kỷ luật. Sự quyết đoán đi cùng công tâm sẽ giúp bạn tháo gỡ bế tắc và củng cố uy tín lãnh đạo.",
+      "taiChinh": "Cần rà soát chặt chẽ hợp đồng, công nợ và các điều khoản pháp lý; nếu có tranh chấp tiền bạc nên giải quyết rõ ràng dựa trên chứng từ minh bạch. Không nên cho vay mượn thiếu cam kết hoặc hợp tác với người thiếu chữ tín.",
+      "tinhCam": "Giữa hai người có thể tồn tại nút thắt, sự hiểu lầm hoặc yếu tố bên ngoài chen ngang cần thẳng thắn đối diện để tháo gỡ. Nói rõ lòng mình một cách công bằng, tôn trọng và dứt khoát sẽ giúp quan hệ trở lại thông suốt.",
+      "sucKhoe": "Chú ý đến hệ tiêu hóa, răng miệng, cổ họng và các chứng viêm nhiễm hoặc tắc nghẽn khí huyết. Nên ăn uống điều độ, nhai kỹ, hạn chế đồ cay nóng kích thích và giữ tinh thần bớt căng thẳng gay gắt."
+    },
+    "thoan_tu": {
+      "han": "噬嗑：亨，利用獄。",
+      "phien_am": "Phệ Hạp: Hanh, lợi dụng ngục.",
+      "dich": "Phệ Hạp: Hanh thông, có lợi trong việc xét xử hình ngục.",
+      "giai_thich": "Giữa hai hàm có vật cứng cản trở khiến miệng không thể khép lại, chỉ khi cắn đứt vật cản ấy thì sự thông suốt mới được khôi phục. Vì vậy đạo của quẻ là dùng sự sáng suốt kết hợp uy nghiêm để phân minh phải trái, thi hành kỷ cương pháp luật đúng mực nhằm giữ gìn sự công bằng chung."
+    },
+    "dai_tuong": {
+      "han": "象曰：雷電，噬嗑。先王以明罰敕法。",
+      "phien_am": "Tượng viết: Lôi điện, Phệ Hạp. Tiên vương dĩ minh phạt sắc pháp.",
+      "dich": "Tượng truyện nói rằng: Sấm và chớp, đó là quẻ Phệ Hạp. Các bậc tiên vương xem tượng ấy mà làm sáng tỏ hình phạt và chấn chỉnh pháp luật.",
+      "giai_thich": "Ánh chớp rọi sáng không sót điều gì, tiếng sấm rền vang đầy uy lực răn đe. Người nắm giữ kỷ cương phải làm cho quy định rõ ràng minh bạch như ánh sáng và thực thi nghiêm minh như tiếng sấm để phòng ngừa sai phạm ngay từ gốc."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Cửu",
+        "han": "初九：屨校滅趾，無咎。",
+        "phien_am": "Sơ Cửu: Cú hiệu diệt chỉ, vô cữu.",
+        "dich": "Chân mang cùm gỗ che mất ngón chân, không có lỗi.",
+        "giai_thich": "Khi mới chớm bước sai mà gặp sự ngăn chặn hay nhắc nhở kịp thời, đó thực ra lại là điều may mắn. Hãy biết dừng lại và rút kinh nghiệm ngay từ vấp váp nhỏ đầu tiên để tránh sa lầy vào lỗi lầm lớn."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Lục Nhị",
+        "han": "六二：噬膚滅鼻，無咎。",
+        "phien_am": "Lục Nhị: Phệ phu diệt tỵ, vô cữu.",
+        "dich": "Cắn vào miếng thịt mềm đến ngập cả mũi, không có lỗi.",
+        "giai_thich": "Việc xử lý vấn đề nhìn qua tưởng dễ nhưng gặp đối tượng cứng đầu nên buộc bạn phải ra tay dứt khoát và mạnh mẽ hơn bình thường. Nhờ tâm thế công minh trung chính, dù có chút va chạm căng thẳng ban đầu nhưng bạn vẫn hoàn thành việc mà không mang lỗi."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Lục Tam",
+        "han": "六三：噬腊肉，遇毒。小吝，無咎。",
+        "phien_am": "Lục Tam: Phệ tích nhục, ngộ độc. Tiểu lận, vô cữu.",
+        "dich": "Cắn miếng thịt khô cứng, lại gặp phải chất độc. Có chút đáng tiếc nhỏ nhưng không có lỗi.",
+        "giai_thich": "Bạn phải giải quyết một rắc rối lâu ngày rất khó nhằn, thậm chí dễ chuốc lấy sự chống đối hoặc lời oán trách không hay khi thực lực bản thân chưa thật vững. Tuy có phần vất vả bẽ bàng đôi chút nhưng vì đứng về lẽ phải nên không bị trách cứ."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Cửu Tứ",
+        "han": "九四：噬乾胏，得金矢，利艱貞，吉。",
+        "phien_am": "Cửu Tứ: Phệ can tử, đắc kim thỉ, lợi gian trinh, cát.",
+        "dich": "Cắn miếng thịt khô có xương, được mũi tên bằng kim loại; giữ lòng chính bền trong gian khó thì có lợi, tốt lành.",
+        "giai_thich": "Chướng ngại trước mắt rất gai góc và đòi hỏi bản lĩnh lớn, nhưng quá trình vượt qua lại giúp bạn rèn luyện sự cương trực sáng suốt như mũi tên kim loại. Hãy kiên trì giữ vững chính đạo giữa gian nan, thắng lợi tốt đẹp đang chờ phía trước."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Lục Ngũ",
+        "han": "六五：噬乾肉，得黃金，貞厲，無咎。",
+        "phien_am": "Lục Ngũ: Phệ can nhục, đắc hoàng kim, trinh lệ, vô cữu.",
+        "dich": "Cắn miếng thịt khô, được vàng ròng; giữ vững chính đạo và biết lo sợ cảnh giác thì không có lỗi.",
+        "giai_thich": "Ở vị trí cầm cân nảy mực, bạn có đầy đủ thẩm quyền và sự trung hậu để giải quyết việc khó và thu về giá trị quý báu như vàng ròng. Tuy nhiên phải luôn giữ tâm cảnh giác, thận trọng không tự mãn thì mới tránh được sai sót."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Cửu",
+        "han": "上九：何校滅耳，凶。",
+        "phien_am": "Thượng Cửu: Hà hiệu diệt nhĩ, hung.",
+        "dich": "Đeo gông gỗ trên cổ che lấp cả hai tai, rất hung hiểm.",
+        "giai_thich": "Hào động này là lời cảnh tỉnh nghiêm khắc đối với thái độ ngoan cố, tự phụ và bỏ ngoài tai mọi lời khuyên răn. Nếu vẫn khăng khăng đi theo đường sai mà không chịu lắng nghe sửa đổi, hậu quả nặng nề khó lòng tránh khỏi."
+      }
+    ]
+  },
+  {
+    "so": 22,
+    "ten": "Sơn Hỏa Bí",
+    "ten_han": "山火賁",
+    "thuong_quai": "Cấn",
+    "ha_quai": "Ly",
+    "ma": "101001",
+    "tom_tat": "Quẻ Sơn Hỏa Bí nói về đạo văn sức và vẻ đẹp hài hòa giữa hình thức với nội dung, dạy con người biết tôn vinh cái đẹp một cách thanh nhã nhưng luôn lấy bản chất chân thực làm gốc.",
+    "giaiNghiaDoiThuong": "Ngọn lửa sáng dưới chân núi làm rạng rỡ cỏ cây hoa lá, ví như lễ nghi, ngôn từ và cách trình bày tinh tế giúp giá trị bên trong thêm phần tỏa sáng. Tuy nhiên quẻ Bí nhắc ta rằng hình thức chỉ làm đẹp thêm cho điều vốn có thực chất; chớ vì chạy theo hào nhoáng bề ngoài mà quên mất sự mộc mạc, chân thành mới là vẻ đẹp bền lâu nhất.",
+    "nenLam": [
+      "Chăm chút hình ảnh, tác phong, cách diễn đạt và lễ nghi giao tiếp cho lịch sự, tinh tế và dễ tạo thiện cảm",
+      "Xây dựng nội lực và chất lượng thực tế thật vững chắc trước khi quảng bá hay trình bày ra bên ngoài",
+      "Ứng dụng tư duy thẩm mỹ, nghệ thuật và sự gọn gàng vào công việc thường ngày và không gian sống",
+      "Trân trọng nét giản dị chân thành, giữ khí tiết tự trọng thay vì đánh đổi phẩm giá lấy vẻ hào nhoáng"
+    ],
+    "khongNenLam": [
+      "Đánh giá con người hay quyết định việc hệ trọng chỉ dựa vào vẻ ngoài bóng bẩy và lời nói hoa mỹ",
+      "Chi tiêu phô trương xa hoa quá khả năng chỉ để giữ thể diện trước mắt người khác",
+      "Dùng mánh khóe tô vẽ che đậy khuyết điểm thay vì nghiêm túc nâng cao năng lực thật sự",
+      "Sa đà vào hình thức cầu kỳ rườm rà làm mất đi sự tự nhiên và hiệu quả thiết thực"
+    ],
+    "khiaCanh": {
+      "congViec": "Rất thuận lợi cho các việc liên quan đến văn hóa, nghệ thuật, thiết kế, truyền thông, ngoại giao hoặc hoàn thiện diện mạo thương hiệu. Với những quyết định chiến lược lớn cần đi sâu kiểm chứng thực chất, tránh bị hình thức đẹp mắt đánh lừa.",
+      "taiChinh": "Tài chính ở mức vừa phải, có khoản thu nhỏ từ uy tín cá nhân hoặc công việc mang tính thẩm mỹ, dịch vụ. Cần kiểm soát chặt chi tiêu cho mua sắm trang sức, hình thức và không nên đầu tư vào những dự án chỉ hào nhoáng bề ngoài.",
+      "tinhCam": "Tình cảm lãng mạn, lịch thiệp và giàu cảm xúc thẩm mỹ, dễ gây ấn tượng tốt đẹp trong những buổi gặp gỡ. Muốn đi đường dài, hai người cần dần bước qua lớp vỏ hoàn hảo ban đầu để yêu thương con người thật mộc mạc của nhau.",
+      "sucKhoe": "Nên chú ý chăm sóc dung mạo đi đôi với dưỡng sinh từ bên trong, giữ tâm trạng thư thái vui tươi. Tránh ăn mặc hay sinh hoạt chỉ vì đẹp mắt mà ảnh hưởng đến giấc ngủ, hệ tim mạch và thị lực."
+    },
+    "thoan_tu": {
+      "han": "賁：亨，小利有攸往。",
+      "phien_am": "Bí: Hanh, tiểu lợi hữu du vãng.",
+      "dich": "Bí: Hanh thông, chỉ có lợi nhỏ trong việc đi tới.",
+      "giai_thich": "Sự kết hợp hài hòa giữa văn vẻ sáng đẹp và cốt cách vững vàng mang lại sự hanh thông dễ mến. Tuy vậy, trang sức vốn chỉ là phần phụ tô điểm cho bản chất, nên chỉ mang lại ích lợi ở mức độ nhỏ trong những việc thông thường, không thể cậy vào hình thức mà mưu cầu đại nghiệp."
+    },
+    "dai_tuong": {
+      "han": "象曰：山下有火，賁。君子以明庶政，無敢折獄。",
+      "phien_am": "Tượng viết: Sơn hạ hữu hỏa, Bí. Quân tử dĩ minh thứ chính, vô cảm chiết ngục.",
+      "dich": "Tượng truyện nói rằng: Dưới núi có lửa, đó là quẻ Bí. Người quân tử xem tượng ấy mà làm sáng tỏ các việc chính sự thông thường, chứ không dám dựa vào đó để xét đoán án ngục.",
+      "giai_thich": "Ánh lửa dưới chân núi tuy làm đẹp cả sườn đồi nhưng tầm chiếu sáng có giới hạn, không soi thấu hết mọi góc khuất sau đỉnh núi. Người quân tử biết dùng lễ nghi văn vẻ để chỉnh đốn việc thường ngày, còn trước những phán quyết hệ trọng liên quan đến danh dự hay số phận con người thì phải hết sức thận trọng, không bao giờ xét đoán qua bề ngoài."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Cửu",
+        "han": "初九：賁其趾，舍車而徒。",
+        "phien_am": "Sơ Cửu: Bí kỳ chỉ, xả xa nhi đồ.",
+        "dich": "Trang sức cho bước chân của mình, bỏ xe mà đi bộ.",
+        "giai_thich": "Khi mới khởi đầu, hãy làm đẹp bản thân bằng từng bước đi quang minh chính đại và khí tiết thanh cao. Thà tự lực đi chậm một cách trong sạch còn hơn hưởng lợi tiện nghi từ những con đường thiếu chính nghĩa."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Lục Nhị",
+        "han": "六二：賁其須。",
+        "phien_am": "Lục Nhị: Bí kỳ tu.",
+        "dich": "Trang sức cho bộ râu của mình.",
+        "giai_thich": "Râu mọc tựa vào cằm chứ không thể tự tách rời, cũng như tài năng hay vẻ đẹp của bạn lúc này cần gắn liền với một cộng sự hoặc tổ chức chính trực để cùng tôn vinh nhau. Hãy chọn đúng người đồng hành xứng đáng để nương tựa và phát huy giá trị."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Cửu Tam",
+        "han": "九三：賁如濡如，永貞吉。",
+        "phien_am": "Cửu Tam: Bí như nhu như, vĩnh trinh cát.",
+        "dich": "Rực rỡ tươi nhuận như được thấm nhuần vẻ đẹp; bền lòng giữ vững chính đạo lâu dài thì tốt lành.",
+        "giai_thich": "Bạn đang ở trong hoàn cảnh đầy thuận lợi, được vây quanh bởi lời khen ngợi và sự hấp dẫn hào hoa. Hãy giữ vững lý trí và phẩm hạnh bền bỉ, đừng để sự êm ái nuông chiều làm bạn sa đắm hay đánh mất nguyên tắc."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Lục Tứ",
+        "han": "六四：賁如皤如，白馬翰如，匪寇婚媾。",
+        "phien_am": "Lục Tứ: Bí như bà như, bạch mã hàn như, phỉ khấu hôn cấu.",
+        "dich": "Trang sức bằng nét trắng trong mộc mạc, cưỡi ngựa trắng phi nhanh như bay tới; không phải giặc cướp mà là người đến kết duyên thành thực.",
+        "giai_thich": "Một mối hợp tác hay nhân duyên tuy bề ngoài thoạt nhìn khiến bạn hơi dè chừng hoặc bị cản trở bước đầu, nhưng thực chất lại xuất phát từ thiện ý chân thành. Hãy gạt bỏ sự cầu kỳ nghi ngại, lấy tấm lòng mộc mạc đón nhận thì đôi bên sẽ gắn kết tốt đẹp."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Lục Ngũ",
+        "han": "六五：賁于丘園，束帛戔戔，吝，終吉。",
+        "phien_am": "Lục Ngũ: Bí vu khâu viên, thúc bạch tiên tiên, lận, chung cát.",
+        "dich": "Trang sức nơi gò vườn mộc mạc, lễ vật chỉ là bó lụa giản dị nhỏ bé; tuy có vẻ thanh đạm đáng thẹn chút ít nhưng sau cùng lại tốt lành.",
+        "giai_thich": "Đừng tự ti nếu nguồn lực hay lễ nghi của bạn hiện tại còn khiêm tốn, giản dị hơn người khác. Sự chân thành, tiết kiệm và lối sống thực chất tuy ít phô trương ban đầu nhưng về lâu dài lại được trân trọng và mang đến kết quả bền vững."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Cửu",
+        "han": "上九：白賁，無咎。",
+        "phien_am": "Thượng Cửu: Bạch bí, vô cữu.",
+        "dich": "Trang sức bằng màu trắng thuần khiết, không có lỗi.",
+        "giai_thich": "Tột đỉnh của cái đẹp không phải là tô vẽ cầu kỳ mà là quay trở về với sự thanh sạch, chân phương và tự nhiên nhất. Sống chân thật không giả tạo sẽ giúp bạn đạt tới tâm thế ung dung tự tại và không bao giờ vướng lỗi lầm."
+      }
+    ]
+  },
+  {
+    "so": 23,
+    "ten": "Sơn Địa Bác",
+    "ten_han": "山地剝",
+    "thuong_quai": "Cấn",
+    "ha_quai": "Khôn",
+    "ma": "000001",
+    "tom_tat": "Quẻ Sơn Địa Bác biểu trưng cho giai đoạn suy giảm, bào mòn khi thế tiêu cực lấn át, nhắc nhở con người thuận thời dừng bước, bảo toàn nền tảng cốt lõi và gìn giữ hạt giống tốt đẹp cho chu kỳ mới.",
+    "giaiNghiaDoiThuong": "Ngọn núi cao trải qua mưa gió bị lở mòn dần xuống mặt đất, giống như lúc vận trình đi xuống, nguồn lực hao hụt hoặc môi trường xung quanh đầy biến động bất lợi. Quẻ Bác khuyên bạn đừng cố cưỡng cầu tiến lên lúc nghịch thời, mà hãy bình tĩnh thu gọn quy mô, củng cố gốc rễ, chăm lo những người thân cận và giữ gìn tinh hoa quý giá nhất để chờ ngày phục hồi.",
+    "nenLam": [
+      "Tạm dừng các kế hoạch mở rộng mạo hiểm, chủ động thu gọn để bảo toàn vốn liếng, sức lực và uy tín",
+      "Chăm lo bồi đắp nền tảng gốc rễ, quan tâm nhiều hơn tới gia đình, nhân sự cốt cán và sức khỏe cá nhân",
+      "Giữ tâm thái bình tĩnh, nhẫn nại quan sát thời cuộc và giữ trọn phẩm giá đạo đức giữa hoàn cảnh khó khăn",
+      "Chắt lọc và bảo vệ những giá trị tinh túy, kỹ năng cốt lõi như hạt giống quý chuẩn bị cho chặng đường mới"
+    ],
+    "khongNenLam": [
+      "Cố đấm ăn xôi khởi sự dự án lớn, vay mượn đầu tư hoặc đối đầu trực diện khi thời thế đang bất lợi",
+      "Tin tưởng mù quáng vào lời xúi giục của kẻ tiểu nhân hay chạy theo những xu hướng suy thoái",
+      "Hoang mang bi quan buông xuôi tất cả hoặc tự phá hủy nền tảng, các mối quan hệ tốt đẹp mình đang có",
+      "Xem nhẹ những vết nứt nhỏ ngay từ gốc rễ khiến sự hao tổn lan rộng nhanh chóng khó cứu vãn"
+    ],
+    "khiaCanh": {
+      "congViec": "Môi trường làm việc có dấu hiệu biến động, cạnh tranh thiếu lành mạnh hoặc dự án cũ đang suy thoái. Nên án binh bất động, tập trung giữ vững chuyên môn lõi, tránh tranh cãi vô ích và không vội nhảy việc hay khởi nghiệp lớn lúc này.",
+      "taiChinh": "Tài vận dễ gặp hao hụt, rủi ro mất vốn hoặc thu nhập giảm sút. Ưu tiên cao nhất là phòng thủ, cắt giảm chi tiêu không thiết yếu, bảo toàn tiền mặt và tuyệt đối tránh cho vay hay đầu tư mạo hiểm.",
+      "tinhCam": "Mối quan hệ dễ nảy sinh khoảng cách, lạnh nhạt hoặc bị tác động xấu từ lời đàm tiếu bên ngoài. Hãy kiên nhẫn lắng nghe, bồi đắp từ những cử chỉ quan tâm nhỏ nhất ở nền tảng gia đình thay vì trách móc gay gắt.",
+      "sucKhoe": "Sức đề kháng có xu hướng giảm sút, cơ thể dễ suy nhược do lao lực tích tụ hoặc mất ngủ kéo dài. Cần giảm tải công việc, nghỉ ngơi tĩnh dưỡng nhiều hơn và đi khám sớm ngay khi thấy dấu hiệu bất thường."
+    },
+    "thoan_tu": {
+      "han": "剝：不利有攸往。",
+      "phien_am": "Bác: Bất lợi hữu du vãng.",
+      "dich": "Bác: Không có lợi khi đi tới.",
+      "giai_thich": "Năm hào âm từ dưới đẩy lên bào mòn gần hết, chỉ còn lại một hào dương trên cùng nên thế lực chính đạo đang ở buổi suy yếu. Lúc này càng cố gắng xông lên càng dễ gặp tổn thất; đạo xử thế sáng suốt là biết thuận theo thời cuộc mà dừng lại, ẩn nhẫn chờ thời cơ chuyển biến."
+    },
+    "dai_tuong": {
+      "han": "象曰：山附于地，剝。上以厚下安宅。",
+      "phien_am": "Tượng viết: Sơn phụ vu địa, Bác. Thượng dĩ hậu hạ an trạch.",
+      "dich": "Tượng truyện nói rằng: Núi tựa vào đất, đó là quẻ Bác. Người ở ngôi trên xem tượng ấy mà bồi đắp vững dày cho phần bên dưới để giữ yên chỗ ở của mình.",
+      "giai_thich": "Núi chỉ đứng vững khi nền đất phía dưới dày chắc; nếu chân núi bị xói mòn thì đỉnh cao cũng sụp đổ. Người làm chủ gia đình hay tổ chức khi gặp thời suy cần ưu tiên chăm lo đời sống, tinh thần cho cấp dưới và người thân, bởi nền tảng vững thì mái nhà chung mới bình an."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Lục",
+        "han": "初六：剝床以足，蔑貞凶。",
+        "phien_am": "Sơ Lục: Bác sàng dĩ túc, miệt trinh hung.",
+        "dich": "Bào mòn giường từ phần chân giường, xem thường chính đạo thì hung hiểm.",
+        "giai_thich": "Sự suy yếu mới bắt đầu gặm nhấm từ những nền tảng nhỏ nhặt bên dưới, thoạt nhìn chưa đáng ngại nhưng ẩn chứa nguy cơ lớn. Nếu bạn coi thường kỷ cương và các nguyên tắc cơ bản ngay từ lúc này thì tổn thất sẽ sớm kéo đến."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Lục Nhị",
+        "han": "六二：剝床以辨，蔑貞凶。",
+        "phien_am": "Lục Nhị: Bác sàng dĩ biện, miệt trinh hung.",
+        "dich": "Bào mòn giường lên đến khung ván giường, xem thường chính đạo thì hung hiểm.",
+        "giai_thich": "Tình trạng hao tổn đã tiến sâu thêm một bước, ảnh hưởng trực tiếp tới cấu trúc công việc hay cuộc sống của bạn. Cần lập tức chấn chỉnh kỷ luật, giữ vững lòng ngay thẳng và tránh giao du với những nhân tố gây hại."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Lục Tam",
+        "han": "六三：剝之，無咎。",
+        "phien_am": "Lục Tam: Bác chi, vô cữu.",
+        "dich": "Giữa cảnh bào mòn nhưng tách khỏi đám tiểu nhân để hướng về bậc chính trực, nên không có lỗi.",
+        "giai_thich": "Dù ở giữa môi trường nhiều tiêu cực hay lôi kéo sai trái, bạn vẫn giữ được sự tỉnh táo để tách mình ra và đồng hành cùng người ngay thẳng. Lựa chọn đứng về phía lẽ phải giúp bạn bảo toàn danh dự và không mang lỗi lầm."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Lục Tứ",
+        "han": "六四：剝床以膚，凶。",
+        "phien_am": "Lục Tứ: Bác sàng dĩ phu, hung.",
+        "dich": "Bào mòn giường đã chạm tới da thịt, rất hung hiểm.",
+        "giai_thich": "Rủi ro đã áp sát vào quyền lợi thiết thân, tài sản hoặc sức khỏe của chính bạn, không còn chỗ cho sự chủ quan. Hãy nhanh chóng cắt lỗ, lùi về thế phòng vệ an toàn tối đa để giảm thiểu thiệt hại."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Lục Ngũ",
+        "han": "六五：貫魚，以宮人寵，無不利。",
+        "phien_am": "Lục Ngũ: Quán ngư, dĩ cung nhân sủng, vô bất lợi.",
+        "dich": "Như xâu cá nối liền theo thứ tự, lấy đạo thuận tòng kính nhường như người trong cung phụng sự bậc quân tử ở trên, không gì là không có lợi.",
+        "giai_thich": "Tình thế bắt đầu chuyển dịu khi bạn biết giữ trật tự, khiêm nhường quy tụ mọi người cùng nghe theo sự dẫn dắt của bậc hiền tài giàu kinh nghiệm. Sự thuận hòa và tôn trọng kỷ cương sẽ hóa giải nguy cơ, mở ra lợi ích chung."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Cửu",
+        "han": "上九：碩果不食，君子得輿，小人剝廬。",
+        "phien_am": "Thượng Cửu: Thạc quả bất thực, quân tử đắc dư, tiểu nhân bác lư.",
+        "dich": "Quả lớn trên cành không bị ăn mất; người quân tử được xe chở nâng đỡ, kẻ tiểu nhân thì tự phá hủy mái nhà che thân của chính mình.",
+        "giai_thich": "Trong lúc suy tàn nhất vẫn còn giữ lại hạt giống quý báu để mở ra mùa sinh trưởng mới. Người sống có đức sẽ nhận được sự che chở ủng hộ của lòng người, còn kẻ ích kỷ phá hoại người khác cuối cùng chỉ tự làm sụp đổ chỗ dựa của chính mình."
+      }
+    ]
+  },
+  {
+    "so": 24,
+    "ten": "Địa Lôi Phục",
+    "ten_han": "地雷復",
+    "thuong_quai": "Khôn",
+    "ha_quai": "Chấn",
+    "ma": "100000",
+    "tom_tat": "Quẻ Địa Lôi Phục đánh dấu bước ngoặt dương khí hồi sinh sau thời kỳ suy tàn, tượng trưng cho sự trở về với bản tâm thiện lành, khôi phục sinh lực và mở ra một chu kỳ phát triển mới.",
+    "giaiNghiaDoiThuong": "Hết đông sang xuân, tiếng sấm đầu tiên khẽ động trong lòng đất báo hiệu mầm sống mới đang hồi sinh. Quẻ Phục mang tin vui rằng giai đoạn khó khăn nhất đã qua, nhưng vì sức sống mới còn non trẻ nên bạn cần nâng niu chăm chút từng bước nhẹ nhàng, sửa sai ngay khi mới chớm và kiên nhẫn chờ nội lực lớn mạnh dần theo đúng chu kỳ tự nhiên.",
+    "nenLam": [
+      "Nắm bắt dấu hiệu khởi sắc để khởi động lại kế hoạch từng bước chắc chắn, bắt đầu từ những việc nhỏ nền tảng",
+      "Kịp thời nhận ra và sửa chữa sai sót ngay khi mới chớm, quay về với những giá trị cốt lõi chân chính",
+      "Nuôi dưỡng thể lực, tinh thần và nguồn lực mới một cách yên tĩnh, đều đặn để nội lực lớn mạnh tự nhiên",
+      "Kết nối lại với những người bạn tốt, cộng sự đồng chí hướng để cùng nhau gây dựng chặng đường mới"
+    ],
+    "khongNenLam": [
+      "Nóng vội đốt cháy giai đoạn, bung sức quá mạnh ngay khi vận khí vừa mới chớm hồi phục",
+      "Cố chấp tiếp tục đi theo con đường sai lầm đã rõ ràng dù có nhiều dấu hiệu nhắc nhở quay đầu",
+      "Dao động thiếu kiên định, vừa sửa được thói quen xấu vài hôm lại dễ dãi buông thả tái phạm",
+      "Tách rời khỏi người thiện lành hoặc phung phí nguồn năng lượng mới vào những cuộc tranh đua vô bổ"
+    ],
+    "khiaCanh": {
+      "congViec": "Công việc bắt đầu có tia sáng mới sau thời gian trầm lắng, thích hợp để tái khởi động dự án cũ, nối lại hợp tác tốt hoặc chuyển hướng đúng đắn hơn. Nên đi chậm rãi vững chắc, chưa vội mở rộng ồ ạt khi nền tảng còn mới.",
+      "taiChinh": "Dòng tiền có dấu hiệu hồi phục dần theo chu kỳ, những khoản đầu tư hợp lý bắt đầu sinh tín hiệu tích cực trở lại. Hãy tập trung tích lũy bền bỉ và tránh vung tay quá trán khi tài chính mới chớm khởi sắc.",
+      "tinhCam": "Rất thuận lợi cho việc hàn gắn hiểu lầm, nối lại tình xưa nghĩa cũ hoặc làm mới sự ấm áp trong gia đình. Nếu từng có thiếu sót với người thương, một lời xin lỗi chân thành và sự thay đổi kịp thời sẽ mang lại hạnh phúc lớn.",
+      "sucKhoe": "Bệnh tình hoặc sự mệt mỏi có chiều hướng thuyên giảm, cơ thể bước vào giai đoạn phục hồi sinh lực. Cần đặc biệt giữ ấm, nghỉ ngơi điều độ và bồi bổ nhẹ nhàng để dương khí mới sinh được nuôi dưỡng trọn vẹn."
+    },
+    "thoan_tu": {
+      "han": "復：亨。出入無疾，朋來無咎。反復其道，七日來復，利有攸往。",
+      "phien_am": "Phục: Hanh. Xuất nhập vô tật, bằng lai vô cữu. Phản phục kỳ đạo, thất nhật lai phục, lợi hữu du vãng.",
+      "dich": "Phục: Hanh thông. Ra vào không gặp bệnh tật trở ngại, bạn bè đồng chí tìm đến không có lỗi. Đạo trời tuần hoàn quay trở lại, bảy ngày thì phục hồi, có lợi khi đi tới.",
+      "giai_thich": "Một hào dương vừa quay trở lại ở dưới cùng mở ra thế hanh thông mới: tự thân tiến lui đều thuận lợi không gặp tai ách, lại có những người cùng chí hướng lần lượt đến tiếp sức. Quy luật tự nhiên tuần hoàn hết suy lại thịnh, chỉ cần thuận theo đà hồi sinh này mà tiến bước bền bỉ thì mọi việc đều gặt hái lợi ích."
+    },
+    "dai_tuong": {
+      "han": "象曰：雷在地中，復。先王以至日閉關，商旅不行，后不省方。",
+      "phien_am": "Tượng viết: Lôi tại địa trung, Phục. Tiên vương dĩ chí nhật bế quan, thương lữ bất hành, hậu bất tỉnh phương.",
+      "dich": "Tượng truyện nói rằng: Sấm ở trong lòng đất, đó là quẻ Phục. Các bậc tiên vương xem tượng ấy mà đến ngày Đông Chí thì đóng cửa ải, thương nhân khách lữ ngừng đi lại, bậc vua chúa không đi tuần du bốn phương.",
+      "giai_thich": "Ngày Đông Chí là lúc dương khí vừa mới nảy sinh trong lòng đất, hãy còn rất mong manh dễ tổn thương nếu bị khuấy động mạnh. Đạo dưỡng sinh và trị sự dạy ta khi mầm hy vọng hay cơ hội mới vừa chớm nở, cần giữ sự tĩnh tại, hạn chế xáo trộn để nuôi dưỡng cho thật cứng cáp rồi mới phát triển mạnh mẽ."
+    },
+    "hao": [
+      {
+        "vi_tri": 1,
+        "ten": "Sơ Cửu",
+        "han": "初九：不遠復，無祇悔，元吉。",
+        "phien_am": "Sơ Cửu: Bất viễn phục, vô chi hối, nguyên cát.",
+        "dich": "Mới chớm sai đã quay lại ngay chưa đi quá xa, không đến nỗi phải hối hận, rất tốt lành.",
+        "giai_thich": "Đây là bậc tu dưỡng sáng suốt nhất: ngay khi tâm niệm hay việc làm vừa chớm chệch hướng, bạn đã tỉnh giác điều chỉnh trở về đường ngay. Nhờ sửa sai kịp thời từ trong trứng nước nên không gây hậu quả đáng tiếc và mở ra đại cát."
+      },
+      {
+        "vi_tri": 2,
+        "ten": "Lục Nhị",
+        "han": "六二：休復，吉。",
+        "phien_am": "Lục Nhị: Hưu phục, cát.",
+        "dich": "Quay trở lại thiện đạo một cách tốt đẹp thanh nhã, tốt lành.",
+        "giai_thich": "Bạn có tâm thế trung chính khiêm nhường và biết gần gũi học hỏi những người hiền thiện ở ngay bên cạnh. Nhờ chọn đúng bạn lành và môi trường tốt để nương theo, quá trình đổi mới bản thân của bạn diễn ra nhẹ nhàng và rất cát tường."
+      },
+      {
+        "vi_tri": 3,
+        "ten": "Lục Tam",
+        "han": "六三：頻復，厲，無咎。",
+        "phien_am": "Lục Tam: Tần phục, lệ, vô cữu.",
+        "dich": "Hết lần này đến lần khác lầm lạc rồi lại quay về, có phần nguy hiểm nhưng không có lỗi.",
+        "giai_thich": "Ý chí chưa thật vững vàng khiến bạn cứ tái phạm sai lầm cũ rồi lại hối hận sửa lại nhiều lần, điều đó tiềm ẩn nguy cơ mất ổn định. Dẫu vậy, thái độ không buông xuôi mà vẫn chịu khó quay đầu sửa mình là đáng quý, chỉ cần rèn thêm kỷ luật để giữ vững lâu dài."
+      },
+      {
+        "vi_tri": 4,
+        "ten": "Lục Tứ",
+        "han": "六四：中行獨復。",
+        "phien_am": "Lục Tứ: Trung hành độc phục.",
+        "dich": "Đi ở giữa đám đông mà một mình quay về theo chính đạo.",
+        "giai_thich": "Dù người xung quanh vẫn còn chìm trong thói quen cũ hay xu hướng sai lệch, bạn vẫn đủ bản lĩnh giữ lập trường độc lập để quay về với lẽ phải. Đừng ngại sự đơn độc lúc ban đầu, bởi hướng đi chính đáng rồi sẽ đem lại kết quả xứng đáng."
+      },
+      {
+        "vi_tri": 5,
+        "ten": "Lục Ngũ",
+        "han": "六五：敦復，無悔。",
+        "phien_am": "Lục Ngũ: Đôn phục, vô hối.",
+        "dich": "Quay trở về đạo lành một cách đôn hậu chân thành, không có gì phải hối hận.",
+        "giai_thich": "Bạn tự mình phản tỉnh và sửa đổi bằng tất cả sự chân thành, đôn hậu và kiên định chứ không phải vì ép buộc bên ngoài. Khi thực tâm hướng thiện với nền tảng vững vàng như vậy, lòng bạn sẽ thanh thản và không còn điều gì phải ân hận."
+      },
+      {
+        "vi_tri": 6,
+        "ten": "Thượng Lục",
+        "han": "上六：迷復，凶，有災眚。用行師，終有大敗，以其國君凶，至于十年不克征。",
+        "phien_am": "Thượng Lục: Mê phục, hung, hữu tai sảnh. Dụng hành sư, chung hữu đại bại, dĩ kỳ quốc quân hung, chí vu thập niên bất khắc chinh.",
+        "dich": "Mê muội không chịu quay đầu trở lại chính đạo, rất hung hiểm, gặp cả thiên tai lẫn nhân họa. Nếu dùng để xuất quân đánh trận thì sau cùng đại bại, liên lụy đến cả bậc quốc quân gặp họa hung, đến mười năm sau vẫn không thể gượng dậy xuất chinh.",
+        "giai_thich": "Đây là lời cảnh báo đặc biệt nghiêm trọng về sự cố chấp mù quáng, đã đi quá xa khỏi lẽ phải mà vẫn từ chối quay đầu. Nếu tiếp tục liều lĩnh hành động theo sai lầm, không chỉ bản thân chịu tổn thất nặng nề kéo dài nhiều năm mà còn liên lụy đến tập thể và người thân."
+      }
+    ]
+  }
+]

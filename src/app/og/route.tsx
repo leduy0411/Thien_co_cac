@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { buildSharePreviewSummary } from '@/lib/share';
-import { THEME_TOKENS } from '@/lib/theme-tokens';
+import { EAST_THEME_PALETTE } from '@/lib/theme-tokens';
 
 async function loadOgFonts(): Promise<
   Array<{ name: string; data: ArrayBuffer; weight: 400 | 700; style: 'normal' }>
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   }
 
   const summary = buildSharePreviewSummary(queryRecord);
-  const palette = THEME_TOKENS[summary.realm];
+  const palette = EAST_THEME_PALETTE;
   const fonts = await loadOgFonts();
 
   return new ImageResponse(
@@ -161,7 +161,7 @@ export async function GET(request: Request) {
           }}
         >
           <span style={{ display: 'flex' }}>
-            Huyền học Đông – Tây · Tính toán trực tiếp trên trình duyệt
+            Huyền học Phương Đông · Tính toán trực tiếp trên trình duyệt
           </span>
           <span style={{ display: 'flex', color: palette.metal }}>
             Nội dung mang tính giải trí, tham khảo

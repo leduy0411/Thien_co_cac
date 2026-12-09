@@ -1,7 +1,6 @@
 import type {
   BirthTime,
   ChartWarning,
-  PlaceInput,
   SolarDate,
 } from '@/lib/engines/types';
 
@@ -274,14 +273,14 @@ export function getIanaOffsetMinutesAtLocalTime(
 
 export function shouldEmitHistoricTimezoneWarning(
   solarYear: number,
-  place?: PlaceInput | null,
-  tzOffsetMinutes?: number
+  tzOffsetMinutes?: number,
+  timeZone?: string
 ): boolean {
   if (solarYear < 1959 || solarYear > 1975) {
     return false;
   }
-  if (place?.tz) {
-    return place.tz === 'Asia/Ho_Chi_Minh' || place.tz === 'Asia/Saigon';
+  if (timeZone) {
+    return timeZone === 'Asia/Ho_Chi_Minh' || timeZone === 'Asia/Saigon';
   }
   const effectiveOffset = tzOffsetMinutes ?? DEFAULT_VN_TZ_OFFSET_MINUTES;
   return effectiveOffset === 420 || effectiveOffset === 480;
@@ -295,16 +294,16 @@ export interface ResolvedBirthTimeUtc {
 }
 
 /**
- * Chuẩn hóa ngày/giờ sinh Dương lịch sang UTC, xử lý DST qua Intl.DateTimeFormat
- * khi có `place.tz` và kiểm tra dải năm 1900–2100 cùng cảnh báo múi giờ lịch sử 1959–1975.
+ * Chuẩn hóa ngày/giờ sinh Dương lịch sang UTC, hỗ trợ múi giờ phút (mặc định UTC+7 = 420)
+ * hoặc mã IANA `timeZone`, kiểm tra dải năm 1900–2100 và cảnh báo múi giờ lịch sử 1959–1975.
  */
 export function resolveSolarBirthToUtc(params: {
   date: SolarDate;
   time: BirthTime | null;
   tzOffsetMinutes?: number;
-  place?: PlaceInput | null;
+  timeZone?: string;
 }): ResolvedBirthTimeUtc {
-  const { date, time, tzOffsetMinutes, place } = params;
+  const { date, time, tzOffsetMinutes, timeZone } = params;
   const jdn = solarToJdn(date);
   const warnings: ChartWarning[] = [];
 
@@ -317,9 +316,9 @@ export function resolveSolarBirthToUtc(params: {
   let resolvedOffset: number;
   let utcDate: Date | null = null;
 
-  if (place?.tz) {
+  if (timeZone) {
     const probeTime: BirthTime = time ?? { hour: 12, minute: 0 };
-    const resolved = getIanaOffsetMinutesAtLocalTime(place.tz, date, probeTime);
+    const resolved = getIanaOffsetMinutesAtLocalTime(timeZone, date, probeTime);
     resolvedOffset = resolved.tzOffsetMinutes;
     utcDate = time !== null ? resolved.utcDate : null;
   } else {
@@ -338,7 +337,7 @@ export function resolveSolarBirthToUtc(params: {
     }
   }
 
-  if (shouldEmitHistoricTimezoneWarning(date.year, place, resolvedOffset)) {
+  if (shouldEmitHistoricTimezoneWarning(date.year, resolvedOffset, timeZone)) {
     warnings.push('historic-timezone');
   }
 

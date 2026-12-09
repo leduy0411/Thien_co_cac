@@ -8,11 +8,11 @@ import {
 } from '@/lib/params';
 
 describe('Xử lý Múi Giờ, DST Lịch Sử & Cảnh Báo Múi Giờ (time.ts)', () => {
-  it('tính đúng DST mùa hè và giờ chuẩn mùa đông cho America/New_York qua Intl.DateTimeFormat', () => {
+  it('tính đúng DST mùa hè và giờ chuẩn mùa đông qua Intl.DateTimeFormat khi truyền mã IANA', () => {
     const winter = resolveSolarBirthToUtc({
       date: { year: 2024, month: 1, day: 15 },
       time: { hour: 14, minute: 30 },
-      place: { id: 'us-nyc', name: 'New York', lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
+      timeZone: 'America/New_York',
     });
     expect(winter.tzOffsetMinutes).toBe(-300); // EST = UTC-5
     expect(winter.utcDate?.toISOString()).toBe('2024-01-15T19:30:00.000Z');
@@ -20,28 +20,10 @@ describe('Xử lý Múi Giờ, DST Lịch Sử & Cảnh Báo Múi Giờ (time.ts
     const summer = resolveSolarBirthToUtc({
       date: { year: 2024, month: 7, day: 15 },
       time: { hour: 14, minute: 30 },
-      place: { id: 'us-nyc', name: 'New York', lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
+      timeZone: 'America/New_York',
     });
     expect(summer.tzOffsetMinutes).toBe(-240); // EDT = UTC-4
     expect(summer.utcDate?.toISOString()).toBe('2024-07-15T18:30:00.000Z');
-  });
-
-  it('tính đúng BST mùa hè và GMT mùa đông cho Europe/London', () => {
-    const winter = resolveSolarBirthToUtc({
-      date: { year: 2023, month: 12, day: 10 },
-      time: { hour: 9, minute: 15 },
-      place: { id: 'gb-lon', name: 'London', lat: 51.5074, lon: -0.1278, tz: 'Europe/London' },
-    });
-    expect(winter.tzOffsetMinutes).toBe(0);
-    expect(winter.utcDate?.toISOString()).toBe('2023-12-10T09:15:00.000Z');
-
-    const summer = resolveSolarBirthToUtc({
-      date: { year: 2023, month: 6, day: 10 },
-      time: { hour: 9, minute: 15 },
-      place: { id: 'gb-lon', name: 'London', lat: 51.5074, lon: -0.1278, tz: 'Europe/London' },
-    });
-    expect(summer.tzOffsetMinutes).toBe(60);
-    expect(summer.utcDate?.toISOString()).toBe('2023-06-10T08:15:00.000Z');
   });
 
   it('phát cảnh báo historic-timezone cho ngày sinh tại Việt Nam giai đoạn 1959–1975', () => {
@@ -66,13 +48,13 @@ describe('Xử lý Múi Giờ, DST Lịch Sử & Cảnh Báo Múi Giờ (time.ts
   });
 });
 
-describe('Schema kiểm thực tham số URL bằng Zod (params.ts)', () => {
+describe('Schema kiểm thực tham số URL Phương Đông bằng Zod (params.ts)', () => {
   it('trả status empty khi URL không có tham số', () => {
     const parsed = parseBirthSearchParams(new URLSearchParams(''));
     expect(parsed.status).toBe('empty');
   });
 
-  it('parse đúng tham số Dương lịch và Âm lịch nhuận, hỗ trợ round-trip serialize', () => {
+  it('parse đúng tham số Dương lịch và Âm lịch nhuận, hỗ trợ round-trip serialize không còn tham số p', () => {
     const qs = serializeBirthSearchParams({
       date: { year: 2023, month: 2, day: 1 },
       calendar: 'lunar',
@@ -80,8 +62,9 @@ describe('Schema kiểm thực tham số URL bằng Zod (params.ts)', () => {
       time: { hour: 8, minute: 45 },
       gender: 'nu',
       tzOffsetMinutes: 420,
-      placeId: 'vn-ha-noi',
     });
+
+    expect(new URLSearchParams(qs).has('p')).toBe(false);
 
     const parsed = parseBirthSearchParams(new URLSearchParams(qs));
     expect(parsed.status).toBe('valid');
@@ -91,7 +74,6 @@ describe('Schema kiểm thực tham số URL bằng Zod (params.ts)', () => {
       expect(parsed.birthInput.time).toEqual({ hour: 8, minute: 45 });
       expect(parsed.birthInput.gender).toBe('nu');
       expect(parsed.birthInput.tzOffsetMinutes).toBe(420);
-      expect(parsed.params.p).toBe('vn-ha-noi');
       // 1/2 nhuận/2023 Âm lịch = 2023-03-22 Dương lịch
       expect(parsed.resolvedSolarDate).toEqual({ year: 2023, month: 3, day: 22 });
     }
@@ -142,10 +124,12 @@ describe('Schema kiểm thực tham số URL bằng Zod (params.ts)', () => {
     expect(invalidLen.status).toBe('invalid');
   });
 
-  it('kiểm thực ogQuerySchema chỉ nhận tool thuộc danh sách cho phép', () => {
+  it('kiểm thực ogQuerySchema chỉ nhận 4 công cụ Phương Đông cho phép và từ chối route Phương Tây cũ', () => {
     expect(ogQuerySchema.safeParse({ tool: 'tu-vi', d: '2000-02-05' }).success).toBe(
       true
     );
+    expect(ogQuerySchema.safeParse({ tool: 'ban-do-sao' }).success).toBe(false);
+    expect(ogQuerySchema.safeParse({ tool: 'hop-doi' }).success).toBe(false);
     expect(ogQuerySchema.safeParse({ tool: 'malicious-tool' }).success).toBe(
       false
     );

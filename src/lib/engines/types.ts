@@ -1,13 +1,12 @@
 /**
- * Nguồn kiểu dữ liệu duy nhất cho toàn bộ các engine lịch pháp, mệnh lý và chiêm tinh.
+ * Nguồn kiểu dữ liệu duy nhất cho toàn bộ các engine lịch pháp và huyền học Phương Đông.
  */
 
 export type ChartWarning =
   | 'unknown-birth-time'
   | 'near-term-boundary'
   | 'historic-timezone'
-  | 'rat-hour-ambiguous'
-  | 'ambiguous-sign-unknown-time';
+  | 'rat-hour-ambiguous';
 
 export type CalendarType = 'solar' | 'lunar';
 
@@ -37,24 +36,14 @@ export interface BirthTime {
   minute: number;
 }
 
-export interface PlaceInput {
-  id?: string;
-  name?: string;
-  lat: number;
-  lon: number;
-  /** Mã múi giờ IANA, ví dụ 'Asia/Ho_Chi_Minh', 'America/New_York' */
-  tz?: string;
-}
-
 export interface BirthInput {
   date: SolarDate;
   calendar?: CalendarType;
   isLeapMonth?: boolean;
   time: BirthTime | null;
   gender?: Gender;
-  /** Độ lệch phút so với UTC (mặc định 420 = UTC+7 khi không có place.tz) */
+  /** Độ lệch phút so với UTC (mặc định 420 = UTC+7) */
   tzOffsetMinutes?: number;
-  place?: PlaceInput | null;
   lateRatMode?: LateRatMode;
 }
 
@@ -170,6 +159,14 @@ export interface TuViChart {
   notes: string[];
 }
 
+export interface TuViPatternMatch {
+  id: string;
+  name: string;
+  matched: boolean;
+  summary: string;
+  matchedPalaces: string[];
+}
+
 export type CoinLineValue = 6 | 7 | 8 | 9;
 
 export interface BatQuaiLine {
@@ -195,80 +192,4 @@ export interface BatQuaiResult {
   nuclearNumber: number;
   changedNumber: number | null;
   movingPositions: Array<1 | 2 | 3 | 4 | 5 | 6>;
-}
-
-export type HouseSystem = 'whole-sign' | 'placidus';
-
-export type PlanetId =
-  | 'sun'
-  | 'moon'
-  | 'mercury'
-  | 'venus'
-  | 'mars'
-  | 'jupiter'
-  | 'saturn'
-  | 'uranus'
-  | 'neptune'
-  | 'pluto';
-
-export type ZodiacSignId =
-  | 'aries'
-  | 'taurus'
-  | 'gemini'
-  | 'cancer'
-  | 'leo'
-  | 'virgo'
-  | 'libra'
-  | 'scorpio'
-  | 'sagittarius'
-  | 'capricorn'
-  | 'aquarius'
-  | 'pisces';
-
-export interface PlanetPlacement {
-  id: PlanetId;
-  longitude: number;
-  sign: ZodiacSignId;
-  degreeInSign: number;
-  isRetrograde: boolean;
-  house: number | null;
-  /** Khi không rõ giờ sinh và hành tinh đổi cung trong ngày */
-  possibleSigns?: [ZodiacSignId, ZodiacSignId];
-}
-
-export interface HouseCusp {
-  house: number;
-  longitude: number;
-  sign: ZodiacSignId;
-  degreeInSign: number;
-}
-
-export interface AstroAspect {
-  planetA: PlanetId;
-  planetB: PlanetId;
-  type: 'conjunction' | 'sextile' | 'square' | 'trine' | 'opposition';
-  angle: number;
-  orb: number;
-}
-
-export interface AstroChart {
-  utcDate: Date | null;
-  tzOffsetMinutes: number;
-  houseSystem: HouseSystem | null;
-  requestedHouseSystem: HouseSystem;
-  highLatitudeFallback: boolean;
-  ascendant: {
-    longitude: number;
-    sign: ZodiacSignId;
-    degreeInSign: number;
-  } | null;
-  midheaven: {
-    longitude: number;
-    sign: ZodiacSignId;
-    degreeInSign: number;
-  } | null;
-  houses: HouseCusp[] | null;
-  planets: PlanetPlacement[];
-  aspects: AstroAspect[];
-  warnings: ChartWarning[];
 }

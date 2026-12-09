@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Chính Sách Riêng Tư',
-  description: 'Chính sách quyền riêng tư Zero-DB của Thiên Cơ Các: lưu trữ cục bộ trên thiết bị và lưu ý bảo mật khi chia sẻ liên kết.',
+  description:
+    'Chính sách bảo mật và quyền riêng tư của Thiên Cơ Các: tính toán ngay trên thiết bị, không lưu hồ sơ cá nhân trên máy chủ.',
   alternates: {
     canonical: '/chinh-sach-rieng-tu',
   },
@@ -21,45 +22,43 @@ export default function PrivacyPolicyPage() {
       <div className="space-y-5 text-sm sm:text-base text-surface-text leading-relaxed">
         <div className="space-y-2">
           <h2 className="font-heading text-xl font-semibold text-metal">
-            1. Kiến trúc không cơ sở dữ liệu (Zero-DB)
+            1. Không lưu trữ hồ sơ cá nhân trên máy chủ
           </h2>
           <p>
             Thiên Cơ Các không vận hành cơ sở dữ liệu lưu hồ sơ cá nhân trên máy chủ. Khi bạn nhập ngày, giờ
-            hoặc nơi sinh để lập lá số hay bản đồ sao, phép tính diễn ra ngay trên trình duyệt của thiết bị bạn.
+            sinh để lập lá số Tử Vi hay Bát Tự, phép tính diễn ra trực tiếp ngay trên trình duyệt của thiết bị bạn.
           </p>
         </div>
 
         <div className="space-y-2">
           <h2 className="font-heading text-xl font-semibold text-metal">
-            2. Lưu trữ cục bộ trên máy của bạn (localStorage)
+            2. Lưu trữ riêng tư ngay trên thiết bị của bạn
           </h2>
           <p>
-            Lịch sử tra cứu và tùy chọn phân khu gần nhất <strong>chỉ lưu trên máy bạn</strong> thông qua
-            bộ nhớ trình duyệt (<code>localStorage</code>). Bạn có toàn quyền xóa từng hồ sơ hoặc xóa toàn bộ
-            bất kỳ lúc nào ngay trên giao diện công cụ.
+            Lịch sử lá số và quẻ dịch đã tra cứu <strong>chỉ lưu riêng tư trên thiết bị này, không gửi lên máy chủ</strong>.
+            Bạn có toàn quyền xóa từng hồ sơ hoặc xóa toàn bộ lịch sử bất kỳ lúc nào ngay trên giao diện công cụ.
           </p>
         </div>
 
         <div className="space-y-2">
           <h2 className="font-heading text-xl font-semibold text-metal">
-            3. Lưu ý khi tạo liên kết chia sẻ &amp; ảnh xem trước (/chia-se, /og)
+            3. Lưu ý khi chủ động tạo liên kết chia sẻ kết quả
           </h2>
           <p>
-            Khi bạn chủ động tạo liên kết chia sẻ kết quả, ảnh xem trước mạng xã hội (<code>/og</code>) chỉ in
-            kết quả tóm tắt (ví dụ Can Chi, Mệnh) chứ không in ngày sinh lên mặt ảnh. Tuy nhiên, bản thân địa chỉ
-            URL của liên kết chia sẻ và URL yêu cầu ảnh <code>/og</code> vẫn chứa các tham số ngày/giờ sinh để
-            máy chủ kết xuất ảnh động, nên chuỗi URL này có thể xuất hiện trong nhật ký truy cập máy chủ (server logs)
-            của hạ tầng lưu trữ web. Hãy cân nhắc trước khi đăng công khai liên kết chia sẻ có thông tin sinh của bạn.
+            Khi bạn bấm tạo liên kết chia sẻ kết quả, ảnh xem trước mạng xã hội chỉ hiển thị phần luận giải tóm tắt
+            (như Can Chi, Bản Mệnh, tên Quẻ) chứ tuyệt đối không in ngày sinh lên mặt ảnh. Tuy nhiên, bản thân địa chỉ
+            liên kết chia sẻ vẫn mang thông tin ngày giờ sinh để mở lại đúng lá số khi người nhận bấm vào, vì vậy bạn
+            nên cân nhắc trước khi đăng công khai liên kết có thông tin sinh cá nhân lên mạng xã hội.
           </p>
         </div>
 
         <div className="space-y-2">
           <h2 className="font-heading text-xl font-semibold text-metal">
-            4. Thống kê truy cập ẩn danh
+            4. Bảo vệ riêng tư trong thống kê truy cập
           </h2>
           <p>
-            Nếu hệ thống gắn công cụ đo lường lưu lượng, toàn bộ phần tham số truy vấn (<code>query string</code>)
-            chứa thông tin ngày/giờ sinh sẽ bị loại bỏ hoàn toàn trước khi ghi nhận đường dẫn trang.
+            Nếu hệ thống gắn công cụ đo lường lượt xem tổng quan, toàn bộ phần đuôi liên kết chứa thông tin ngày, giờ
+            sinh đều được loại bỏ hoàn toàn trước khi ghi nhận thống kê ẩn danh.
           </p>
         </div>
       </div>

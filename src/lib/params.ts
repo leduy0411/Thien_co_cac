@@ -19,8 +19,6 @@ export const ALLOWED_SHARE_TOOLS = [
   'bat-tu',
   'gieo-que',
   'lich-van-nien',
-  'ban-do-sao',
-  'hop-doi',
 ] as const;
 
 export type ShareToolId = (typeof ALLOWED_SHARE_TOOLS)[number];
@@ -30,9 +28,9 @@ export const shareToolParamSchema = z.enum(ALLOWED_SHARE_TOOLS, {
 });
 
 export const dateParamSchema = z
-  .string({ message: 'Vui lòng cung cấp ngày (d) theo định dạng YYYY-MM-DD.' })
-  .max(10, 'Tham số ngày (d) vượt quá độ dài cho phép.')
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Tham số ngày (d) phải có định dạng YYYY-MM-DD.')
+  .string({ message: 'Vui lòng chọn đầy đủ ngày, tháng, năm.' })
+  .max(10, 'Ngày sinh vượt quá độ dài hợp lệ.')
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Định dạng ngày sinh chưa hợp lệ.')
   .refine(
     (val) => {
       const y = Number.parseInt(val.slice(0, 4), 10);
@@ -40,24 +38,24 @@ export const dateParamSchema = z
       const d = Number.parseInt(val.slice(8, 10), 10);
       return y >= 1900 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31;
     },
-    { message: 'Ngày (d) phải nằm trong phạm vi năm 1900–2100.' }
+    { message: 'Ngày tra cứu phải nằm trong phạm vi năm 1900–2100.' }
   );
 
 export const calendarParamSchema = z
   .enum(['s', 'l'], {
-    message: 'Tham số hệ lịch (c) chỉ nhận "s" (Dương lịch) hoặc "l" (Âm lịch).',
+    message: 'Hệ lịch chỉ hỗ trợ Dương lịch hoặc Âm lịch.',
   })
   .default('s');
 
 export const leapMonthParamSchema = z
   .literal('1', {
-    message: 'Tham số tháng nhuận (lp) chỉ nhận giá trị "1".',
+    message: 'Tùy chọn tháng nhuận không hợp lệ.',
   })
   .optional();
 
 export const timeParamSchema = z
   .string()
-  .max(4, 'Tham số giờ sinh (t) vượt quá độ dài cho phép.')
+  .max(4, 'Giờ sinh vượt quá độ dài hợp lệ.')
   .refine(
     (val) => {
       if (val === 'x') {
@@ -72,46 +70,36 @@ export const timeParamSchema = z
     },
     {
       message:
-        'Tham số giờ sinh (t) phải có dạng HHmm (0000–2359) hoặc "x" nếu không rõ giờ.',
+        'Giờ sinh không hợp lệ (chỉ nhận khung giờ từ 00:00 đến 23:59 hoặc không rõ giờ).',
     }
   )
   .default('x');
 
 export const genderParamSchema = z
   .enum(['nam', 'nu'], {
-    message: 'Tham số giới tính (g) chỉ nhận "nam" hoặc "nu".',
+    message: 'Giới tính chỉ nhận Nam hoặc Nữ.',
   })
   .optional();
 
 export const tzParamSchema = z
   .string()
-  .max(5, 'Tham số múi giờ (tz) vượt quá độ dài cho phép.')
+  .max(5, 'Múi giờ vượt quá độ dài hợp lệ.')
   .regex(
     /^[+-]?\d{1,4}$/,
-    'Tham số múi giờ (tz) phải là số nguyên tính bằng phút (ví dụ 420 cho UTC+7).'
+    'Độ lệch múi giờ phải là số nguyên tính bằng phút.'
   )
   .transform((raw) => Number.parseInt(raw, 10))
   .refine((minutes) => minutes >= -720 && minutes <= 840, {
-    message: 'Tham số múi giờ (tz) phải nằm trong khoảng từ -720 đến 840 phút.',
+    message: 'Múi giờ nằm ngoài phạm vi hợp lệ trên thế giới.',
   })
   .default(DEFAULT_VN_TZ_OFFSET_MINUTES);
 
-export const placeIdParamSchema = z
-  .string()
-  .min(1, 'Mã địa điểm (p) không được để trống.')
-  .max(64, 'Mã địa điểm (p) không được vượt quá 64 ký tự.')
-  .regex(
-    /^[a-zA-Z0-9_-]+$/,
-    'Mã địa điểm (p) chỉ được chứa chữ cái không dấu, chữ số, dấu gạch ngang hoặc gạch dưới.'
-  )
-  .optional();
-
 export const hexagramCodeParamSchema = z
-  .string({ message: 'Vui lòng cung cấp mã quẻ (q).' })
-  .max(6, 'Mã quẻ (q) phải gồm đúng 6 chữ số.')
+  .string({ message: 'Vui lòng nhập đủ 6 chữ số của quẻ.' })
+  .max(6, 'Mã quẻ phải gồm đúng 6 chữ số.')
   .regex(
     /^[6-9]{6}$/,
-    'Mã quẻ (q) phải gồm đúng 6 chữ số, mỗi chữ số từ 6 đến 9 (ví dụ 787878).'
+    'Mã quẻ phải gồm đúng 6 chữ số, mỗi chữ số từ 6 đến 9 (ví dụ 787878).'
   );
 
 export const birthUrlSchema = z
@@ -122,7 +110,6 @@ export const birthUrlSchema = z
     t: timeParamSchema,
     g: genderParamSchema,
     tz: tzParamSchema,
-    p: placeIdParamSchema,
   })
   .superRefine((val, ctx) => {
     const year = Number.parseInt(val.d.slice(0, 4), 10);
@@ -181,7 +168,6 @@ export const ogQuerySchema = z.object({
   t: timeParamSchema.optional(),
   g: genderParamSchema,
   tz: tzParamSchema.optional(),
-  p: placeIdParamSchema,
   q: hexagramCodeParamSchema.optional(),
 });
 
@@ -189,7 +175,7 @@ export type SearchParamsInput =
   | URLSearchParams
   | Readonly<Record<string, string | string[] | undefined>>;
 
-const BIRTH_PARAM_KEYS = ['d', 'c', 'lp', 't', 'g', 'tz', 'p'] as const;
+const BIRTH_PARAM_KEYS = ['d', 'c', 'lp', 't', 'g', 'tz'] as const;
 
 function extractRawRecord(
   source: SearchParamsInput
@@ -270,7 +256,6 @@ export function parseBirthSearchParams(
     t: raw.t || undefined,
     g: raw.g || undefined,
     tz: raw.tz || undefined,
-    p: raw.p || undefined,
   };
 
   const result = birthUrlSchema.safeParse(candidate);
@@ -331,11 +316,10 @@ export interface SerializeBirthParamsOptions {
   time: BirthTime | null;
   gender?: Gender;
   tzOffsetMinutes?: number;
-  placeId?: string;
 }
 
 /**
- * Tạo chuỗi query chuẩn hóa cho URL chia sẻ (`d`, `c`, `lp`, `t`, `g`, `tz`, `p`).
+ * Tạo chuỗi query chuẩn hóa cho URL chia sẻ (`d`, `c`, `lp`, `t`, `g`, `tz`).
  */
 export function serializeBirthSearchParams(
   options: SerializeBirthParamsOptions
@@ -359,10 +343,6 @@ export function serializeBirthSearchParams(
   const tz = options.tzOffsetMinutes ?? DEFAULT_VN_TZ_OFFSET_MINUTES;
   if (tz !== DEFAULT_VN_TZ_OFFSET_MINUTES) {
     sp.set('tz', String(tz));
-  }
-
-  if (options.placeId) {
-    sp.set('p', options.placeId);
   }
 
   return sp.toString();

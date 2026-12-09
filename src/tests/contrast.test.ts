@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import {
   CONTRAST_PAIR_RULES,
   CSS_VARIABLE_NAMES,
+  EAST_THEME_PALETTE,
   THEME_TOKENS,
-  type RealmTheme,
   type ThemePalette,
 } from '@/lib/theme-tokens';
 
@@ -40,63 +40,58 @@ export function contrastRatio(foregroundHex: string, backgroundHex: string): num
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-describe('Hệ màu cổ phong Đông – Tây & chuẩn tương phản WCAG', () => {
-  it('giữ đúng 5 mã màu gốc theo đặc tả cho cả hai phân khu', () => {
-    expect(THEME_TOKENS.east.bg).toBe('#14110f');
-    expect(THEME_TOKENS.east.surfaceText).toBe('#e8dcc0');
-    expect(THEME_TOKENS.east.metal).toBe('#b08d3c');
-    expect(THEME_TOKENS.east.accentPrimary).toBe('#b3261e');
-    expect(THEME_TOKENS.east.accentSecondary).toBe('#6b4f2a');
-
-    expect(THEME_TOKENS.west.bg).toBe('#0f1a2e');
-    expect(THEME_TOKENS.west.surfaceText).toBe('#d9cfb4');
-    expect(THEME_TOKENS.west.metal).toBe('#b8923a');
-    expect(THEME_TOKENS.west.accentPrimary).toBe('#3f7f74');
-    expect(THEME_TOKENS.west.accentSecondary).toBe('#8e2a2a');
+describe('Hệ màu cổ phong Phương Đông & chuẩn tương phản WCAG', () => {
+  it('khóa mặc định toàn site theo đúng bảng màu Dạ Tiên Giới (mực đêm lam & linh quang ngọc bích)', () => {
+    expect(EAST_THEME_PALETTE.bg).toBe('#0a0f1a');
+    expect(EAST_THEME_PALETTE.bgDeep).toBe('#05080f');
+    expect(EAST_THEME_PALETTE.surface).toBe('#121b2a');
+    expect(EAST_THEME_PALETTE.surfaceRaised).toBe('#1a2638');
+    expect(EAST_THEME_PALETTE.moon).toBe('#e8eef2');
+    expect(EAST_THEME_PALETTE.textMuted).toBe('#9fb0bf');
+    expect(EAST_THEME_PALETTE.jade).toBe('#6fd3c1');
+    expect(EAST_THEME_PALETTE.jadeDeep).toBe('#2e7d73');
+    expect(EAST_THEME_PALETTE.spiritGold).toBe('#e3c77a');
+    expect(EAST_THEME_PALETTE.cinnabar).toBe('#c0392b');
+    expect(EAST_THEME_PALETTE.cinnabarText).toBe('#f07167');
+    expect('west' in THEME_TOKENS).toBe(false);
   });
 
-  for (const realm of ['east', 'west'] as const satisfies readonly RealmTheme[]) {
-    describe(`Tương phản WCAG cho [data-theme="${realm}"]`, () => {
-      const palette: ThemePalette = THEME_TOKENS[realm];
+  describe('Tương phản WCAG cho [data-theme="east"]', () => {
+    const palette: ThemePalette = THEME_TOKENS.east;
 
-      for (const rule of CONTRAST_PAIR_RULES) {
-        it(`${rule.label} (${rule.foreground} trên ${rule.background}) >= ${rule.minRatio}:1`, () => {
-          const fgHex = palette[rule.foreground];
-          const bgHex = palette[rule.background];
-          const ratio = contrastRatio(fgHex, bgHex);
-          expect(
-            ratio,
-            `[${realm}] ${fgHex} trên ${bgHex} chỉ đạt ${ratio.toFixed(2)}:1 (yêu cầu >= ${rule.minRatio}:1)`
-          ).toBeGreaterThanOrEqual(rule.minRatio);
-        });
-      }
-    });
-  }
+    for (const rule of CONTRAST_PAIR_RULES) {
+      it(`${rule.label} (${rule.foreground} trên ${rule.background}) >= ${rule.minRatio}:1`, () => {
+        const fgHex = palette[rule.foreground];
+        const bgHex = palette[rule.background];
+        const ratio = contrastRatio(fgHex, bgHex);
+        expect(
+          ratio,
+          `[east] ${fgHex} trên ${bgHex} chỉ đạt ${ratio.toFixed(2)}:1 (yêu cầu >= ${rule.minRatio}:1)`
+        ).toBeGreaterThanOrEqual(rule.minRatio);
+      });
+    }
+  });
 
-  it('đồng bộ 1-1 mã hex với src/app/globals.css và không chứa backdrop-filter', () => {
+  it('đồng bộ 1-1 mã hex với src/app/globals.css, gỡ bỏ [data-theme="west"] và không chứa backdrop-filter', () => {
     const globalsCssPath = path.resolve(process.cwd(), 'src/app/globals.css');
     const cssContent = fs.readFileSync(globalsCssPath, 'utf8');
 
     expect(cssContent).not.toMatch(/backdrop-filter\s*:/i);
+    expect(cssContent).not.toMatch(/\[data-theme="west"\]/);
 
     const eastBlockMatch = cssContent.match(/\[data-theme="east"\]\s*\{([^}]+)\}/);
-    const westBlockMatch = cssContent.match(/\[data-theme="west"\]\s*\{([^}]+)\}/);
-
     expect(eastBlockMatch).not.toBeNull();
-    expect(westBlockMatch).not.toBeNull();
 
     const eastBlock = eastBlockMatch![1];
-    const westBlock = westBlockMatch![1];
 
     for (const [tokenKey, cssVarName] of Object.entries(CSS_VARIABLE_NAMES) as Array<
       [keyof ThemePalette, string]
     >) {
       expect(eastBlock).toContain(`${cssVarName}: ${THEME_TOKENS.east[tokenKey]};`);
-      expect(westBlock).toContain(`${cssVarName}: ${THEME_TOKENS.west[tokenKey]};`);
     }
   });
 
-  it('cấm backdrop-filter / backdrop-blur và ký tự Unicode cung hoàng đạo / hành tinh trong mã giao diện', () => {
+  it('cấm backdrop-filter / backdrop-blur, thẻ <canvas> và ký tự Unicode chiêm tinh trong mã giao diện', () => {
     const collectSourceFiles = (dir: string): string[] => {
       const entries = fs.readdirSync(dir, { withFileTypes: true });
       const files: string[] = [];
@@ -121,6 +116,7 @@ describe('Hệ màu cổ phong Đông – Tây & chuẩn tương phản WCAG', (
       const content = fs.readFileSync(filePath, 'utf8');
       const rel = path.relative(process.cwd(), filePath);
       expect(content, `${rel} không được dùng backdrop-blur`).not.toMatch(/backdrop-blur-/);
+      expect(content, `${rel} không được dùng thẻ <canvas>`).not.toMatch(/<canvas[\s>]/i);
       expect(content, `${rel} không được chứa ký tự Unicode cung/hành tinh`).not.toMatch(
         forbiddenZodiacOrPlanetUnicode
       );

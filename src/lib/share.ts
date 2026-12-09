@@ -5,22 +5,15 @@ import {
   parseBirthSearchParams,
   parseHexagramSearchParams,
 } from '@/lib/params';
-import type { RealmTheme } from '@/lib/theme-tokens';
 import { computeBatTuChart } from '@/lib/engines/bat-tu-engine';
 import { computeTuViChart } from '@/lib/engines/tu-vi-engine';
 import { evaluateHexagramCode } from '@/lib/engines/bat-quai-engine';
-import {
-  ZODIAC_SIGN_NAMES_VI,
-  computeAstroChart,
-} from '@/lib/engines/astrology-engine';
 import { getHexagramByNumber } from '@/lib/east-data';
-import { getPlaceById } from '@/lib/west-data';
 import { solarToLunar } from '@/lib/engines/lunar-calendar';
 import { NGU_HANH_LABELS } from '@/components/east/EastScrollPrimitives';
 
 export interface ToolShareMeta {
   tool: ShareToolId;
-  realm: RealmTheme;
   toolPath: string;
   toolName: string;
   defaultHeadline: string;
@@ -30,7 +23,6 @@ export interface ToolShareMeta {
 export const TOOL_SHARE_META: Record<ShareToolId, ToolShareMeta> = {
   'tu-vi': {
     tool: 'tu-vi',
-    realm: 'east',
     toolPath: '/phuong-dong/tu-vi',
     toolName: 'Lá Số Tử Vi Đẩu Số',
     defaultHeadline: 'Thiên Cơ Các · Lá Số Tử Vi',
@@ -38,7 +30,6 @@ export const TOOL_SHARE_META: Record<ShareToolId, ToolShareMeta> = {
   },
   'bat-tu': {
     tool: 'bat-tu',
-    realm: 'east',
     toolPath: '/phuong-dong/bat-tu',
     toolName: 'Lá Số Bát Tự Tứ Trụ',
     defaultHeadline: 'Thiên Cơ Các · Tứ Trụ Bát Tự',
@@ -46,7 +37,6 @@ export const TOOL_SHARE_META: Record<ShareToolId, ToolShareMeta> = {
   },
   'gieo-que': {
     tool: 'gieo-que',
-    realm: 'east',
     toolPath: '/phuong-dong/gieo-que',
     toolName: 'Gieo Quẻ Kinh Dịch 64 Quẻ',
     defaultHeadline: 'Thiên Cơ Các · Chu Dịch Bốc Quái',
@@ -54,35 +44,17 @@ export const TOOL_SHARE_META: Record<ShareToolId, ToolShareMeta> = {
   },
   'lich-van-nien': {
     tool: 'lich-van-nien',
-    realm: 'east',
     toolPath: '/phuong-dong/lich-van-nien',
     toolName: 'Lịch Vạn Niên Âm – Dương',
     defaultHeadline: 'Thiên Cơ Các · Lịch Vạn Niên',
-    defaultSubtitle: 'Âm – Dương đối chiếu (UTC+7), Can Chi & Giờ Hoàng Đạo',
-  },
-  'ban-do-sao': {
-    tool: 'ban-do-sao',
-    realm: 'west',
-    toolPath: '/phuong-tay/ban-do-sao',
-    toolName: 'Bản Đồ Sao Cá Nhân (Natal Chart)',
-    defaultHeadline: 'Thiên Cơ Các · Bản Đồ Tinh Cầu',
-    defaultSubtitle: 'Mặt Trời, Mặt Trăng, Cung Mọc & 12 Nhà Chuẩn DST',
-  },
-  'hop-doi': {
-    tool: 'hop-doi',
-    realm: 'west',
-    toolPath: '/phuong-tay/hop-doi',
-    toolName: 'Đối Chiếu Hợp Đôi Synastry',
-    defaultHeadline: 'Thiên Cơ Các · Hợp Đôi Chiêm Tinh',
-    defaultSubtitle: 'Góc chiếu giao thoa giữa hai bản đồ sao cá nhân',
+    defaultSubtitle: 'Âm – Dương đối chiếu chuẩn giờ Việt Nam, Can Chi & Giờ Hoàng Đạo',
   },
 };
 
 export interface SharePreviewSummary {
   valid: boolean;
-  realm: RealmTheme;
   toolName: string;
-  /** Chỉ chứa kết quả suy diễn (Can Chi, Mệnh, Cục, Quẻ, Big 3), tuyệt đối KHÔNG in ngày sinh */
+  /** Chỉ chứa kết quả suy diễn (Can Chi, Mệnh, Cục, Quẻ), tuyệt đối KHÔNG in ngày sinh */
   headline: string;
   subtitle: string;
   badgeText: string;
@@ -108,11 +80,10 @@ export function buildSharePreviewSummary(
   if (!parsedOg.success) {
     return {
       valid: false,
-      realm: 'east',
       toolName: 'Thiên Cơ Các',
-      headline: 'Thiên Cơ Các · Huyền Học Đông – Tây',
-      subtitle: 'Tra cứu Tử Vi, Bát Tự, Kinh Dịch & Bản Đồ Sao miễn phí',
-      badgeText: 'ZERO-DB ARCHIVE',
+      headline: 'Thiên Cơ Các · Huyền Học Phương Đông',
+      subtitle: 'Tra cứu Tử Vi, Bát Tự, Kinh Dịch & Lịch Vạn Niên miễn phí',
+      badgeText: 'THƯ KHỐ CỔ PHONG',
     };
   }
 
@@ -129,16 +100,14 @@ export function buildSharePreviewSummary(
         : 'Quẻ Tĩnh (Không hào động)';
       return {
         valid: true,
-        realm: 'east',
         toolName: meta.toolName,
         headline: `Quẻ ${evaluated.primaryNumber} · ${evaluated.primary.fullName}`,
         subtitle: `${hexData?.theme ?? 'Chu Dịch Bốc Quái'} · ${changedText}`,
-        badgeText: `KINH DỊCH · ?q=${evaluated.code}`,
+        badgeText: `KINH DỊCH · QUẺ SỐ ${evaluated.primaryNumber}`,
       };
     }
     return {
       valid: true,
-      realm: meta.realm,
       toolName: meta.toolName,
       headline: meta.defaultHeadline,
       subtitle: meta.defaultSubtitle,
@@ -150,27 +119,19 @@ export function buildSharePreviewSummary(
   if (birthParsed.status !== 'valid') {
     return {
       valid: true,
-      realm: meta.realm,
       toolName: meta.toolName,
       headline: meta.defaultHeadline,
       subtitle: meta.defaultSubtitle,
-      badgeText: meta.realm === 'east' ? 'ĐÔNG PHƯƠNG' : 'ASTROLOGIA',
+      badgeText: 'ĐÔNG PHƯƠNG',
     };
   }
 
-  const place = getPlaceById(birthParsed.params.p);
-  const inputWithPlace = {
-    ...birthParsed.birthInput,
-    place: place ?? null,
-  };
-
   if (tool === 'tu-vi') {
-    const chart = computeTuViChart(inputWithPlace);
+    const chart = computeTuViChart(birthParsed.birthInput);
     const menhPalace = chart.palaces[chart.menhChiIndex];
     const topStar = menhPalace.majorStars[0]?.name ?? 'Vô Chính Diệu';
     return {
       valid: true,
-      realm: 'east',
       toolName: meta.toolName,
       headline: `${chart.lunarDay.yearPillar.name} · ${chart.menhElementName}`,
       subtitle: `${chart.cucName} · Cung Mệnh tại ${menhPalace.chiName} (${topStar})`,
@@ -179,10 +140,9 @@ export function buildSharePreviewSummary(
   }
 
   if (tool === 'bat-tu') {
-    const chart = computeBatTuChart(inputWithPlace);
+    const chart = computeBatTuChart(birthParsed.birthInput);
     return {
       valid: true,
-      realm: 'east',
       toolName: meta.toolName,
       headline: `Nhật Chủ ${chart.dayPillar.name} · ${NGU_HANH_LABELS[chart.dayPillar.canElement]}`,
       subtitle: `Năm ${chart.yearPillar.name} · Tháng ${chart.monthPillar.name}`,
@@ -190,47 +150,12 @@ export function buildSharePreviewSummary(
     };
   }
 
-  if (tool === 'lich-van-nien') {
-    const lunar = solarToLunar(birthParsed.resolvedSolarDate);
-    return {
-      valid: true,
-      realm: 'east',
-      toolName: meta.toolName,
-      headline: `Ngày ${lunar.dayPillar.name} · Tháng ${lunar.monthPillar.name}`,
-      subtitle: `Năm ${lunar.yearPillar.name} · ${NGU_HANH_LABELS[lunar.dayPillar.canElement]}`,
-      badgeText: 'LỊCH VẠN NIÊN',
-    };
-  }
-
-  if (tool === 'ban-do-sao') {
-    const chart = computeAstroChart(inputWithPlace);
-    const sun = chart.planets[0];
-    const moon = chart.planets[1];
-    const sunLabel = sun.possibleSigns
-      ? `${ZODIAC_SIGN_NAMES_VI[sun.possibleSigns[0]]}/${ZODIAC_SIGN_NAMES_VI[sun.possibleSigns[1]]}`
-      : ZODIAC_SIGN_NAMES_VI[sun.sign];
-    const moonLabel = moon.possibleSigns
-      ? `${ZODIAC_SIGN_NAMES_VI[moon.possibleSigns[0]]}/${ZODIAC_SIGN_NAMES_VI[moon.possibleSigns[1]]}`
-      : ZODIAC_SIGN_NAMES_VI[moon.sign];
-    const risingText = chart.ascendant
-      ? ` · Cung Mọc ${ZODIAC_SIGN_NAMES_VI[chart.ascendant.sign]}`
-      : '';
-    return {
-      valid: true,
-      realm: 'west',
-      toolName: meta.toolName,
-      headline: `Mặt Trời ${sunLabel} · Mặt Trăng ${moonLabel}`,
-      subtitle: `Bản Đồ Tinh Cầu${risingText}`,
-      badgeText: 'NATAL CHART',
-    };
-  }
-
+  const lunar = solarToLunar(birthParsed.resolvedSolarDate);
   return {
     valid: true,
-    realm: meta.realm,
     toolName: meta.toolName,
-    headline: meta.defaultHeadline,
-    subtitle: meta.defaultSubtitle,
-    badgeText: 'SYNASTRY',
+    headline: `Ngày ${lunar.dayPillar.name} · Tháng ${lunar.monthPillar.name}`,
+    subtitle: `Năm ${lunar.yearPillar.name} · ${NGU_HANH_LABELS[lunar.dayPillar.canElement]}`,
+    badgeText: 'LỊCH VẠN NIÊN',
   };
 }

@@ -9,18 +9,18 @@ import {
   buildWebApplicationJsonLd,
 } from '@/lib/seo';
 
-describe('Kiểm thử SEO, Sitemap, Robots & Tách Bundle JSON (Giai đoạn 7)', () => {
-  it('sitemap.ts chỉ chứa trang công bố (published), không chứa URL có query và không chứa /og, /chia-se, hop-tuoi, hop-cung', () => {
+describe('Kiểm thử SEO, Sitemap, Robots & Tách Bundle JSON (100% Phương Đông)', () => {
+  it('sitemap.ts chỉ chứa trang Phương Đông công bố (published), không còn /phuong-tay và không chứa URL query hay draft', () => {
     const entries = sitemap();
-    // 14 trang tĩnh/công cụ + 12 con giáp + 64 quẻ + 14 sao + 12 cung = 116 URL
-    expect(entries).toHaveLength(116);
+    // 12 trang tĩnh/công cụ + 12 con giáp + 64 quẻ + 14 sao = 102 URL
+    expect(entries).toHaveLength(102);
 
     for (const item of entries) {
       expect(item.url).not.toContain('?');
       expect(item.url).not.toContain('/og');
       expect(item.url).not.toContain('/chia-se');
       expect(item.url).not.toContain('/hop-tuoi/');
-      expect(item.url).not.toContain('/hop-cung/');
+      expect(item.url).not.toContain('/phuong-tay');
     }
   });
 
@@ -41,8 +41,8 @@ describe('Kiểm thử SEO, Sitemap, Robots & Tách Bundle JSON (Giai đoạn 7)
 
   it('tạo đúng cấu trúc JSON-LD BreadcrumbList, FAQPage và WebApplication', () => {
     const bc = buildBreadcrumbJsonLd([
-      { name: 'Trang chủ', path: '/' },
-      { name: 'Phương Đông', path: '/phuong-dong' },
+      { name: 'Đại sảnh', path: '/' },
+      { name: '14 Chính Tinh', path: '/phuong-dong/sao' },
     ]);
     expect(bc['@type']).toBe('BreadcrumbList');
     expect(bc.itemListElement).toHaveLength(2);
@@ -82,11 +82,8 @@ describe('Kiểm thử SEO, Sitemap, Robots & Tách Bundle JSON (Giai đoạn 7)
       'hexagrams-64.json',
       'compatibility-east.json',
       'stars-14.json',
-      'signs-12.json',
-      'compatibility-west.json',
-      'places.json',
+      'iching/',
       'east-data',
-      'west-data',
     ];
 
     for (const filePath of files) {
@@ -94,7 +91,7 @@ describe('Kiểm thử SEO, Sitemap, Robots & Tách Bundle JSON (Giai đoạn 7)
       if (!content.includes("'use client'") && !content.includes('"use client"')) {
         continue;
       }
-      // Cho phép import type-only từ east-data / west-data; cấm import runtime JSON hoặc giá trị từ kho dữ liệu
+      // Cho phép import type-only từ east-data; cấm import runtime JSON hoặc giá trị từ kho dữ liệu
       const importLines = content
         .split(/\r?\n/)
         .filter((line) => /^\s*import\s+/.test(line) && !/^\s*import\s+type\s+/.test(line));

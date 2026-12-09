@@ -4,43 +4,37 @@ import React, { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import QRCode from 'qrcode';
 import { Download, Share2, X } from 'lucide-react';
-import { THEME_TOKENS, type RealmTheme } from '@/lib/theme-tokens';
+import { EAST_THEME_PALETTE } from '@/lib/theme-tokens';
 
 export interface ShareCard9x16Props {
-  realm: RealmTheme;
+  realm?: 'east';
   badge: string;
   headline: string;
   subtitle: string;
   highlights: ReadonlyArray<{ label: string; value: string }>;
   sharePath: string;
   fileName?: string;
+  buttonClassName?: string;
 }
 
 export function ShareCard9x16Button({
-  realm,
   badge,
   headline,
   subtitle,
   highlights,
   sharePath,
   fileName = 'thien-co-cac-9x16.png',
+  buttonClassName = '',
 }: ShareCard9x16Props) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [generating, setGenerating] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [previewPng, setPreviewPng] = useState<string | null>(null);
   const [statusError, setStatusError] = useState<string | null>(null);
+  const [displayHost, setDisplayHost] = useState<string>('thiencocac');
 
-  const palette = THEME_TOKENS[realm];
-  const shortDisplayUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.host}${sharePath.split('?')[0]}`
-      : `thiencocac${sharePath.split('?')[0]}`;
-
-  const fullShareUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}${sharePath}`
-      : sharePath;
+  const palette = EAST_THEME_PALETTE;
+  const shortDisplayUrl = `${displayHost}${sharePath.split('?')[0]}`;
 
   const handleGenerateAndShare = async () => {
     if (!cardRef.current) return;
@@ -48,6 +42,12 @@ export function ShareCard9x16Button({
     setStatusError(null);
 
     try {
+      const origin =
+        typeof window !== 'undefined' ? window.location.origin : '';
+      if (typeof window !== 'undefined' && window.location.host) {
+        setDisplayHost(window.location.host);
+      }
+      const fullShareUrl = origin ? `${origin}${sharePath}` : sharePath;
       const qr = await QRCode.toDataURL(fullShareUrl, {
         width: 200,
         margin: 1,
@@ -129,7 +129,7 @@ export function ShareCard9x16Button({
         type="button"
         onClick={handleGenerateAndShare}
         disabled={generating}
-        className="touch-target inline-flex items-center gap-2 px-4 py-2 rounded border border-metal bg-accent-secondary text-on-accent-secondary text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-55"
+        className={`touch-target inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-metal bg-accent-secondary text-on-accent-secondary text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-55 ${buttonClassName}`}
       >
         <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>{generating ? 'Đang tạo thẻ 9:16...' : 'Xuất thẻ 9:16'}</span>
@@ -213,20 +213,37 @@ export function ShareCard9x16Button({
             paddingBottom: '36px',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <img
+              src="/images/logo-ngang.webp"
+              alt=""
+              width={76}
+              height={76}
               style={{
-                fontSize: '30px',
-                fontWeight: 700,
-                letterSpacing: '0.18em',
-                color: palette.metal,
+                width: '76px',
+                height: '76px',
+                borderRadius: '14px',
+                border: '1px solid rgba(111, 211, 193, 0.45)',
+                boxShadow: '0 0 18px rgba(227, 199, 122, 0.25)',
+                objectFit: 'cover',
+                flexShrink: 0,
               }}
-            >
-              THIÊN CƠ CÁC
-            </span>
-            <span style={{ fontSize: '24px', color: palette.textMuted }}>
-              {realm === 'east' ? 'ĐÔNG PHƯƠNG HUYỀN HỌC' : 'CHIÊM TINH PHƯƠNG TÂY'}
-            </span>
+            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <span
+                style={{
+                  fontSize: '30px',
+                  fontWeight: 700,
+                  letterSpacing: '0.18em',
+                  color: palette.metal,
+                }}
+              >
+                THIÊN CƠ CÁC
+              </span>
+              <span style={{ fontSize: '24px', color: palette.textMuted }}>
+                ĐÔNG PHƯƠNG HUYỀN HỌC
+              </span>
+            </div>
           </div>
 
           <span

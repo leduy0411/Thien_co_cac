@@ -97,7 +97,7 @@ export default async function ShareToolPage({
 
   return (
     <section
-      data-theme={meta.realm}
+      data-theme="east"
       className="flex-1 flex items-center justify-center bg-bg text-surface-text px-4 py-16"
     >
       <ShareRedirectClient targetHref={targetHref} toolName={meta.toolName} />

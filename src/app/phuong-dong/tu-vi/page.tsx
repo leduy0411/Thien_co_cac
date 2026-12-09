@@ -1,6 +1,9 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { TuViClient } from '@/components/east/TuViClient';
+import { VerticalHanWatermark } from '@/components/east/VerticalHanWatermark';
+import { OrnateDivider } from '@/components/ornaments/AntiqueOrnaments';
+import { HorizontalScrollBanner } from '@/components/east/HorizontalScrollBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildBreadcrumbJsonLd, buildWebApplicationJsonLd } from '@/lib/seo';
 
@@ -31,17 +34,17 @@ export default function TuViPage() {
           { name: 'Tử Vi', path: '/phuong-dong/tu-vi' },
         ])}
       />
-      <header className="space-y-2 border-b border-metal/35 pb-5">
-        <p className="text-xs uppercase tracking-widest text-metal font-medium">
-          Tử Vi Đẩu Số · Thập Nhị Cung
-        </p>
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold text-surface-text">
-          Lập Lá Số Tử Vi Việt Nam
-        </h1>
-        <p className="text-sm sm:text-base text-text-muted max-w-2xl">
-          Đổi năm theo mùng 1 Tết Âm lịch, tính Cục, an 14 chính tinh, phụ tinh, Đại Hạn, Tuần và
-          Triệt cùng đường nối Tam Hợp – Xung Chiếu trực quan.
-        </p>
+      <header className="relative overflow-hidden pb-4 space-y-4">
+        <VerticalHanWatermark han="命" />
+        <div className="relative z-10">
+          <HorizontalScrollBanner
+            as="h1"
+            eyebrow="Tinh bàn mệnh số · Tử Vi Đẩu Số"
+            title="Lập Lá Số Tử Vi"
+            subtitle="Đổi năm mùng 1 Tết Âm lịch · An 14 Chính Tinh, Tứ Hóa, Đại Hạn, Tuần – Triệt & Tam Hợp"
+          />
+        </div>
+        <OrnateDivider className="pt-1" />
       </header>
 
       <Suspense

@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getAllHexagrams, getZodiacCardSlices } from '@/lib/east-data';
-import { CloudDividerSvg, FretCornerSvg } from '@/components/ornaments/AntiqueOrnaments';
+import {
+  LacquerCorners,
+  OrnateDivider,
+} from '@/components/ornaments/AntiqueOrnaments';
 import { EastHeroLaKinh } from '@/components/east/EastHeroLaKinh';
 import { EastQuickForm } from '@/components/east/EastQuickForm';
 import { ZodiacGrid12 } from '@/components/east/ZodiacGrid12';
@@ -24,24 +27,21 @@ export default function EastRealmHubPage() {
 
   return (
     <section className="px-4 sm:px-6 py-8 sm:py-12">
-      <div className="max-w-6xl mx-auto space-y-12">
-        {/* Khối Hero La Kinh SVG + Form nhập nhanh 3 tab */}
-        <div className="relative rounded border border-metal/55 bg-bg-elevated p-5 sm:p-8 lg:p-10">
-          <FretCornerSvg className="pointer-events-none absolute top-3 left-3 w-7 h-7 text-metal opacity-65" />
-          <FretCornerSvg className="pointer-events-none absolute top-3 right-3 w-7 h-7 text-metal opacity-65 scale-x-[-1]" />
-          <FretCornerSvg className="pointer-events-none absolute bottom-3 left-3 w-7 h-7 text-metal opacity-65 scale-y-[-1]" />
-          <FretCornerSvg className="pointer-events-none absolute bottom-3 right-3 w-7 h-7 text-metal opacity-65 scale-[-1]" />
+      <div className="max-w-6xl mx-auto space-y-16 lg:space-y-24">
+        {/* Khối Hero La Kinh + Form nhập nhanh 3 tab */}
+        <div className="relative rounded border border-jade/35 bg-bg-elevated p-5 sm:p-8 lg:p-10">
+          <LacquerCorners />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="relative z-[1] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 flex flex-col items-center text-center space-y-3">
               <EastHeroLaKinh />
-              <p className="text-xs uppercase tracking-widest text-metal font-medium">
+              <p className="text-xs uppercase tracking-widest text-jade font-semibold">
                 Đông Phương Huyền Học
               </p>
-              <h1 className="font-heading text-3xl sm:text-4xl font-bold text-surface-text leading-tight">
+              <h1 className="font-heading text-3xl sm:text-4xl font-bold text-moon leading-tight">
                 Sảnh Lịch Pháp &amp; Bốc Dịch Cổ Truyền
               </h1>
-              <CloudDividerSvg className="w-40 h-5 text-metal" />
+              <OrnateDivider className="w-full max-w-xs py-1" />
               <p className="text-sm text-text-muted max-w-md leading-relaxed">
                 Khám phá chu kỳ Sóc – Vọng, 24 Tiết Khí, 64 quẻ Kinh Dịch và 12 Địa Chi tính toán
                 trực tiếp trên thiết bị của bạn.
@@ -49,7 +49,7 @@ export default function EastRealmHubPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <EastQuickForm zodiacSlices={zodiacSlices} />
+              <EastQuickForm />
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function EastRealmHubPage() {
           >
             <div className="space-y-2">
               <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                Công Cụ Lịch Pháp · UTC+7
+                Công Cụ Lịch Pháp · Giờ Việt Nam
               </span>
               <h2 className="font-heading text-2xl font-bold text-surface-text">
                 Lịch Vạn Niên Âm – Dương
@@ -134,8 +134,8 @@ export default function EastRealmHubPage() {
                 Gieo Quẻ Ba Đồng Tiền Cổ
               </h2>
               <p className="text-sm text-text-muted leading-relaxed">
-                Gieo từng hào từ Sơ đến Thượng hoặc gieo nhanh 6 hào bằng nguồn ngẫu nhiên mật mã,
-                lập Quẻ Chủ, Quẻ Hỗ, Quẻ Biến và lưu liên kết <code>?q=</code>.
+                Gieo từng hào từ Sơ đến Thượng hoặc gieo nhanh 6 hào bằng ba đồng tiền cổ,
+                lập Quẻ Chủ, Quẻ Hỗ, Quẻ Biến và lưu liên kết chia sẻ thuận tiện.
               </p>
             </div>
             <span className="inline-flex items-center gap-2 text-sm font-medium text-metal">
@@ -145,39 +145,43 @@ export default function EastRealmHubPage() {
           </Link>
         </div>
 
-        {/* 12 Con Giáp (6x2 Desktop, snap-x Mobile) */}
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-metal/35 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-metal font-medium">
+        {/* 12 Con Giáp (4x3 Desktop, 2 cột Mobile) */}
+        <section className="relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8 sm:mb-10">
+            <div className="space-y-1">
+              <p className="text-xs uppercase tracking-[0.24em] text-jade font-semibold">
                 Thập Nhị Địa Chi
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-moon">
                 Mười Hai Con Giáp
               </h2>
             </div>
-            <p className="text-xs text-text-muted">
-              Vuốt ngang trên di động để xem trọn 12 cung Địa Chi
-            </p>
+            <Link
+              href="/phuong-dong/con-giap"
+              className="touch-target inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-jade hover:underline shrink-0"
+            >
+              <span>Xem tổng quan Tam Hợp &amp; 12 Địa Chi</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <ZodiacGrid12 zodiacSlices={zodiacSlices} />
-        </div>
+        </section>
 
         {/* Thư mục tiêu biểu 64 Quẻ Kinh Dịch */}
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-metal/35 pb-3">
-            <div>
-              <p className="text-xs uppercase tracking-widest text-metal font-medium">
+        <section className="relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8 sm:mb-10">
+            <div className="space-y-1">
+              <p className="text-xs uppercase tracking-[0.24em] text-jade font-semibold">
                 Chu Dịch Lục Thập Tứ Quái
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-moon">
                 Các Quẻ Tiêu Biểu Trong 64 Quẻ
               </h2>
             </div>
             <Link
               href="/phuong-dong/gieo-que"
-              className="touch-target inline-flex items-center gap-1.5 text-xs sm:text-sm text-metal hover:underline"
+              className="touch-target inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-jade hover:underline shrink-0"
             >
               <span>Vào bàn Gieo Quẻ đầy đủ</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -201,7 +205,7 @@ export default function EastRealmHubPage() {
               </Link>
             ))}
           </div>
-        </div>
+        </section>
 
         <p className="text-xs text-text-muted text-center pt-2">
           Nội dung mang tính giải trí, tham khảo.

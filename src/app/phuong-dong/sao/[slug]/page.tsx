@@ -6,11 +6,15 @@ import {
   getPublishedStarParams,
   getStarBySlug,
 } from '@/lib/east-data';
+import { DIA_CHI } from '@/lib/engines/can-chi';
+import { getMajorStarBrightnessByChi } from '@/lib/engines/tu-vi-engine';
 import {
   AntiqueScrollCard,
+  BrightnessSealStamp,
   CinnabarSealStamp,
   NGU_HANH_LABELS,
 } from '@/components/east/EastScrollPrimitives';
+import { BigDipperConstellation } from '@/components/east/BigDipperConstellation';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from '@/lib/seo';
 
@@ -33,7 +37,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `Sao ${star.name} Trong Tử Vi — Tính Chất & Vai Trò Các Cung`,
+    title: `Sao ${star.name} Trong Tử Vi — Độ Sáng 12 Cung & Tính Chất`,
     description: `${star.name} (${star.archetype}): ${star.summary}`,
     alternates: {
       canonical: `/phuong-dong/sao/${star.slug}`,
@@ -61,6 +65,7 @@ export default async function SaoDetailPage({
     notFound();
   }
 
+  const brightnessByChi = getMajorStarBrightnessByChi(star.slug);
   const allStars = getAllStars14();
   const sameGroupStars = allStars.filter(
     (item) => item.group === star.group && item.slug !== star.slug
@@ -82,9 +87,8 @@ export default async function SaoDetailPage({
   ];
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: 'Trang chủ', path: '/' },
-    { name: 'Phương Đông', path: '/phuong-dong' },
-    { name: 'Tử Vi', path: '/phuong-dong/tu-vi' },
+    { name: 'Đại sảnh', path: '/' },
+    { name: '14 Chính Tinh', path: '/phuong-dong/sao' },
     { name: `Sao ${star.name}`, path: `/phuong-dong/sao/${star.slug}` },
   ]);
   const faqJsonLd = buildFaqPageJsonLd(faqs);
@@ -93,13 +97,14 @@ export default async function SaoDetailPage({
     <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={faqJsonLd} />
+
       <nav aria-label="Đường dẫn" className="text-xs text-text-muted flex items-center gap-2">
-        <Link href="/phuong-dong" className="hover:text-surface-text underline">
-          Sảnh Phương Đông
+        <Link href="/" className="hover:text-surface-text underline">
+          Đại Sảnh
         </Link>
         <span>/</span>
-        <Link href="/phuong-dong/tu-vi" className="hover:text-surface-text underline">
-          Lá Số Tử Vi
+        <Link href="/phuong-dong/sao" className="hover:text-surface-text underline">
+          14 Chính Tinh
         </Link>
         <span>/</span>
         <span className="text-surface-text">Sao {star.name}</span>
@@ -119,7 +124,7 @@ export default async function SaoDetailPage({
                 </span>
                 {star.contentStatus === 'draft' ? (
                   <span className="px-2.5 py-0.5 rounded border border-accent-primary/60 text-[11px] text-accent-text">
-                    Bản thảo chờ duyệt (noindex)
+                    Bản thảo đang hiệu đính
                   </span>
                 ) : null}
               </div>
@@ -133,7 +138,43 @@ export default async function SaoDetailPage({
             <CinnabarSealStamp label={star.name.toUpperCase()} subLabel="CHÍNH TINH" />
           </header>
 
-          <div className="space-y-4 text-sm sm:text-base text-surface-text leading-relaxed">
+          {/* Sách cổ giấy dó kẻ cột dọc: Đóng dấu triện độ sáng qua 12 Địa Chi theo nhịp */}
+          {brightnessByChi ? (
+            <div className="rounded border border-metal/45 bg-bg p-4 sm:p-5 space-y-3 antique-book-columns">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-metal/25 pb-2">
+                <h2 className="font-heading text-lg sm:text-xl font-bold text-metal">
+                  Cổ Thư Độ Sáng Sao {star.name} Qua 12 Cung Địa Chi
+                </h2>
+                <span className="text-[11px] text-text-muted">
+                  Miếu · Vượng · Đắc · Bình · Hãm
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 border border-metal/40 rounded overflow-hidden divide-x divide-y lg:divide-y-0 divide-metal/30 bg-bg-elevated/85">
+                {DIA_CHI.map((chiName, idx) => {
+                  const code = brightnessByChi[idx];
+                  return (
+                    <div
+                      key={chiName}
+                      className="py-3 px-1.5 flex flex-col items-center justify-between gap-2.5 text-center"
+                    >
+                      <span className="text-xs font-heading font-bold text-surface-text tracking-wider">
+                        {chiName}
+                      </span>
+                      <span className="h-4 w-px bg-metal/30" aria-hidden="true" />
+                      <BrightnessSealStamp
+                        code={code}
+                        delayMs={idx * 55}
+                        compact
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="space-y-4 text-base text-surface-text leading-[1.7] antique-book-columns p-1">
             <div className="space-y-1.5">
               <h2 className="font-heading text-xl font-bold text-metal">
                 Bản Chất &amp; Khí Tượng
@@ -176,6 +217,9 @@ export default async function SaoDetailPage({
           </div>
         </div>
       </AntiqueScrollCard>
+
+      {/* Điểm nhấn chuyển mục: Chòm Bắc Đẩu Thất Tinh nối nét */}
+      <BigDipperConstellation />
 
       <section className="rounded border border-metal/40 bg-bg-elevated p-5 sm:p-6 space-y-4">
         <h2 className="font-heading text-2xl font-bold text-surface-text">

@@ -8,7 +8,7 @@ import {
 } from '@/lib/share';
 import { GET as ogGet } from '@/app/og/route';
 
-describe('Chia sẻ & Ảnh OG (/og, /chia-se/[tool])', () => {
+describe('Chia sẻ & Ảnh OG Phương Đông (/og, /chia-se/[tool])', () => {
   it('tệp font TTF hỗ trợ tiếng Việt đã tồn tại trong src/assets/fonts/', () => {
     const regularPath = path.resolve(
       process.cwd(),
@@ -22,7 +22,7 @@ describe('Chia sẻ & Ảnh OG (/og, /chia-se/[tool])', () => {
     expect(fs.existsSync(boldPath)).toBe(true);
   });
 
-  it('chỉ in kết quả (Can Chi, Mệnh, Quẻ, Big 3), tuyệt đối KHÔNG in ngày sinh lên summary OG', () => {
+  it('chỉ in kết quả (Can Chi, Mệnh, Cục, Quẻ), tuyệt đối KHÔNG in ngày sinh lên summary OG', () => {
     const tuVi = buildSharePreviewSummary({
       tool: 'tu-vi',
       d: '2000-02-05',
@@ -46,17 +46,13 @@ describe('Chia sẻ & Ảnh OG (/og, /chia-se/[tool])', () => {
     expect(batTu.headline).not.toContain('2024-02-04');
     expect(batTu.subtitle).not.toContain('2024-02-04');
 
-    const natal = buildSharePreviewSummary({
-      tool: 'ban-do-sao',
-      d: '1998-08-15',
+    const lich = buildSharePreviewSummary({
+      tool: 'lich-van-nien',
+      d: '2026-02-17',
       c: 's',
-      t: '0830',
-      p: 'vn-ha-noi',
     });
-    expect(natal.valid).toBe(true);
-    expect(natal.realm).toBe('west');
-    expect(natal.headline).not.toContain('1998-08-15');
-    expect(natal.subtitle).not.toContain('1998-08-15');
+    expect(lich.valid).toBe(true);
+    expect(lich.headline).not.toContain('2026-02-17');
 
     const que = buildSharePreviewSummary({
       tool: 'gieo-que',
@@ -66,11 +62,12 @@ describe('Chia sẻ & Ảnh OG (/og, /chia-se/[tool])', () => {
     expect(que.headline).toContain('Địa Thiên Thái');
   });
 
-  it('trả về ảnh mặc định (valid: false) khi tool hoặc tham số sai định dạng, không crash', () => {
+  it('trả về ảnh mặc định (valid: false) khi tool hoặc tham số sai định dạng (bao gồm tool Phương Tây cũ), không crash', () => {
     expect(isShareToolId('tu-vi')).toBe(true);
+    expect(isShareToolId('ban-do-sao')).toBe(false);
     expect(isShareToolId('hacked-tool')).toBe(false);
 
-    const invalidTool = buildSharePreviewSummary({ tool: 'unknown-tool' });
+    const invalidTool = buildSharePreviewSummary({ tool: 'ban-do-sao' });
     expect(invalidTool.valid).toBe(false);
     expect(invalidTool.headline).toContain('Thiên Cơ Các');
 
@@ -97,8 +94,12 @@ describe('Chia sẻ & Ảnh OG (/og, /chia-se/[tool])', () => {
     expect(buf.byteLength).toBeGreaterThan(5000);
   });
 
-  it('ánh xạ canonical của từng tool chia sẻ về đúng trang công cụ đích', () => {
+  it('ánh xạ canonical của từng tool chia sẻ về đúng trang công cụ Phương Đông đích', () => {
     expect(TOOL_SHARE_META['tu-vi'].toolPath).toBe('/phuong-dong/tu-vi');
-    expect(TOOL_SHARE_META['ban-do-sao'].toolPath).toBe('/phuong-tay/ban-do-sao');
+    expect(TOOL_SHARE_META['bat-tu'].toolPath).toBe('/phuong-dong/bat-tu');
+    expect(TOOL_SHARE_META['gieo-que'].toolPath).toBe('/phuong-dong/gieo-que');
+    expect(TOOL_SHARE_META['lich-van-nien'].toolPath).toBe(
+      '/phuong-dong/lich-van-nien'
+    );
   });
 });

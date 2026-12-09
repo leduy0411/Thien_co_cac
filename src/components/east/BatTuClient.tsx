@@ -11,6 +11,7 @@ import type {
   NguHanh,
 } from '@/lib/engines/types';
 import { computeBatTuChart } from '@/lib/engines/bat-tu-engine';
+import { interpretBatTuChart } from '@/lib/engines/bat-tu-interpretation';
 import { formatLunarDate } from '@/lib/engines/lunar-calendar';
 import { formatIsoSolarDate } from '@/lib/engines/time';
 import {
@@ -22,6 +23,10 @@ import {
   CinnabarSealStamp,
   NGU_HANH_LABELS,
 } from '@/components/east/EastScrollPrimitives';
+import { DailyAdvisoryCard } from '@/components/east/DailyAdvisoryCard';
+import { notifyReadingCompletedForInstallHint } from '@/components/shell/PwaInstallPrompt';
+import { JadePlaqueCard } from '@/components/east/JadePlaqueCard';
+import { LightPaperReadingBox } from '@/components/east/LightPaperReadingBox';
 import { ShareCard9x16Button } from '@/components/share/ShareCard9x16';
 
 const BATTU_HISTORY_KEY = 'tcc_battu_history_v1';
@@ -67,8 +72,10 @@ function getClientHistory(): readonly SavedBatTuProfile[] {
   }
 }
 
+const EMPTY_SERVER_HISTORY: readonly SavedBatTuProfile[] = [];
+
 function getServerHistory(): readonly SavedBatTuProfile[] {
-  return [];
+  return EMPTY_SERVER_HISTORY;
 }
 
 function saveHistoryList(items: readonly SavedBatTuProfile[]): void {
@@ -89,8 +96,6 @@ const WARNING_MESSAGES: Record<ChartWarning, string> = {
     'Giai đoạn 1959–1975 tại Việt Nam từng tồn tại quy ước múi giờ lịch sử khác nhau giữa hai miền; vui lòng đối chiếu lại giờ đồng hồ thực tế.',
   'rat-hour-ambiguous':
     'Sinh trong khung Dạ Tý (23:00–23:59): bạn có thể bật/tắt công tắc Giờ Tý bên dưới để so sánh hai trường phái đổi ngày lúc 23:00 hoặc 24:00.',
-  'ambiguous-sign-unknown-time':
-    'Hành tinh có thể dịch chuyển qua ranh giới trong ngày khi thiếu giờ sinh.',
 };
 
 const ELEMENT_ORDER: readonly NguHanh[] = ['kim', 'moc', 'thuy', 'hoa', 'tho'];
@@ -99,8 +104,8 @@ const ELEMENT_BAR_COLORS: Record<NguHanh, string> = {
   kim: '#d9cfb4',
   moc: '#3f7f74',
   thuy: '#6fa8dc',
-  hoa: '#b3261e',
-  tho: '#b08d3c',
+  hoa: '#c0392b',
+  tho: '#2e7d73',
 };
 
 export function BatTuClient() {
@@ -163,11 +168,12 @@ export function BatTuClient() {
   }, [lateRatMode, parsedUrl]);
 
   const chart = useMemo(() => computeBatTuChart(activeInput), [activeInput]);
+  const deepReading = useMemo(() => interpretBatTuChart(chart), [chart]);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-      setFormError('Vui lòng chọn ngày hợp lệ (YYYY-MM-DD).');
+      setFormError('Vui lòng chọn đầy đủ ngày, tháng, năm sinh hợp lệ.');
       return;
     }
 
@@ -211,6 +217,7 @@ export function BatTuClient() {
         ...history.filter((h) => h.query !== qs),
       ].slice(0, 10);
       saveHistoryList(nextList);
+      notifyReadingCompletedForInstallHint();
 
       router.replace(`/phuong-dong/bat-tu?${qs}`, { scroll: false });
     } catch (err) {
@@ -265,7 +272,7 @@ export function BatTuClient() {
           role="alert"
           className="rounded border border-accent-primary bg-accent-primary/15 px-4 py-3 text-sm text-surface-text"
         >
-          <strong className="text-accent-text">Tham số đường dẫn không hợp lệ: </strong>
+          <strong className="text-accent-text">Thông tin liên kết chưa hợp lệ: </strong>
           {parsedUrl.message}
         </div>
       ) : null}
@@ -368,7 +375,7 @@ export function BatTuClient() {
                 type="checkbox"
                 checked={unknownTime}
                 onChange={(e) => setUnknownTime(e.target.checked)}
-                className="w-4 h-4 accent-[#b3261e]"
+                className="w-4 h-4 accent-[#c0392b]"
               />
               <span>Không rõ giờ sinh</span>
             </label>
@@ -379,7 +386,7 @@ export function BatTuClient() {
                   type="checkbox"
                   checked={isLeapMonth}
                   onChange={(e) => setIsLeapMonth(e.target.checked)}
-                  className="w-4 h-4 accent-[#b3261e]"
+                  className="w-4 h-4 accent-[#c0392b]"
                 />
                 <span>Tháng nhuận</span>
               </label>
@@ -421,7 +428,7 @@ export function BatTuClient() {
 
           <button
             type="submit"
-            className="touch-target px-6 py-2.5 rounded border border-metal bg-accent-primary text-on-accent-primary font-heading text-base font-semibold antique-hover-lift cursor-pointer"
+            className="jade-plaque-btn sword-sheen touch-target px-6 py-2.5 font-heading text-base font-semibold cursor-pointer"
           >
             Lập Tứ Trụ Bát Tự
           </button>
@@ -449,14 +456,24 @@ export function BatTuClient() {
         </div>
       ) : null}
 
+      {/* Ngọc bài ngang tóm tắt tên lá số Bát Tự */}
+      <div className="flex justify-center">
+        <JadePlaqueCard
+          eyebrow={`Năm Tiết Khí ${chart.solarTermYear} · Tiết ${chart.activeSolarTerm.name}`}
+          title={`Nhật Chủ ${chart.dayPillar.can}`}
+          summary={`${NGU_HANH_LABELS[chart.dayPillar.canElement]} · Dụng Thần ${deepReading.dungThan.primaryLabel} · Hỷ Thần ${deepReading.dungThan.secondaryLabel}`}
+          meta={`Dương lịch ${formatIsoSolarDate(chart.solarDate).split('-').reverse().join('/')} · Âm lịch ${formatLunarDate(chart.lunarDay)}`}
+        />
+      </div>
+
       {/* CUỘN TRỤC TỨ TRỤ BÁT TỰ */}
       <AntiqueScrollCard>
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-metal/35 pb-4">
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-widest text-metal font-medium">
-                Dương lịch {formatIsoSolarDate(chart.solarDate)} · Âm lịch{' '}
-                {formatLunarDate(chart.lunarDay)} (UTC+7)
+                Dương lịch {formatIsoSolarDate(chart.solarDate).split('-').reverse().join('/')} · Âm lịch{' '}
+                {formatLunarDate(chart.lunarDay)} (Giờ Việt Nam)
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
                 Tứ Trụ Nhật Chủ {chart.dayPillar.can} ({NGU_HANH_LABELS[chart.dayPillar.canElement]})
@@ -597,7 +614,226 @@ export function BatTuClient() {
         </div>
       </AntiqueScrollCard>
 
-      {/* Lịch sử localStorage */}
+      {/* LUẬN GIẢI CHUYÊN SÂU BÁT TỰ TRÊN NỀN GIẤY SÁNG YÊN TĨNH (giay-sang.webp + mep-giay.webp) */}
+      <LightPaperReadingBox ariaLabel="Luận giải chuyên sâu lá số Bát Tự">
+        <div className="space-y-8">
+          <div className="border-b border-[#18564f]/25 pb-4 space-y-1">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#18564f] font-bold">
+              Luận Giải Chuyên Sâu Tứ Trụ Mệnh Lý
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1c1b22]">
+              Giải Mã Nhật Chủ, Ngũ Hành Vượng – Suy, Dụng Thần &amp; Thập Thần
+            </h2>
+          </div>
+
+          {/* 1. Giải mã Nhật Chủ (Can Ngày) */}
+          <div className="rounded border border-[#18564f]/25 bg-[#faf3e3]/80 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#18564f]/20 pb-3">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                  1. Giải Mã Nhật Chủ (Thiên Can Ngày Sinh)
+                </p>
+                <h3 className="font-heading text-2xl font-bold text-[#1c1b22] mt-0.5">
+                  {deepReading.dayMaster.stemName} — {deepReading.dayMaster.imagery}
+                </h3>
+              </div>
+              <span className="px-3 py-1 rounded bg-[#18564f] text-[#faf3e3] text-xs font-semibold">
+                {deepReading.dayMaster.elementLabel}
+              </span>
+            </div>
+
+            <p className="text-base text-[#1c1b22] leading-[1.7]">
+              {deepReading.dayMaster.corePersonality}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-base">
+              <div className="rounded border border-[#18564f]/35 bg-[#f1e5cb]/70 p-4 space-y-1">
+                <p className="font-heading text-lg font-bold text-[#18564f]">
+                  Ưu Điểm Nổi Bật
+                </p>
+                <p className="text-[#1c1b22] leading-[1.7]">
+                  {deepReading.dayMaster.strengths}
+                </p>
+              </div>
+
+              <div className="rounded border border-[#9e1f18]/35 bg-[#9e1f18]/6 p-4 space-y-1">
+                <p className="font-heading text-lg font-bold text-[#9e1f18]">
+                  Điểm Cần Rèn Luyện
+                </p>
+                <p className="text-[#1c1b22] leading-[1.7]">
+                  {deepReading.dayMaster.cultivation}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 2. Phân tích Ngũ Hành Vượng – Suy */}
+          <div className="rounded border border-[#18564f]/25 bg-[#faf3e3]/80 p-5 space-y-4">
+            <div className="border-b border-[#18564f]/20 pb-3 space-y-1">
+              <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                2. Phân Tích Thế Vượng – Suy Ngũ Hành
+              </p>
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#1c1b22]">
+                {deepReading.strength.title}
+              </h3>
+              <p className="text-base text-[#3f3a34] leading-[1.7]">
+                {deepReading.strength.explanation}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {deepReading.elementBreakdown.map((item) => {
+                const toneBorder =
+                  item.status === 'du'
+                    ? 'border-[#9e1f18]/50'
+                    : item.status === 'khuyet'
+                      ? 'border-[#18564f]/55'
+                      : 'border-[#3f3a34]/25';
+                const statusBadgeTone =
+                  item.status === 'du'
+                    ? 'bg-[#9e1f18] text-[#faf3e3]'
+                    : item.status === 'khuyet'
+                      ? 'bg-[#18564f] text-[#faf3e3]'
+                      : 'border border-[#3f3a34]/35 text-[#3f3a34]';
+                return (
+                  <div
+                    key={item.element}
+                    className={`rounded border ${toneBorder} bg-[#f1e5cb]/65 p-3.5 flex flex-col justify-between gap-2`}
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-heading text-lg font-bold text-[#1c1b22]">
+                          {item.label}
+                        </span>
+                        <span className="font-ritual text-sm font-bold text-[#18564f]">
+                          {item.count}
+                        </span>
+                      </div>
+                      <span
+                        className={`inline-block px-2 py-0.5 rounded-xs text-[10px] font-semibold ${statusBadgeTone}`}
+                      >
+                        {item.statusLabel}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#3f3a34] leading-relaxed">
+                      {item.advice}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 3. Ứng dụng Dụng Thần & Hỷ Thần thực tế */}
+          <div className="rounded border border-[#18564f]/25 bg-[#faf3e3]/80 p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#18564f]/20 pb-3">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                  3. Ứng Dụng Dụng Thần &amp; Hỷ Thần Trong Đời Sống
+                </p>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#1c1b22] mt-0.5">
+                  Dụng Thần: {deepReading.dungThan.primaryLabel} · Hỷ Thần:{' '}
+                  {deepReading.dungThan.secondaryLabel}
+                </h3>
+              </div>
+              <span className="px-3 py-1 rounded border border-[#9e1f18]/50 bg-[#9e1f18]/10 text-xs text-[#9e1f18] font-semibold shrink-0">
+                Cần tiết chế: {deepReading.dungThan.unfavorableLabel}
+              </span>
+            </div>
+
+            <p className="text-base text-[#1c1b22] leading-[1.7]">
+              {deepReading.dungThan.rationale}
+            </p>
+
+            {deepReading.dungThan.climateNote ? (
+              <p className="rounded border border-[#18564f]/30 bg-[#f1e5cb]/75 px-4 py-2.5 text-base text-[#18564f] font-medium leading-[1.7]">
+                {deepReading.dungThan.climateNote}
+              </p>
+            ) : null}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-base">
+              <div className="rounded border border-[#3f3a34]/20 bg-[#f1e5cb]/65 p-4 space-y-1">
+                <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                  Ngành Nghề &amp; Môi Trường Phù Hợp
+                </p>
+                <p className="text-[#1c1b22] leading-[1.7]">
+                  {deepReading.dungThan.application.careers}
+                </p>
+              </div>
+
+              <div className="rounded border border-[#3f3a34]/20 bg-[#f1e5cb]/65 p-4 space-y-1">
+                <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                  Màu Sắc Trợ Vận
+                </p>
+                <p className="text-[#1c1b22] leading-[1.7]">
+                  {deepReading.dungThan.application.colors}
+                </p>
+              </div>
+
+              <div className="rounded border border-[#3f3a34]/20 bg-[#f1e5cb]/65 p-4 space-y-1">
+                <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                  Phương Hướng Thuận Lợi
+                </p>
+                <p className="text-[#1c1b22] leading-[1.7]">
+                  {deepReading.dungThan.application.directions}
+                </p>
+              </div>
+
+              <div className="rounded border border-[#3f3a34]/20 bg-[#f1e5cb]/65 p-4 space-y-1">
+                <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                  Thói Quen Sinh Hoạt Cân Bằng Ngũ Hành
+                </p>
+                <p className="text-[#1c1b22] leading-[1.7]">
+                  {deepReading.dungThan.application.habits}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Ý nghĩa Thập Thần nổi bật */}
+          <div className="rounded border border-[#18564f]/25 bg-[#faf3e3]/80 p-5 space-y-4">
+            <div className="border-b border-[#18564f]/20 pb-3 space-y-1">
+              <p className="text-xs uppercase tracking-wider text-[#18564f] font-bold">
+                4. Ý Nghĩa Thập Thần Nổi Bật Trên Tứ Trụ
+              </p>
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#1c1b22]">
+                Cấu Trúc Tư Duy, Công Việc &amp; Các Mối Quan Hệ
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {deepReading.prominentThapThan.map((tt) => (
+                <article
+                  key={tt.id}
+                  className="rounded border border-[#3f3a34]/20 bg-[#f1e5cb]/65 p-4 space-y-2"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="font-heading text-xl font-bold text-[#1c1b22]">
+                        {tt.name}
+                      </h4>
+                      <p className="text-[11px] text-[#18564f] font-semibold">
+                        {tt.group}
+                      </p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-[#18564f] text-[#faf3e3] text-[11px] font-semibold shrink-0">
+                      Hiện {tt.count} vị trí
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#1c1b22] leading-relaxed">
+                    {tt.summary}
+                  </p>
+                  <p className="text-[11px] text-[#3f3a34] font-medium border-t border-[#3f3a34]/15 pt-2">
+                    Tọa tại: {tt.positions.join(' · ')}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </LightPaperReadingBox>
+
+      {/* Lịch sử tra cứu riêng tư trên thiết bị */}
       <div className="rounded border border-metal/40 bg-bg-elevated p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -605,7 +841,7 @@ export function BatTuClient() {
               Hồ Sơ Bát Tự Đã Tra Cứu
             </h3>
             <p className="text-xs text-text-muted">
-              Chỉ lưu trên máy bạn (<code>localStorage</code>).
+              Chỉ lưu riêng tư trên thiết bị này, không gửi lên máy chủ.
             </p>
           </div>
           {history.length > 0 ? (
@@ -658,6 +894,22 @@ export function BatTuClient() {
           </ul>
         )}
       </div>
+
+      {/* Nên làm & Kiêng kỵ ứng với ngày xem (cuối trang Bát Tự) */}
+      <DailyAdvisoryCard
+        subject={{
+          mode: 'bat-tu',
+          yearChiIndex: chart.yearPillar.chiIndex,
+          dayChiIndex: chart.dayPillar.chiIndex,
+          dayMasterElement: chart.dayPillar.canElement,
+          favorableElements: [
+            deepReading.dungThan.primary,
+            deepReading.dungThan.secondary,
+          ],
+          unfavorableElement: deepReading.dungThan.unfavorable,
+          subjectLabel: `Nhật Chủ ${deepReading.dayMaster.stemName} · Dụng Thần ${deepReading.dungThan.primaryLabel} / Hỷ Thần ${deepReading.dungThan.secondaryLabel}`,
+        }}
+      />
     </div>
   );
 }

@@ -568,7 +568,13 @@ export function LichVanNienClient() {
                   <strong className="text-surface-text">
                     {nearestSolarTerms.upcoming.name}
                   </strong>{' '}
-                  ({nearestSolarTerms.upcoming.utcIso.slice(0, 10)} UTC)
+                  (ngày{' '}
+                  {nearestSolarTerms.upcoming.utcIso
+                    .slice(0, 10)
+                    .split('-')
+                    .reverse()
+                    .join('/')}
+                  )
                 </p>
               </div>
 

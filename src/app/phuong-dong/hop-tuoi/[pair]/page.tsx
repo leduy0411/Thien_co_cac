@@ -96,7 +96,7 @@ export default async function HopTuoiPairPage({
                 </span>
                 {entry.contentStatus === 'draft' ? (
                   <span className="px-2.5 py-0.5 rounded border border-accent-primary/60 text-[11px] text-accent-text">
-                    Bản thảo chờ duyệt (noindex)
+                    Bản thảo đang hiệu đính
                   </span>
                 ) : null}
               </div>

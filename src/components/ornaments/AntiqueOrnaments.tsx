@@ -12,16 +12,13 @@ export function LanternSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
       className={className}
       {...props}
     >
-      {/* Dây treo */}
       <line x1="20" y1="0" x2="20" y2="10" stroke="currentColor" strokeWidth="1.4" />
-      {/* Nắp đồng trên */}
       <path
         d="M13 10H27L25 14H15L13 10Z"
         fill="var(--metal)"
         stroke="var(--metal)"
         strokeWidth="1"
       />
-      {/* Thân đèn lồng chu sa */}
       <ellipse
         cx="20"
         cy="27"
@@ -31,7 +28,6 @@ export function LanternSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
         stroke="var(--metal)"
         strokeWidth="1.4"
       />
-      {/* Nan đèn */}
       <ellipse
         cx="20"
         cy="27"
@@ -50,14 +46,12 @@ export function LanternSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
         strokeOpacity="0.7"
         strokeWidth="0.9"
       />
-      {/* Đế đồng dưới */}
       <path
         d="M15 40H25L27 44H13L15 40Z"
         fill="var(--metal)"
         stroke="var(--metal)"
         strokeWidth="1"
       />
-      {/* Ngọc bội & tua rua */}
       <circle cx="20" cy="47.5" r="1.8" fill="var(--metal)" />
       <line x1="18" y1="49.5" x2="17" y2="61" stroke="var(--accent-primary)" strokeWidth="1.1" />
       <line x1="20" y1="49.5" x2="20" y2="63" stroke="var(--metal)" strokeWidth="1.1" />
@@ -67,124 +61,73 @@ export function LanternSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * Hoa gió / Kim chỉ độ đồng thau Phương Tây.
+ * 4 góc trang trí mây tường vân bằng mask tuong-van.webp (opacity 0.3, tô màu --jade).
+ * Thay thế hoàn toàn các họa tiết SVG góc vẽ tay trước đây.
  */
-export function CompassRoseSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
+export function LacquerCorners({ inset = 6 }: { inset?: number }) {
+  const offset = `${inset}px`;
   return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <circle cx="24" cy="24" r="20" stroke="var(--metal)" strokeWidth="1.2" strokeOpacity="0.7" />
-      <circle
-        cx="24"
-        cy="24"
-        r="15"
-        stroke="var(--metal)"
-        strokeWidth="0.8"
-        strokeDasharray="2 2.5"
-        strokeOpacity="0.6"
+    <>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none tuong-van-mask absolute w-7 h-5 opacity-30"
+        style={{ top: offset, left: offset }}
       />
-      {/* 4 mũi phụ */}
-      <path
-        d="M24 24L33 15L27 24L33 33L24 27L15 33L21 24L15 15L24 21Z"
-        stroke="var(--metal)"
-        strokeWidth="0.9"
-        fill="var(--accent-primary)"
-        fillOpacity="0.3"
+      <span
+        aria-hidden="true"
+        className="pointer-events-none tuong-van-mask absolute w-7 h-5 opacity-30 scale-x-[-1]"
+        style={{ top: offset, right: offset }}
       />
-      {/* 4 mũi chính */}
-      <path
-        d="M24 3L27.2 20.8L45 24L27.2 27.2L24 45L20.8 27.2L3 24L20.8 20.8L24 3Z"
-        fill="var(--metal)"
-        fillOpacity="0.22"
-        stroke="var(--metal)"
-        strokeWidth="1.2"
+      <span
+        aria-hidden="true"
+        className="pointer-events-none tuong-van-mask absolute w-7 h-5 opacity-30 scale-y-[-1]"
+        style={{ bottom: offset, left: offset }}
       />
-      <circle cx="24" cy="24" r="2.8" fill="var(--metal)" />
-    </svg>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none tuong-van-mask absolute w-7 h-5 opacity-30 scale-[-1]"
+        style={{ bottom: offset, right: offset }}
+      />
+    </>
   );
 }
 
 /**
- * Lôi văn góc khung Phương Đông.
+ * Đường phân cách giữa các khu vực:
+ * nét bút mực ngang trích từ net-muc.webp ở giữa, hai bên điểm xuyết mây tường vân tuong-van.webp (tô --jade, opacity 0.3).
  */
-export function FretCornerSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
+export function OrnateDivider({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
+    <div
+      role="separator"
       aria-hidden="true"
-      className={className}
-      {...props}
+      className={`pointer-events-none w-full py-1.5 flex items-center justify-center gap-3 ${className}`}
     >
-      <path
-        d="M2 34V2H34M7 29V7H29M7 18H18V7M13 13H18"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="square"
-      />
-    </svg>
+      <span className="tuong-van-mask shrink-0 w-9 h-6 opacity-30" />
+      <div className="ink-brush-divider flex-1" />
+      <span className="tuong-van-mask shrink-0 w-9 h-6 opacity-30 scale-x-[-1]" />
+    </div>
   );
 }
 
 /**
- * Khung Cartouche thiên văn góc Phương Tây.
+ * Bộ lọc SVG tĩnh duy nhất cho viền ấn triện hơi nham nhở như dấu mộc thật (đặt 1 lần trong layout).
  */
-export function CartoucheCornerSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
+export function SealRoughFilterDefs() {
   return (
     <svg
-      viewBox="0 0 36 36"
-      fill="none"
       aria-hidden="true"
-      className={className}
-      {...props}
+      focusable="false"
+      width="0"
+      height="0"
+      style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}
     >
-      <path
-        d="M2 34V12C2 6.477 6.477 2 12 2H34"
-        stroke="currentColor"
-        strokeWidth="1.35"
-      />
-      <path
-        d="M7 30V13C7 9.686 9.686 7 13 7H30"
-        stroke="currentColor"
-        strokeWidth="0.85"
-        strokeOpacity="0.7"
-      />
-      <circle cx="11" cy="11" r="2" fill="currentColor" />
-    </svg>
-  );
-}
-
-/**
- * Mây cuộn phân cách tiêu đề Phương Đông.
- */
-export function CloudDividerSvg({ className, ...props }: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 180 20"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <line x1="4" y1="10" x2="62" y2="10" stroke="currentColor" strokeOpacity="0.45" />
-      <path
-        d="M68 12C68 8.5 71 6 74.5 6C77 6 79 7.4 80 9.5C81.2 6.2 84.5 4 88.5 4C93.5 4 97.5 8 97.5 13C97.5 15.2 95.8 16.5 93.8 16.5C91.8 16.5 90.4 15 90.4 13.3C90.4 11.8 91.6 10.6 93 10.6"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M112 12C112 8.5 109 6 105.5 6C103 6 101 7.4 100 9.5"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <line x1="118" y1="10" x2="176" y2="10" stroke="currentColor" strokeOpacity="0.45" />
+      <defs>
+        <filter id="tcc-seal-rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
     </svg>
   );
 }

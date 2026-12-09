@@ -9,25 +9,65 @@
     "polarity": "duong",
     "hoursRange": "23:00 – 00:59",
     "direction": "Chính Bắc",
-    "sampleYears": [
-      1960,
-      1972,
-      1984,
-      1996,
-      2008,
-      2020,
-      2032
-    ],
-    "tamHopSlugs": [
-      "thin",
-      "than"
-    ],
+    "sampleYears": [1960, 1972, 1984, 1996, 2008, 2020, 2032],
+    "tamHopSlugs": ["thin", "than"],
     "lucHopSlug": "suu",
     "tuongXungSlug": "ngo",
-    "overview": "Đứng đầu vòng Địa Chi, người tuổi Tý mang khí Dương Thủy linh hoạt, nhạy bén trước chuyển động của hoàn cảnh và giỏi tích lũy nguồn lực từ những khởi đầu nhỏ.",
-    "temperament": "Tư duy quan sát tinh tế, phản ứng nhanh, kín đáo trong việc giữ gìn kế hoạch riêng nhưng thân thiện khi giao tiếp.",
-    "careerAndCraft": "Phù hợp với công việc cần phân tích số liệu, điều phối nguồn lực, nghiên cứu hoặc thương mại đòi hỏi sự xoay xở khéo léo.",
-    "harmonyAdvice": "Nên rèn sự kiên định dài hạn để tránh phân tán sức lực vào quá nhiều hướng cùng lúc.",
+    "tuHanhXungSlugs": ["ngo", "mao", "dau"],
+    "lucHaiSlug": "mui",
+    "overview": "Đứng đầu vòng Thập Nhị Địa Chi, người tuổi Tý mang khí Dương Thủy linh hoạt, nhạy bén trước chuyển động của thời cuộc và giỏi tích lũy nguồn lực từ những khởi đầu nhỏ để tạo dựng cơ nghiệp vững bền.",
+    "temperament": "Tư duy quan sát tinh tế, phản ứng nhanh nhạy, biết giữ kín kế hoạch riêng nhưng lại rất cởi mở, duyên dáng khi kết giao. Khi gặp biến cố, người tuổi Tý hiếm khi hoảng loạn mà luôn nhanh chóng tìm ra lối thoát thực tế.",
+    "careerAndCraft": "Rất có duyên với các công việc đòi hỏi óc phân tích, thương mại, tài chính, công nghệ dữ liệu, nghiên cứu và điều phối nguồn lực. Tiền bạc đến từ sự cần mẫn tích tiểu thành đại kết hợp nhạy bén với cơ hội thị trường; cần tránh đầu tư dàn trải theo phong trào.",
+    "loveAndFamily": "Trong tình cảm, người tuổi Tý chân thành và chu đáo với người thương nhưng đôi khi khó giãi bày trực diện nỗi lòng. Khi tìm được bạn đời thấu hiểu sự tinh tế và tôn trọng khoảng riêng tư, họ sẽ trở thành trụ cột vun vén gia đạo rất vững chắc.",
+    "healthAndWellness": "Vì hay suy nghĩ thấu đêm và lo toan nhiều đầu việc, người tuổi Tý cần chú ý dưỡng Thận, giữ giấc ngủ sâu trước nửa đêm và uống đủ nước ấm. Vận động nhịp nhàng như bơi lội, đi bộ buổi sáng giúp giải tỏa căng thẳng thần kinh hiệu quả.",
+    "harmonyAdvice": "Nên rèn sự kiên định trên mục tiêu đường dài, hạn chế phân tán sức lực vào quá nhiều hướng cùng lúc và chia sẻ thẳng thắn hơn với người đồng hành.",
+    "fiveNapAm": [
+      {
+        "canIndex": 0,
+        "canChi": "Giáp Tý",
+        "napAmName": "Hải Trung Kim",
+        "element": "kim",
+        "years": [1924, 1984, 2044],
+        "trait": "Vàng ẩn dưới biển sâu — nội tâm sâu sắc, kín đáo, làm việc chắc chắn và càng trưởng thành càng bộc lộ giá trị bản lĩnh lớn.",
+        "advice": "Mạnh dạn khẳng định thành quả đúng lúc thay vì giấu mình quá kỹ; chú trọng trau dồi chuyên môn lõi."
+      },
+      {
+        "canIndex": 2,
+        "canChi": "Bính Tý",
+        "napAmName": "Giản Hạ Thủy",
+        "element": "thuy",
+        "years": [1936, 1996, 2056],
+        "trait": "Dòng nước khe suối trong lành — tư duy sắc sảo, tinh tế, giàu trực giác và giỏi thích nghi linh hoạt trước mọi hoàn cảnh.",
+        "advice": "Giữ lập trường kiên định khi đứng trước ngã rẽ lớn, tránh để cảm xúc nhất thời làm đổi hướng kế hoạch."
+      },
+      {
+        "canIndex": 4,
+        "canChi": "Mậu Tý",
+        "napAmName": "Tích Lịch Hỏa",
+        "element": "hoa",
+        "years": [1948, 2008, 2068],
+        "trait": "Lửa sấm sét bùng sáng — thông minh nhanh nhạy, phản ứng sắc bén, dám nghĩ dám làm và tạo đột phá mạnh khi gặp thời.",
+        "advice": "Rèn thêm sự điềm tĩnh và kiên trì theo đuổi phần hậu kỳ để thành công không chỉ rực sáng nhất thời."
+      },
+      {
+        "canIndex": 6,
+        "canChi": "Canh Tý",
+        "napAmName": "Bích Thượng Thổ",
+        "element": "tho",
+        "years": [1960, 2020, 2080],
+        "trait": "Đất vách tường che chở — trọng nề nếp, cẩn trọng, có tinh thần trách nhiệm cao và giỏi xây dựng quy củ bền vững.",
+        "advice": "Cởi mở đón nhận sáng kiến mới từ đồng nghiệp để không tự bó hẹp mình trong khung thói quen cũ."
+      },
+      {
+        "canIndex": 8,
+        "canChi": "Nhâm Tý",
+        "napAmName": "Tang Đố Mộc",
+        "element": "moc",
+        "years": [1912, 1972, 2032],
+        "trait": "Gỗ cây dâu tằm dẻo dai — cần mẫn, rộng lòng giúp người, có tài xoay xở kinh tế thực tế và khả năng phục hồi rất nhanh.",
+        "advice": "Biết đặt ranh giới chăm sóc sức khỏe cá nhân, tránh ôm đồm lo toan quá nhiều việc của người xung quanh."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -40,25 +80,65 @@
     "polarity": "am",
     "hoursRange": "01:00 – 02:59",
     "direction": "Đông Bắc thiên Bắc",
-    "sampleYears": [
-      1961,
-      1973,
-      1985,
-      1997,
-      2009,
-      2021,
-      2033
-    ],
-    "tamHopSlugs": [
-      "ti",
-      "dau"
-    ],
+    "sampleYears": [1961, 1973, 1985, 1997, 2009, 2021, 2033],
+    "tamHopSlugs": ["ti", "dau"],
     "lucHopSlug": "ty",
     "tuongXungSlug": "mui",
-    "overview": "Thuộc hành Âm Thổ trầm ổn của tiết cuối đông, tuổi Sửu đại diện cho sức bền bỉ, trọng chữ tín và tinh thần vun đắp nền tảng vững chắc theo năm tháng.",
-    "temperament": "Điềm đạm, thực tế, ít phô trương lời nói mà lấy kết quả thực hành làm thước đo giá trị.",
-    "careerAndCraft": "Thế mạnh ở các lĩnh vực kỹ thuật, quản trị vận hành, kiến trúc, nông nghiệp bền vững và tài chính dài hạn.",
-    "harmonyAdvice": "Cần mở lòng đón nhận góc nhìn mới để tránh trở nên khắt khe hoặc bảo thủ khi thời cuộc thay đổi.",
+    "tuHanhXungSlugs": ["mui", "thin", "tuat"],
+    "lucHaiSlug": "ngo",
+    "overview": "Thuộc hành Âm Thổ trầm ổn của tiết cuối đông, tuổi Sửu đại diện cho sức bền bỉ phi thường, trọng chữ tín và tinh thần kiến tạo nền tảng vững chãi từng bước qua năm tháng.",
+    "temperament": "Điềm đạm, thực tế, kiệm lời nhưng đã hứa là làm đến nơi đến chốn. Người tuổi Sửu sở hữu sức chịu đựng áp lực bền bỉ và lòng trung thành đáng quý, luôn là chỗ dựa vững tâm của gia đình và tập thể.",
+    "careerAndCraft": "Thế mạnh nổi bật ở các ngành kỹ thuật, kiến trúc – xây dựng, tài chính dài hạn, quản trị vận hành, nông nghiệp công nghệ cao và chế tác tinh xảo. Tài lộc thường tăng trưởng chắc chắn từ trung vận nhờ uy tín tích lũy và kỷ luật chi tiêu chặt chẽ.",
+    "loveAndFamily": "Tình cảm của người tuổi Sửu sâu nặng, thủy chung và thiên về hành động chăm lo thực tế hơn lời hoa mỹ. Gia đạo êm ấm khi họ học cách lắng nghe mềm mỏng và chia sẻ cảm xúc thay vì giữ sự bướng bỉnh trong im lặng.",
+    "healthAndWellness": "Vì hay làm việc quá sức trong thời gian dài, tuổi Sửu cần chăm sóc hệ tiêu hóa (Tỳ Vị), khớp gối và cổ vai gáy. Ăn uống điều độ, giãn cơ đều đặn và dành thời gian nghỉ ngơi cuối tuần sẽ giữ thể lực bền lâu.",
+    "harmonyAdvice": "Cởi mở đón nhận góc nhìn mới và mềm hóa cách diễn đạt khi tranh luận sẽ giúp tài năng thực chất của tuổi Sửu được ghi nhận rộng rãi hơn.",
+    "fiveNapAm": [
+      {
+        "canIndex": 1,
+        "canChi": "Ất Sửu",
+        "napAmName": "Hải Trung Kim",
+        "element": "kim",
+        "years": [1925, 1985, 2045],
+        "trait": "Vàng dưới đáy biển — điềm tĩnh, khiêm nhường, giàu nghị lực tiềm ẩn và có khả năng tích lũy tài sản bền bỉ theo thời gian.",
+        "advice": "Mở rộng giao lưu với quý nhân và bạn bè đồng chí hướng để có thêm cơ hội bước ra vùng an toàn."
+      },
+      {
+        "canIndex": 3,
+        "canChi": "Đinh Sửu",
+        "napAmName": "Giản Hạ Thủy",
+        "element": "thuy",
+        "years": [1937, 1997, 2057],
+        "trait": "Nước khe suối êm đềm — bề ngoài trầm lắng nhưng tư duy sáng suốt, giàu lòng nhân ái và tinh tế trong ứng xử.",
+        "advice": "Tin tưởng vào trực giác lành mạnh của bản thân và chủ động nắm bắt cơ hội khi thời điểm chín muồi."
+      },
+      {
+        "canIndex": 5,
+        "canChi": "Kỷ Sửu",
+        "napAmName": "Tích Lịch Hỏa",
+        "element": "hoa",
+        "years": [1949, 2009, 2069],
+        "trait": "Lửa sấm chớp — bên ngoài điềm đạm nhưng bên trong tràn đầy nội lực quyết đoán, khi đã quyết việc gì sẽ làm rất nhanh gọn.",
+        "advice": "Kiểm soát cơn nóng giận bất chợt khi bị chạm tự ái, dùng lý lẽ điềm tĩnh sẽ dễ thuyết phục người khác hơn."
+      },
+      {
+        "canIndex": 7,
+        "canChi": "Tân Sửu",
+        "napAmName": "Bích Thượng Thổ",
+        "element": "tho",
+        "years": [1961, 2021, 2081],
+        "trait": "Đất tường thành nề nếp — chuẩn mực, trung thực, giỏi giữ gìn gia phong và bảo vệ thành quả lao động chắc chắn.",
+        "advice": "Linh hoạt cập nhật công cụ và phương pháp làm việc mới để tiết kiệm công sức mà hiệu quả cao hơn."
+      },
+      {
+        "canIndex": 9,
+        "canChi": "Quý Sửu",
+        "napAmName": "Tang Đố Mộc",
+        "element": "moc",
+        "years": [1913, 1973, 2033],
+        "trait": "Gỗ cây dâu tằm — chịu thương chịu khó, giàu lòng vị tha, càng trải va vấp càng dày dạn kinh nghiệm sống.",
+        "advice": "Học cách chia sẻ gánh nặng với người thân thay vì lặng lẽ gồng gánh mọi việc một mình."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -71,25 +151,65 @@
     "polarity": "duong",
     "hoursRange": "03:00 – 04:59",
     "direction": "Đông Bắc thiên Đông",
-    "sampleYears": [
-      1962,
-      1974,
-      1986,
-      1998,
-      2010,
-      2022,
-      2034
-    ],
-    "tamHopSlugs": [
-      "ngo",
-      "tuat"
-    ],
+    "sampleYears": [1962, 1974, 1986, 1998, 2010, 2022, 2034],
+    "tamHopSlugs": ["ngo", "tuat"],
     "lucHopSlug": "hoi",
     "tuongXungSlug": "than",
-    "overview": "Mở đầu mùa xuân tại điểm Lập Xuân, Dương Mộc của tuổi Dần mang sinh khí khai mở, quả cảm và luôn sẵn sàng dẫn dắt những hành trình mới.",
-    "temperament": "Thẳng thắn, nghĩa khí, giàu nhiệt huyết bảo vệ lẽ phải và không ngại thử thách lớn.",
-    "careerAndCraft": "Phát huy tốt trong vai trò tiên phong, khởi sự dự án, quản lý đội nhóm, nghệ thuật biểu đạt hoặc hoạt động cộng đồng.",
-    "harmonyAdvice": "Biết lắng nghe nhịp độ của tập thể và tiết chế sự nóng vội sẽ giúp uy tín thêm bền lâu.",
+    "tuHanhXungSlugs": ["than", "ti", "hoi"],
+    "lucHaiSlug": "ti",
+    "overview": "Mở đầu mùa xuân tại tiết Lập Xuân, Dương Mộc của tuổi Dần mang sinh khí tiên phong, khí phách quả cảm và tinh thần sẵn sàng dẫn dắt những hành trình đầy thử thách.",
+    "temperament": "Thẳng thắn, hào hiệp, bảo vệ lẽ phải và có lòng tự trọng cao. Người tuổi Dần không ngại bắt đầu từ hai bàn tay trắng, càng gặp khó khăn càng khơi dậy bản lĩnh mạnh mẽ.",
+    "careerAndCraft": "Phát huy rực rỡ trong vai trò khởi nghiệp, quản lý đội nhóm, mở rộng thị trường, truyền thông, pháp lý, thể thao hoặc lĩnh vực đòi hỏi quyết đoán cao. Tài chính có nhiều bước nhảy vọt nhưng cần kế hoạch tích sản rõ ràng để giữ thành quả sau mỗi đợt thắng lớn.",
+    "loveAndFamily": "Yêu sâu đậm, mãnh liệt và luôn muốn che chở toàn diện cho người mình thương. Đời sống hôn nhân viên mãn nhất khi tuổi Dần biết tiết chế cái tôi nóng nảy và lắng nghe mong muốn dịu dàng của bạn đời.",
+    "healthAndWellness": "Khí Mộc vượng nên cần lưu ý dưỡng Can (gan), hạn chế căng thẳng bộc phát và chú trọng khởi động kỹ khi vận động cường độ cao. Ngủ đủ giấc và tập thở chậm giúp cân bằng năng lượng rất tốt.",
+    "harmonyAdvice": "Lắng nghe nhịp độ chung của tập thể và chuẩn bị kỹ phương án dự phòng trước khi hành động sẽ giúp uy tín của tuổi Dần càng thêm bền vững.",
+    "fiveNapAm": [
+      {
+        "canIndex": 0,
+        "canChi": "Giáp Dần",
+        "napAmName": "Đại Khê Thủy",
+        "element": "thuy",
+        "years": [1914, 1974, 2034],
+        "trait": "Nước khe lớn chảy mạnh — chí hướng khoáng đạt, thông minh nhạy bén, sẵn sàng bứt phá ra biển lớn lập nghiệp.",
+        "advice": "Giữ sự tập trung vào một mục tiêu trọng điểm thay vì dàn trải quá nhiều dự định song song."
+      },
+      {
+        "canIndex": 2,
+        "canChi": "Bính Dần",
+        "napAmName": "Lư Trung Hỏa",
+        "element": "hoa",
+        "years": [1926, 1986, 2046],
+        "trait": "Lửa luyện trong lò — nhiệt huyết dồi dào, chính trực mạnh mẽ, càng rèn trong khuôn khổ kỷ luật càng thành tài lớn.",
+        "advice": "Học cách kiềm chế phản ứng nóng vội; nhẫn nại thêm một nhịp sẽ tránh nhiều tranh chấp không đáng có."
+      },
+      {
+        "canIndex": 4,
+        "canChi": "Mậu Dần",
+        "napAmName": "Thành Đầu Thổ",
+        "element": "tho",
+        "years": [1938, 1998, 2058],
+        "trait": "Đất tường thành kiên cố — đáng tin cậy, vững vàng nguyên tắc, giàu ý thức trách nhiệm và bảo vệ cộng đồng.",
+        "advice": "Mở lòng trao quyền cho cộng sự để không tự tạo áp lực quá nặng lên đôi vai mình."
+      },
+      {
+        "canIndex": 6,
+        "canChi": "Canh Dần",
+        "napAmName": "Tùng Bách Mộc",
+        "element": "moc",
+        "years": [1950, 2010, 2070],
+        "trait": "Gỗ cây tùng bách hiên ngang — khí phách ngay thẳng, bền gan trước sương gió và trọng danh dự hơn lợi ích nhất thời.",
+        "advice": "Rèn thêm sự mềm mỏng trong giao tế để các mối quan hệ đối tác thêm phần thuận hòa."
+      },
+      {
+        "canIndex": 8,
+        "canChi": "Nhâm Dần",
+        "napAmName": "Kim Bạch Kim",
+        "element": "kim",
+        "years": [1962, 2022, 2082],
+        "trait": "Vàng ròng tinh luyện — minh bạch, sắc sảo, có gu thẩm mỹ rõ ràng và năng lực tự chủ độc lập rất cao.",
+        "advice": "Kết hợp lý trí sắc bén với sự bao dung ấm áp sẽ giúp bạn thu phục nhân tâm sâu sắc."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -102,25 +222,65 @@
     "polarity": "am",
     "hoursRange": "05:00 – 06:59",
     "direction": "Chính Đông",
-    "sampleYears": [
-      1963,
-      1975,
-      1987,
-      1999,
-      2011,
-      2023,
-      2035
-    ],
-    "tamHopSlugs": [
-      "mui",
-      "hoi"
-    ],
+    "sampleYears": [1963, 1975, 1987, 1999, 2011, 2023, 2035],
+    "tamHopSlugs": ["mui", "hoi"],
     "lucHopSlug": "tuat",
     "tuongXungSlug": "dau",
-    "overview": "Âm Mộc giữa mùa xuân đem lại cho tuổi Mão nét mềm mại, tinh tường về thẩm mỹ và khả năng hóa giải xung đột bằng sự ôn hòa.",
-    "temperament": "Nhã nhặn, khéo thu xếp quan hệ, chuộng không gian yên tĩnh nhưng bên trong có chính kiến rõ ràng.",
-    "careerAndCraft": "Hợp với biên tập, thiết kế, ngoại giao, giáo dục, y dược chăm sóc và tư vấn chuyên môn sâu.",
-    "harmonyAdvice": "Khi đứng trước quyết định then chốt, nên dứt khoát bày tỏ lập trường thay vì né tránh va chạm.",
+    "tuHanhXungSlugs": ["dau", "ty", "ngo"],
+    "lucHaiSlug": "thin",
+    "overview": "Âm Mộc giữa mùa xuân đem lại cho tuổi Mão nét tao nhã, trực giác tinh tường về thẩm mỹ và nghệ thuật hóa giải xung đột bằng sự mềm mỏng khéo léo.",
+    "temperament": "Ôn hòa, lịch thiệp, giàu lòng trắc ẩn và có đôi mắt quan sát rất nhạy bén. Người tuổi Mão yêu không gian sống hài hòa, trọng lễ nghĩa và khéo giữ hòa khí trong mọi mối quan hệ.",
+    "careerAndCraft": "Rất hợp các lĩnh vực thiết kế – kiến trúc, văn hóa nghệ thuật, giáo dục, ngoại giao, tư vấn, y dược chăm sóc và kinh doanh dịch vụ tinh tế. Nguồn thu nhập bền vững nhờ uy tín cá nhân và mạng lưới nhân duyên tốt đẹp.",
+    "loveAndFamily": "Đời sống tình cảm giàu sự lãng mạn, quan tâm từ những cử chỉ nhỏ nhất. Người tuổi Mão cần học cách nói rõ mong muốn của mình thay vì nhẫn nhịn âm thầm để bạn đời dễ thấu hiểu hơn.",
+    "healthAndWellness": "Chú ý dưỡng gan mật, bảo vệ thị lực và tránh để tâm lý nhạy cảm kéo dài thành mệt mỏi. Không gian sống nhiều ánh sáng tự nhiên, cây xanh và thói quen tập yoga hoặc đi bộ nhẹ rất hợp tuổi Mão.",
+    "harmonyAdvice": "Rèn thêm bản lĩnh quyết đoán ở thời điểm then chốt sẽ giúp tuổi Mão không bỏ lỡ những cơ hội bứt phá xứng đáng.",
+    "fiveNapAm": [
+      {
+        "canIndex": 1,
+        "canChi": "Ất Mão",
+        "napAmName": "Đại Khê Thủy",
+        "element": "thuy",
+        "years": [1915, 1975, 2035],
+        "trait": "Nước khe lớn hiền hòa mà sâu rộng — thông minh uyển chuyển, thích nghi nhanh và giàu lòng nhân hậu.",
+        "advice": "Duy trì kỷ luật tài chính và kế hoạch dài hạn để biến sự nhanh nhạy thành tích lũy bền vững."
+      },
+      {
+        "canIndex": 3,
+        "canChi": "Đinh Mão",
+        "napAmName": "Lư Trung Hỏa",
+        "element": "hoa",
+        "years": [1927, 1987, 2047],
+        "trait": "Lửa ấm trong lò — bề ngoài dịu dàng nhưng bên trong đầy nhiệt huyết cầu tiến, sáng tạo và tinh tế.",
+        "advice": "Tránh suy nghĩ đa đoan quá mức, hãy hành động dứt khoát khi đã có đủ dữ kiện."
+      },
+      {
+        "canIndex": 5,
+        "canChi": "Kỷ Mão",
+        "napAmName": "Thành Đầu Thổ",
+        "element": "tho",
+        "years": [1939, 1999, 2059],
+        "trait": "Đất tường thành vững vàng — sống nguyên tắc, chu đáo, trọng tình nghĩa gia đình và rất đáng tin cậy.",
+        "advice": "Mạnh dạn thử sức ở môi trường mới để khai phóng hết năng lực sáng tạo tiềm ẩn."
+      },
+      {
+        "canIndex": 7,
+        "canChi": "Tân Mão",
+        "napAmName": "Tùng Bách Mộc",
+        "element": "moc",
+        "years": [1951, 2011, 2071],
+        "trait": "Gỗ cây tùng bách thanh cao — cốt cách độc lập, tự trọng, kiên trì vượt khó bằng sự điềm đạm bền bỉ.",
+        "advice": "Chia sẻ công việc với người tin cậy để giữ cân bằng giữa sự nghiệp và đời sống cá nhân."
+      },
+      {
+        "canIndex": 9,
+        "canChi": "Quý Mão",
+        "napAmName": "Kim Bạch Kim",
+        "element": "kim",
+        "years": [1963, 2023, 2083],
+        "trait": "Vàng ròng sáng trong — thẩm mỹ tinh tế, lời nói thanh lịch nhưng lập trường bên trong rất rõ ràng, minh bạch.",
+        "advice": "Giữ tinh thần khoan hòa trước tiểu tiết để mọi sự hợp tác luôn nhẹ nhàng và hiệu quả."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -133,24 +293,65 @@
     "polarity": "duong",
     "hoursRange": "07:00 – 08:59",
     "direction": "Đông Nam thiên Đông",
-    "sampleYears": [
-      1964,
-      1976,
-      1988,
-      2000,
-      2012,
-      2024
-    ],
-    "tamHopSlugs": [
-      "ty",
-      "than"
-    ],
+    "sampleYears": [1964, 1976, 1988, 2000, 2012, 2024, 2036],
+    "tamHopSlugs": ["ty", "than"],
     "lucHopSlug": "dau",
     "tuongXungSlug": "tuat",
-    "overview": "Dương Thổ giao mùa cuối xuân hội tụ thủy khí, tạo nên tầm nhìn rộng mở, hoài bão lớn và sức sáng tạo phóng khoáng cho người tuổi Thìn.",
-    "temperament": "Hào sảng, giàu cảm hứng, thích hướng tới những mục tiêu mang tầm vóc tập thể và có sức truyền lửa.",
-    "careerAndCraft": "Thuận lợi khi theo đuổi hoạch định chiến lược, sáng tạo văn hóa, công nghệ mới và điều hành tổ chức.",
-    "harmonyAdvice": "Chú trọng chi tiết thực thi từng bước nhỏ sẽ giúp lý tưởng cao rộng chạm đất vững vàng.",
+    "tuHanhXungSlugs": ["tuat", "suu", "mui"],
+    "lucHaiSlug": "mao",
+    "overview": "Đại diện cho khí Dương Thổ giao mùa cuối xuân chứa kho Thủy khố, tuổi Thìn mang tầm nhìn khoáng đạt, hoài bão lớn và sức hút tự nhiên của người dẫn dắt.",
+    "temperament": "Hào sảng, tự tin, giàu lý tưởng và có khả năng bao quát cục diện rộng lớn. Tuổi Thìn ghét sự tầm thường tủn mủn, luôn khao khát tạo ra dấu ấn đáng tự hào cho cộng đồng và gia đình.",
+    "careerAndCraft": "Rất hợp hoạch định chiến lược, điều hành doanh nghiệp, bất động sản – hạ tầng, công nghệ đổi mới, văn hóa nghệ thuật lớn và công tác lãnh đạo. Khi gắn chí lớn với kỷ luật tài chính thực tế, tuổi Thìn dễ gặt hái thành tựu vượt trội.",
+    "loveAndFamily": "Chân thành, rộng lượng và hết lòng bảo bọc gia đình. Trong tình yêu, tuổi Thìn cần tiết chế sự kỳ vọng cầu toàn và trân trọng những khoảnh khắc bình dị bên bạn đời để gia đạo bền lâu.",
+    "healthAndWellness": "Vì nhịp làm việc thường cao và tham vọng lớn, cần lưu ý hệ tiêu hóa, huyết áp và giấc ngủ. Duy trì chế độ ăn thanh đạm và vận động đều đặn giúp giữ tinh thần luôn minh mẫn.",
+    "harmonyAdvice": "Lấy sự khiêm cung làm gốc và chú ý kiểm soát chi tiết vận hành bên dưới sẽ giúp tầm nhìn lớn của tuổi Thìn đi trọn đường đến đích.",
+    "fiveNapAm": [
+      {
+        "canIndex": 0,
+        "canChi": "Giáp Thìn",
+        "napAmName": "Phú Đăng Hỏa",
+        "element": "hoa",
+        "years": [1964, 2024, 2084],
+        "trait": "Ánh lửa đèn lồng soi đêm — trí tuệ thâm sâu, giàu cảm hứng học thuật và tỏa sáng ấm áp bằng giá trị thực chất.",
+        "advice": "Duy trì môi trường học hỏi tinh hoa và nghỉ ngơi đủ giấc để giữ ngọn lửa sáng bền lâu."
+      },
+      {
+        "canIndex": 2,
+        "canChi": "Bính Thìn",
+        "napAmName": "Sa Trung Thổ",
+        "element": "tho",
+        "years": [1916, 1976, 2036],
+        "trait": "Đất pha cát bồi linh hoạt — bên ngoài phóng khoáng nhiệt thành, bên trong biết nhu biết cương trước biến chuyển thời thế.",
+        "advice": "Giữ vững nền tảng tích lũy cố định song song với các dự định mở rộng quy mô."
+      },
+      {
+        "canIndex": 4,
+        "canChi": "Mậu Thìn",
+        "napAmName": "Đại Lâm Mộc",
+        "element": "moc",
+        "years": [1928, 1988, 2048],
+        "trait": "Gỗ rừng già đại ngàn — khí độ bao dung, tầm vóc vững chãi, giỏi che chở và quy tụ đội nhóm cùng tiến bước.",
+        "advice": "Học cách lắng nghe góp ý phản biện để quyết sách ngày càng toàn diện hơn."
+      },
+      {
+        "canIndex": 6,
+        "canChi": "Canh Thìn",
+        "napAmName": "Bạch Lạp Kim",
+        "element": "kim",
+        "years": [1940, 2000, 2060],
+        "trait": "Vàng tôi trong sáp — chuẩn mực, tinh anh, giai đoạn đầu chịu khó rèn giũa thì trung – hậu vận càng rạng rỡ uy tín.",
+        "advice": "Kiên nhẫn qua các phép thử ban đầu và giảm bớt áp lực cầu toàn quá mức lên bản thân."
+      },
+      {
+        "canIndex": 8,
+        "canChi": "Nhâm Thìn",
+        "napAmName": "Trường Lưu Thủy",
+        "element": "thuy",
+        "years": [1952, 2012, 2072],
+        "trait": "Dòng sông lớn chảy dài — chí hướng rộng mở, kiên trì bền bỉ không ngừng nghỉ và giỏi kết nối nguồn lực đường dài.",
+        "advice": "Xác định rõ dòng chảy ưu tiên cho từng giai đoạn để năng lượng hội tụ thành sức mạnh lớn."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -163,24 +364,65 @@
     "polarity": "am",
     "hoursRange": "09:00 – 10:59",
     "direction": "Đông Nam thiên Nam",
-    "sampleYears": [
-      1965,
-      1977,
-      1989,
-      2001,
-      2013,
-      2025
-    ],
-    "tamHopSlugs": [
-      "suu",
-      "dau"
-    ],
+    "sampleYears": [1965, 1977, 1989, 2001, 2013, 2025, 2037],
+    "tamHopSlugs": ["dau", "suu"],
     "lucHopSlug": "than",
     "tuongXungSlug": "hoi",
-    "overview": "Mang ngọn lửa chớm hạ ấm mà sâu, tuổi Tỵ nổi bật ở trực giác sắc sảo, chiều sâu chiêm nghiệm và sự tập trung cao độ vào mục tiêu đã chọn.",
-    "temperament": "Điềm tĩnh bên ngoài, sắc bén bên trong, cẩn trọng thẩm định trước khi đặt niềm tin.",
-    "careerAndCraft": "Phù hợp với nghiên cứu học thuật, phân tích chiến lược, tâm lý, pháp chế và nghệ thuật tinh xảo.",
-    "harmonyAdvice": "Chia sẻ thẳng thắn tâm tư với người đồng hành giúp giảm bớt áp lực tự gánh vác một mình.",
+    "tuHanhXungSlugs": ["hoi", "dan", "than"],
+    "lucHaiSlug": "dan",
+    "overview": "Khởi đầu mùa hạ với bản khí Âm Hỏa thâm trầm, tuổi Tỵ nổi bật ở trí tuệ sắc bén, óc quan sát chiều sâu và sự điềm tĩnh kín đáo trước mọi diễn biến phức tạp.",
+    "temperament": "Thông minh, trực giác nhạy bén, thận trọng trong lời ăn tiếng nói và làm việc luôn có tính toán trước sau. Vẻ ngoài trầm lắng nhưng bên trong ẩn chứa nghị lực và quyết tâm rất cao.",
+    "careerAndCraft": "Rất xuất sắc ở lĩnh vực nghiên cứu chuyên sâu, tài chính đầu tư, tư vấn chiến lược, y dược, luật pháp, công nghệ và mỹ thuật tinh xảo. Nhạy bén với giá trị thực nên tuổi Tỵ có duyên tích lũy tài sản kín đáo nhưng vững mạnh.",
+    "loveAndFamily": "Tình cảm sâu sắc, chung thủy và có phần bảo bọc mạnh mẽ. Mở lòng chia sẻ niềm tin thay vì giữ nghi ngại trong lòng sẽ giúp tình duyên và gia đạo của tuổi Tỵ thêm ấm áp, nhẹ nhõm.",
+    "healthAndWellness": "Cần lưu ý tuần hoàn tim mạch, giấc ngủ sâu và giải tỏa căng thẳng tinh thần. Uống trà thảo mộc dịu mát, hạn chế thức khuya suy nghĩ quá độ giúp giữ khí sắc tươi tắn.",
+    "harmonyAdvice": "Tin tưởng chia sẻ nhiều hơn với cộng sự xứng đáng sẽ giúp tuổi Tỵ nhân rộng sức mạnh thay vì gánh vác âm thầm một mình.",
+    "fiveNapAm": [
+      {
+        "canIndex": 1,
+        "canChi": "Ất Tỵ",
+        "napAmName": "Phú Đăng Hỏa",
+        "element": "hoa",
+        "years": [1965, 2025, 2085],
+        "trait": "Ngọn đèn soi sáng đêm sâu — trí tuệ sắc sảo, sâu sắc về học thuật, giỏi tìm ra cốt lõi vấn đề trong thầm lặng.",
+        "advice": "Chủ động kết nối cộng đồng chuyên môn để ý tưởng hay được ứng dụng rộng rãi hơn."
+      },
+      {
+        "canIndex": 3,
+        "canChi": "Đinh Tỵ",
+        "napAmName": "Sa Trung Thổ",
+        "element": "tho",
+        "years": [1917, 1977, 2037],
+        "trait": "Đất cát bồi tinh tế — vừa vững vàng thực tế vừa biết xoay chuyển mềm dẻo đúng thời điểm.",
+        "advice": "Duy trì kỷ luật hành động đều đặn và đừng để sự cầu toàn trì hoãn bước khởi đầu."
+      },
+      {
+        "canIndex": 5,
+        "canChi": "Kỷ Tỵ",
+        "napAmName": "Đại Lâm Mộc",
+        "element": "moc",
+        "years": [1929, 1989, 2049],
+        "trait": "Gỗ rừng già vững chãi — giàu lòng nhân ái, có tầm nhìn bao quát và năng lực xây dựng nền tảng lâu dài.",
+        "advice": "Phát huy tinh thần cởi mở hợp tác để gia tăng quý nhân trợ lực trên đường sự nghiệp."
+      },
+      {
+        "canIndex": 7,
+        "canChi": "Tân Tỵ",
+        "napAmName": "Bạch Lạp Kim",
+        "element": "kim",
+        "years": [1941, 2001, 2061],
+        "trait": "Vàng tinh luyện trong sáp — thông minh sắc bén, trọng chất lượng và có gu thẩm mỹ thanh cao.",
+        "advice": "Giữ tâm thế điềm tĩnh trước biến động ngắn hạn; kiên trì tôi luyện sẽ kết trái ngọt."
+      },
+      {
+        "canIndex": 9,
+        "canChi": "Quý Tỵ",
+        "napAmName": "Trường Lưu Thủy",
+        "element": "thuy",
+        "years": [1953, 2013, 2073],
+        "trait": "Dòng sông chảy mãi không ngừng — tư duy linh hoạt, mưu lược sâu xa và giỏi vận dụng trí tuệ đi đường dài.",
+        "advice": "Cân bằng giữa nhịp sống bận rộn và khoảng tĩnh lặng nội tâm để nuôi dưỡng sáng suốt."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -193,24 +435,65 @@
     "polarity": "duong",
     "hoursRange": "11:00 – 12:59",
     "direction": "Chính Nam",
-    "sampleYears": [
-      1966,
-      1978,
-      1990,
-      2002,
-      2014,
-      2026
-    ],
-    "tamHopSlugs": [
-      "dan",
-      "tuat"
-    ],
+    "sampleYears": [1966, 1978, 1990, 2002, 2014, 2026, 2038],
+    "tamHopSlugs": ["dan", "tuat"],
     "lucHopSlug": "mui",
     "tuongXungSlug": "ty",
-    "overview": "Ứng với chính ngọ rực rỡ của mùa hạ, tuổi Ngọ giàu năng lượng tự do, cởi mở và luôn khát khao dịch chuyển để mở rộng chân trời.",
-    "temperament": "Nhiệt thành, minh bạch, ghét sự gò bó hình thức và dễ kết nối bạn bè bốn phương.",
-    "careerAndCraft": "Hợp với truyền thông, du lịch, đối ngoại, kinh doanh năng động, thể thao và sáng tạo độc lập.",
-    "harmonyAdvice": "Duy trì kỷ luật hoàn tất phần việc cuối cùng là chìa khóa biến nhiệt huyết thành thành tựu bền vững.",
+    "tuHanhXungSlugs": ["ty", "mao", "dau"],
+    "lucHaiSlug": "suu",
+    "overview": "Ứng với đỉnh dương khí giữa mùa hạ, Dương Hỏa của tuổi Ngọ tượng trưng cho tinh thần tự do, nhiệt huyết sôi nổi, bước đi phóng khoáng và sức truyền cảm hứng mạnh mẽ.",
+    "temperament": "Hoạt bát, cởi mở, nói năng lưu loát và yêu thích sự chủ động trải nghiệm. Người tuổi Ngọ sống hào phóng, ghét sự gò bó cứng nhắc và luôn mang lại sinh khí tươi mới cho tập thể.",
+    "careerAndCraft": "Rất hợp các ngành truyền thông – đối ngoại, thương mại kinh doanh, du lịch – vận tải, đào tạo thuyết trình, nghệ thuật và dự án sáng tạo năng động. Thu nhập dồi dào khi phát huy tốc độ và mạng lưới rộng, nhưng cần thiết lập quỹ tích lũy tự động để giữ chặt tài lộc.",
+    "loveAndFamily": "Tình cảm nồng nhiệt, chân thành và đầy màu sắc sống động. Tuổi Ngọ xây dựng gia đạo hạnh phúc bền lâu khi biết chia sẻ lịch trình bận rộn và giữ sự lắng nghe kiên nhẫn bên người thương.",
+    "healthAndWellness": "Vì hành Hỏa vượng nên cần chú ý dưỡng Tâm (tim mạch), ngủ trưa ngắn 15–20 phút để hạ hỏa và hạn chế dùng nhiều chất kích thích. Bổ sung rau xanh thanh mát giúp cơ thể luôn cân bằng.",
+    "harmonyAdvice": "Kiên trì theo đuổi công việc đến giai đoạn hoàn thiện chi tiết cuối cùng sẽ giúp tuổi Ngọ biến tài năng thành thành quả rực rỡ dài lâu.",
+    "fiveNapAm": [
+      {
+        "canIndex": 0,
+        "canChi": "Giáp Ngọ",
+        "napAmName": "Sa Trung Kim",
+        "element": "kim",
+        "years": [1954, 2014, 2074],
+        "trait": "Vàng lẫn trong cát — khiêm nhường, thực chất, sở hữu năng lực thật sự tỏa sáng rõ ràng khi gặp môi trường chuẩn mực.",
+        "advice": "Chú trọng xây dựng uy tín chuyên môn sâu để giá trị cá nhân tự lên tiếng."
+      },
+      {
+        "canIndex": 2,
+        "canChi": "Bính Ngọ",
+        "napAmName": "Thiên Hà Thủy",
+        "element": "thuy",
+        "years": [1966, 2026, 2086],
+        "trait": "Nước mưa ngân hà — tâm hồn rộng lượng, tầm nhìn nhân văn bao quát, giàu sáng kiến mang lợi ích cho số đông.",
+        "advice": "Kết hợp cảm hứng lớn với kế hoạch triển khai từng bước cụ thể để tránh dàn trải."
+      },
+      {
+        "canIndex": 4,
+        "canChi": "Mậu Ngọ",
+        "napAmName": "Thiên Thượng Hỏa",
+        "element": "hoa",
+        "years": [1918, 1978, 2038],
+        "trait": "Ánh mặt trời rực rỡ trên cao — quang minh lỗi lạc, giàu năng lượng dẫn dắt và không ngại đương đầu thử thách lớn.",
+        "advice": "Rèn sự mềm dẻo lắng nghe và tiết chế nóng nảy để giữ hòa khí bền lâu với người thân, cộng sự."
+      },
+      {
+        "canIndex": 6,
+        "canChi": "Canh Ngọ",
+        "napAmName": "Lộ Bàng Thổ",
+        "element": "tho",
+        "years": [1930, 1990, 2050],
+        "trait": "Đất ven đường rộng mở — thân thiện, thực tế, dễ hòa nhập nhiều tầng lớp xã hội và bền bỉ gánh vác công việc.",
+        "advice": "Biết chọn lọc mối quan hệ chất lượng và giữ nhịp nghỉ ngơi điều độ giữa lịch trình năng động."
+      },
+      {
+        "canIndex": 8,
+        "canChi": "Nhâm Ngọ",
+        "napAmName": "Dương Liễu Mộc",
+        "element": "moc",
+        "years": [1942, 2002, 2062],
+        "trait": "Gỗ cây dương liễu uyển chuyển — thông minh, khéo léo ứng biến, bề ngoài mềm mại nhưng sức bật bên trong rất dẻo dai.",
+        "advice": "Xác lập định hướng lõi vững chắc để sự linh hoạt trở thành lợi thế thay vì phân tâm."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -223,24 +506,65 @@
     "polarity": "am",
     "hoursRange": "13:00 – 14:59",
     "direction": "Tây Nam thiên Nam",
-    "sampleYears": [
-      1967,
-      1979,
-      1991,
-      2003,
-      2015,
-      2027
-    ],
-    "tamHopSlugs": [
-      "mao",
-      "hoi"
-    ],
+    "sampleYears": [1967, 1979, 1991, 2003, 2015, 2027, 2039],
+    "tamHopSlugs": ["hoi", "mao"],
     "lucHopSlug": "ngo",
     "tuongXungSlug": "suu",
-    "overview": "Âm Thổ cuối hạ hàm chứa mộc hỏa ôn ấm, giúp người tuổi Mùi giàu lòng trắc ẩn, tinh tế trong cảm xúc và coi trọng sự gắn kết gia đình.",
-    "temperament": "Nhân hậu, kiên nhẫn lắng nghe, giàu mỹ cảm nhưng đôi khi suy tư nhiều trước biến động.",
-    "careerAndCraft": "Thích hợp với thủ công mỹ nghệ, kiến tạo không gian sống, ẩm thực, công tác xã hội và sư phạm.",
-    "harmonyAdvice": "Tin tưởng hơn vào năng lực bản thân sẽ giúp bạn chủ động nắm bắt cơ hội đúng thời điểm.",
+    "tuHanhXungSlugs": ["suu", "thin", "tuat"],
+    "lucHaiSlug": "ty",
+    "overview": "Khí Âm Thổ ấm áp cuối mùa hạ ban cho tuổi Mùi tấm lòng nhân hậu, óc thẩm mỹ tinh tế và sự kiên nhẫn mềm mại đầy sức mạnh nội tâm.",
+    "temperament": "Dịu dàng, giàu lòng đồng cảm, sống trọng tình nghĩa và có gu cảm thụ cái đẹp sắc sảo. Bề ngoài ôn hòa nhưng khi bảo vệ gia đình hay giá trị cốt lõi, người tuổi Mùi lại vô cùng bền bỉ.",
+    "careerAndCraft": "Phát triển rực rỡ trong nghệ thuật – thiết kế, giáo dục, chăm sóc sức khỏe, ẩm thực, bất động sản – nội thất, nhân sự và công tác cộng đồng. Tài chính ổn định theo hướng tích lũy an toàn, hợp hợp tác dài hạn với đối tác đáng tin.",
+    "loveAndFamily": "Tuổi Mùi đặt tổ ấm lên hàng đầu, chăm lo chu đáo từng chi tiết nhỏ trong nhà. Học cách bày tỏ thẳng thắn nhu cầu của bản thân giúp tránh tích tụ tủi thân và giữ hạnh phúc gia đình trọn vẹn.",
+    "healthAndWellness": "Lưu ý chăm sóc hệ tiêu hóa (Tỳ Vị), giữ ấm bụng và tránh suy nghĩ lo âu kéo dài. Thiền định nhẹ, thưởng trà và đi bộ ngoài trời giúp tinh thần tuổi Mùi luôn thư thái.",
+    "harmonyAdvice": "Tự tin vào năng lực bản thân và dứt khoát nói \"không\" trước yêu cầu vượt quá giới hạn sẽ giúp cuộc sống tuổi Mùi thêm thanh thản, chủ động.",
+    "fiveNapAm": [
+      {
+        "canIndex": 1,
+        "canChi": "Ất Mùi",
+        "napAmName": "Sa Trung Kim",
+        "element": "kim",
+        "years": [1955, 2015, 2075],
+        "trait": "Vàng trong cát — điềm đạm, tinh tế, không phô trương hào nhoáng mà âm thầm tạo dựng giá trị bền vững.",
+        "advice": "Mạnh dạn giới thiệu năng lực chuyên môn để đón nhận cơ hội tương xứng."
+      },
+      {
+        "canIndex": 3,
+        "canChi": "Đinh Mùi",
+        "napAmName": "Thiên Hà Thủy",
+        "element": "thuy",
+        "years": [1967, 2027, 2087],
+        "trait": "Nước mưa ngân hà — giàu lòng từ ái, trí tưởng tượng phong phú và mang lại cảm giác dịu mát cho người xung quanh.",
+        "advice": "Cân bằng giữa lý tưởng nhân văn và kỷ luật quản trị tài chính thực tế."
+      },
+      {
+        "canIndex": 5,
+        "canChi": "Kỷ Mùi",
+        "napAmName": "Thiên Thượng Hỏa",
+        "element": "hoa",
+        "years": [1919, 1979, 2039],
+        "trait": "Ánh dương ấm áp — bề ngoài hiền hòa nhưng ý chí cầu tiến rất sáng rõ, nhiệt thành giúp đỡ gia đình và cộng đồng.",
+        "advice": "Phân bổ hợp lý giữa cống hiến cho mọi người và thời gian nghỉ ngơi tái tạo cho riêng mình."
+      },
+      {
+        "canIndex": 7,
+        "canChi": "Tân Mùi",
+        "napAmName": "Lộ Bàng Thổ",
+        "element": "tho",
+        "years": [1931, 1991, 2051],
+        "trait": "Đất ven đường ôn hòa — sống thực tế, chịu khó vun đắp từng bước, càng về trung niên cuộc sống càng vững chãi.",
+        "advice": "Mở rộng học hỏi kỹ năng mới để bứt phá khỏi giới hạn quen thuộc."
+      },
+      {
+        "canIndex": 9,
+        "canChi": "Quý Mùi",
+        "napAmName": "Dương Liễu Mộc",
+        "element": "moc",
+        "years": [1943, 2003, 2063],
+        "trait": "Gỗ cây dương liễu thanh tao — khéo léo, giàu cảm xúc nghệ thuật và thích nghi rất nhanh với môi trường đa văn hóa.",
+        "advice": "Rèn thêm tính quyết đoán khi chốt mục tiêu quan trọng để không bỏ lỡ thời cơ đẹp."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -253,24 +577,65 @@
     "polarity": "duong",
     "hoursRange": "15:00 – 16:59",
     "direction": "Tây Nam thiên Tây",
-    "sampleYears": [
-      1968,
-      1980,
-      1992,
-      2004,
-      2016,
-      2028
-    ],
-    "tamHopSlugs": [
-      "ty",
-      "thin"
-    ],
+    "sampleYears": [1968, 1980, 1992, 2004, 2016, 2028, 2040],
+    "tamHopSlugs": ["ty", "thin"],
     "lucHopSlug": "ti",
     "tuongXungSlug": "dan",
-    "overview": "Dương Kim đầu thu sắc sảo đem lại cho tuổi Thân trí tuệ ứng biến nhanh nhạy, óc hài hước và khả năng giải quyết bài toán phức tạp.",
-    "temperament": "Ham học hỏi, linh động, giỏi kết nối đa ngành và nhanh chóng nắm bắt quy luật kỹ thuật mới.",
-    "careerAndCraft": "Nổi trội trong kỹ thuật phần mềm, cơ khí chính xác, thương thuyết, tài chính và đổi mới quy trình.",
-    "harmonyAdvice": "Đặt trọng tâm vào chiều sâu và sự chân thành giúp các mối gắn kết vượt qua tính nhất thời.",
+    "tuHanhXungSlugs": ["dan", "ti", "hoi"],
+    "lucHaiSlug": "hoi",
+    "overview": "Mở đầu mùa thu với khí Dương Kim sắc sảo, tuổi Thân đại diện cho trí tuệ linh hoạt, khả năng học hỏi thần tốc và tài ứng biến xuất sắc trước mọi bài toán hóc búa.",
+    "temperament": "Lanh lợi, hài hước, tò mò khám phá và rất giỏi giải quyết vấn đề theo hướng sáng tạo. Người tuổi Thân dễ kết nối nhiều nhóm người khác nhau và luôn tìm thấy cơ hội ngay trong biến động.",
+    "careerAndCraft": "Rất hợp công nghệ thông tin, kỹ thuật sáng tạo, tài chính – thương mại, truyền thông, ngoại ngữ, tư vấn giải pháp và kinh doanh đổi mới. Tài vận nhanh nhạy, nhưng càng giàu có bền vững khi tuổi Thân chuyên sâu hóa một mũi nhọn thay vì đổi hướng quá nhanh.",
+    "loveAndFamily": "Vui vẻ, thú vị và luôn biết tạo bất ngờ làm mới cảm xúc trong tình yêu. Hôn nhân bền chặt khi tuổi Thân giữ sự kiên nhẫn lắng nghe và cam kết rõ ràng bằng hành động ổn định.",
+    "healthAndWellness": "Thuộc hành Kim nên cần lưu ý hệ hô hấp (Phế), cổ họng và giữ lịch sinh hoạt điều độ thay vì làm việc theo cảm hứng thất thường. Tập thở sâu và thể thao ngoài trời rất có lợi.",
+    "harmonyAdvice": "Kiên nhẫn đào sâu đến gốc rễ chuyên môn và giữ chữ tín trong từng cam kết nhỏ sẽ đưa tài hoa của tuổi Thân lên tầm cao bền vững.",
+    "fiveNapAm": [
+      {
+        "canIndex": 0,
+        "canChi": "Giáp Thân",
+        "napAmName": "Tuyền Trung Thủy",
+        "element": "thuy",
+        "years": [1944, 2004, 2064],
+        "trait": "Nước suối mát đầu nguồn — trong trẻo, giàu trí huệ, nguồn ý tưởng sáng tạo dồi dào và chân thành giúp đỡ mọi người.",
+        "advice": "Gắn nguồn ý tưởng phong phú với kỷ luật thực thi rõ ràng để gặt hái thành quả xứng tầm."
+      },
+      {
+        "canIndex": 2,
+        "canChi": "Bính Thân",
+        "napAmName": "Sơn Hạ Hỏa",
+        "element": "hoa",
+        "years": [1956, 2016, 2076],
+        "trait": "Lửa ấm dưới chân núi — thông minh hoạt bát, giàu nhiệt huyết gần gũi và khéo tỏa sáng hài hòa trong tập thể.",
+        "advice": "Tránh ôm đồm nhiều việc cùng lúc làm phân tán ngọn lửa sáng tạo quý giá."
+      },
+      {
+        "canIndex": 4,
+        "canChi": "Mậu Thân",
+        "napAmName": "Đại Trạch Thổ",
+        "element": "tho",
+        "years": [1968, 2028, 2088],
+        "trait": "Đất đầm lầy rộng lớn — tầm nhìn khoáng đạt, dung nạp nhiều luồng tri thức và có năng lực nuôi dưỡng dự án lớn.",
+        "advice": "Kiểm soát kỹ dòng tiền và rà soát chi tiết trước khi mở rộng quy mô đầu tư."
+      },
+      {
+        "canIndex": 6,
+        "canChi": "Canh Thân",
+        "napAmName": "Thạch Lựu Mộc",
+        "element": "moc",
+        "years": [1920, 1980, 2040],
+        "trait": "Cây lựu mọc trên đá — bản lĩnh kiên cường hiếm có, càng gặp hoàn cảnh thử thách càng bật lên mạnh mẽ và kết trái ngọt.",
+        "advice": "Chú trọng nghỉ ngơi điều độ và tận dụng sức mạnh hợp tác thay vì tự xoay xở mọi thứ."
+      },
+      {
+        "canIndex": 8,
+        "canChi": "Nhâm Thân",
+        "napAmName": "Kiếm Phong Kim",
+        "element": "kim",
+        "years": [1932, 1992, 2052],
+        "trait": "Vàng mũi kiếm sắc bén — tư duy phân tích cực nhanh, quyết đoán, công minh và trưởng thành vượt bậc qua rèn luyện thực chiến.",
+        "advice": "Học cách mềm hóa lời góp ý để giữ hòa khí dài lâu trong cả sự nghiệp lẫn gia đạo."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -283,24 +648,65 @@
     "polarity": "am",
     "hoursRange": "17:00 – 18:59",
     "direction": "Chính Tây",
-    "sampleYears": [
-      1969,
-      1981,
-      1993,
-      2005,
-      2017,
-      2029
-    ],
-    "tamHopSlugs": [
-      "suu",
-      "ti"
-    ],
+    "sampleYears": [1969, 1981, 1993, 2005, 2017, 2029, 2041],
+    "tamHopSlugs": ["ti", "suu"],
     "lucHopSlug": "thin",
     "tuongXungSlug": "mao",
-    "overview": "Âm Kim giữa mùa thu tinh luyện như ngọc quý, biểu trưng cho sự chuẩn mực, chỉn chu và tinh thần trách nhiệm rõ ràng của tuổi Dậu.",
-    "temperament": "Ngăn nắp, coi trọng nguyên tắc và danh dự, có con mắt phát hiện sai sót nhỏ rất tốt.",
-    "careerAndCraft": "Phù hợp kiểm toán, biên tập chất lượng, y khoa, chế tác tinh vi, tổ chức sự kiện và hành chính.",
-    "harmonyAdvice": "Góp ý bằng lời lẽ dung hòa và bao dung hơn với nhịp độ của người khác sẽ tăng sức thuyết phục.",
+    "tuHanhXungSlugs": ["mao", "ty", "ngo"],
+    "lucHaiSlug": "tuat",
+    "overview": "Âm Kim giữa mùa thu đem đến cho tuổi Dậu phong thái chỉnh tề, óc tổ chức tinh xảo, tinh thần đúng giờ và tiêu chuẩn chất lượng rất cao trong công việc.",
+    "temperament": "Siêng năng, thẳng thắn, quan sát tỉ mỉ từng chi tiết nhỏ và có gu thẩm mỹ sắc nét. Tuổi Dậu trọng sự minh bạch, ghét thói làm việc qua loa và luôn nỗ lực hoàn thiện bản thân từng ngày.",
+    "careerAndCraft": "Rất xuất sắc ở lĩnh vực kế toán – kiểm toán, tài chính, quản trị chất lượng, y khoa, thời trang – kim hoàn, luật pháp, biên tập và kỹ thuật chính xác. Giỏi quản lý ngân sách nên tuổi Dậu thường tạo được nền tảng tài chính vững vàng.",
+    "loveAndFamily": "Chung thủy, chu toàn chăm lo tổ ấm ngăn nắp và hết lòng bảo vệ người thân. Học cách khen ngợi nhiều hơn phê bình chi tiết nhỏ sẽ giúp không khí gia đình luôn ấm áp, gắn kết.",
+    "healthAndWellness": "Lưu ý dưỡng Phế (hô hấp), giữ ấm cổ họng khi chuyển mùa và tránh tự tạo căng thẳng vì tính cầu toàn. Không gian sống gọn gàng, trong lành giúp tinh thần tuổi Dậu sảng khoái nhất.",
+    "harmonyAdvice": "Khoan dung hơn với sai sót nhỏ của người khác và giảm áp lực hoàn hảo sẽ giúp tuổi Dậu gặt hái thêm nhiều quý nhân và niềm vui sống.",
+    "fiveNapAm": [
+      {
+        "canIndex": 1,
+        "canChi": "Ất Dậu",
+        "napAmName": "Tuyền Trung Thủy",
+        "element": "thuy",
+        "years": [1945, 2005, 2065],
+        "trait": "Nước suối trong mát đầu nguồn — tinh anh, thanh cao, giàu sức sáng tạo và luôn giữ tâm thế chân thành, minh bạch.",
+        "advice": "Kết hợp tư duy sáng suốt với sự bền bỉ hành động để biến ý tưởng thành thành tựu rõ nét."
+      },
+      {
+        "canIndex": 3,
+        "canChi": "Đinh Dậu",
+        "napAmName": "Sơn Hạ Hỏa",
+        "element": "hoa",
+        "years": [1957, 2017, 2077],
+        "trait": "Lửa ấm chân núi — khéo léo, tận tâm, sống có trước có sau và mang lại sự ấm áp tin cậy cho gia đình, đồng nghiệp.",
+        "advice": "Giữ sự cân bằng cảm xúc, tránh lo nghĩ quá nhiều về đánh giá bên ngoài."
+      },
+      {
+        "canIndex": 5,
+        "canChi": "Kỷ Dậu",
+        "napAmName": "Đại Trạch Thổ",
+        "element": "tho",
+        "years": [1969, 2029, 2089],
+        "trait": "Đất đầm lầy phì nhiêu — khoan hòa, thực tế, có năng lực tích lũy bền bỉ và làm chỗ dựa vững vàng cho tập thể.",
+        "advice": "Mạnh dạn đổi mới phương pháp làm việc để tối ưu hóa thời gian và công sức."
+      },
+      {
+        "canIndex": 7,
+        "canChi": "Tân Dậu",
+        "napAmName": "Thạch Lựu Mộc",
+        "element": "moc",
+        "years": [1921, 1981, 2041],
+        "trait": "Cây lựu vươn trên đá — ý chí kiên định phi thường, chịu được thử thách khắc nghiệt và tự tay gây dựng sự nghiệp chắc chắn.",
+        "advice": "Học cách chia sẻ niềm tin với bạn đời và đồng đội để hành trình thêm nhẹ nhàng."
+      },
+      {
+        "canIndex": 9,
+        "canChi": "Quý Dậu",
+        "napAmName": "Kiếm Phong Kim",
+        "element": "kim",
+        "years": [1933, 1993, 2053],
+        "trait": "Vàng mũi kiếm tinh luyện — sắc sảo, tự chủ, chuẩn mực cao và giàu bản lĩnh vượt qua môi trường cạnh tranh khắt khe.",
+        "advice": "Dùng sự mềm mỏng điềm đạm để nâng tầm sức thuyết phục trong giao tiếp hằng ngày."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -313,24 +719,65 @@
     "polarity": "duong",
     "hoursRange": "19:00 – 20:59",
     "direction": "Tây Bắc thiên Tây",
-    "sampleYears": [
-      1970,
-      1982,
-      1994,
-      2006,
-      2018,
-      2030
-    ],
-    "tamHopSlugs": [
-      "dan",
-      "ngo"
-    ],
+    "sampleYears": [1970, 1982, 1994, 2006, 2018, 2030, 2042],
+    "tamHopSlugs": ["dan", "ngo"],
     "lucHopSlug": "mao",
     "tuongXungSlug": "thin",
-    "overview": "Dương Thổ cuối thu giữ gìn chính khí, tạo nên bản lĩnh trung thực, tận tụy bảo vệ người thân và nguyên tắc công bằng cho tuổi Tuất.",
-    "temperament": "Chân thành, đáng tin cậy, phân định rạch ròi đúng sai và luôn đứng mũi chịu sào khi cần.",
-    "careerAndCraft": "Phát huy năng lực trong bảo trợ pháp lý, an toàn hệ thống, quản lý chất lượng, giáo dục và dịch vụ công.",
-    "harmonyAdvice": "Giảm bớt lo âu phòng thủ trước cái mới để tâm thế luôn nhẹ nhàng, thư thái.",
+    "tuHanhXungSlugs": ["thin", "suu", "mui"],
+    "lucHaiSlug": "dau",
+    "overview": "Khí Dương Thổ trầm vững cuối mùa thu tạo nên cốt cách trung trực, giàu nghĩa khí, trọng đạo lý và tinh thần bảo vệ công bằng của người tuổi Tuất.",
+    "temperament": "Chân thành, giữ chữ tín, sống thẳng thắn không giả tạo và hết lòng vì bạn bè, gia đình. Tuổi Tuất có trực giác rất nhạy trong việc nhận diện người thật tâm hay giả dối.",
+    "careerAndCraft": "Rất hợp ngành luật – thanh tra, giáo dục, y tế, quản trị dự án, xây dựng – bất động sản, công tác xã hội và các vai trò đòi hỏi sự liêm chính cao. Tiền bạc đến từ thực lực bền bỉ và uy tín được tổ chức, khách hàng tin cậy lâu dài.",
+    "loveAndFamily": "Thủy chung tuyệt đối, luôn đặt sự an toàn và hạnh phúc của người thân lên hàng đầu. Khi bớt lo xa thái quá và chia sẻ nhẹ nhàng cảm xúc, gia đạo của tuổi Tuất vô cùng vững bền ấm êm.",
+    "healthAndWellness": "Vì hay suy nghĩ trách nhiệm và nhạy cảm với áp lực công việc, cần dưỡng Tỳ Vị (dạ dày), giữ bữa ăn đúng giờ và giải tỏa tâm trí bằng thể thao nhẹ nhàng.",
+    "harmonyAdvice": "Tin vào giá trị của sự linh hoạt và đừng tự ôm hết nỗi lo của người khác vào lòng sẽ giúp tuổi Tuất sống an nhiên và thăng tiến nhẹ nhàng hơn.",
+    "fiveNapAm": [
+      {
+        "canIndex": 0,
+        "canChi": "Giáp Tuất",
+        "napAmName": "Sơn Đầu Hỏa",
+        "element": "hoa",
+        "years": [1934, 1994, 2054],
+        "trait": "Lửa trên đỉnh núi — quang minh chính trực, giàu nhiệt huyết bảo vệ lẽ phải và có tầm nhìn vươn cao đầy khát vọng.",
+        "advice": "Xây dựng nền tảng chuyên môn và tài chính chắc chắn song hành cùng hoài bão lớn."
+      },
+      {
+        "canIndex": 2,
+        "canChi": "Bính Tuất",
+        "napAmName": "Ốc Thượng Thổ",
+        "element": "tho",
+        "years": [1946, 2006, 2066],
+        "trait": "Ngói lợp mái nhà che chở — chu đáo, nề nếp, giàu ý thức bảo bọc gia đình và giữ gìn kỷ cương chung.",
+        "advice": "Linh hoạt cởi mở với xu thế mới để gia tăng cơ hội phát triển sự nghiệp."
+      },
+      {
+        "canIndex": 4,
+        "canChi": "Mậu Tuất",
+        "napAmName": "Bình Địa Mộc",
+        "element": "moc",
+        "years": [1958, 2018, 2078],
+        "trait": "Cây xanh đồng bằng — ôn hòa, dễ gần, sống chân thành thẳng thắn và phát triển rất vững trong môi trường cộng tác tốt.",
+        "advice": "Mạnh dạn khẳng định quan điểm riêng khi cần thiết, tránh nhường nhịn thiệt thòi kéo dài."
+      },
+      {
+        "canIndex": 6,
+        "canChi": "Canh Tuất",
+        "napAmName": "Thoa Xuyến Kim",
+        "element": "kim",
+        "years": [1970, 2030, 2090],
+        "trait": "Vàng trang sức tinh xảo — trọng lễ nghĩa, lịch thiệp, có gu thẩm mỹ tinh tế và uy tín xã hội cao.",
+        "advice": "Giữ tinh thần thực tế, tránh để cảm tính chi phối các quyết định tài chính quan trọng."
+      },
+      {
+        "canIndex": 8,
+        "canChi": "Nhâm Tuất",
+        "napAmName": "Đại Hải Thủy",
+        "element": "thuy",
+        "years": [1922, 1982, 2042],
+        "trait": "Nước biển lớn bao dung — tầm vóc rộng mở, chí khí lớn, dám gánh vác trọng trách và biết dung hòa nhiều tính cách.",
+        "advice": "Thiết lập kế hoạch quản lý thời gian rõ ràng để năng lượng lớn luôn đi đúng trọng tâm."
+      }
+    ],
     "contentStatus": "published"
   },
   {
@@ -343,24 +790,65 @@
     "polarity": "am",
     "hoursRange": "21:00 – 22:59",
     "direction": "Tây Bắc thiên Bắc",
-    "sampleYears": [
-      1971,
-      1983,
-      1995,
-      2007,
-      2019,
-      2031
-    ],
-    "tamHopSlugs": [
-      "mao",
-      "mui"
-    ],
+    "sampleYears": [1971, 1983, 1995, 2007, 2019, 2031, 2043],
+    "tamHopSlugs": ["mao", "mui"],
     "lucHopSlug": "dan",
     "tuongXungSlug": "ti",
-    "overview": "Khép lại vòng mười hai Địa Chi bằng Âm Thủy đầu đông dung nạp vạn vật, tuổi Hợi mang phong thái khoan dung, phúc hậu và ưa cuộc sống an hòa.",
-    "temperament": "Rộng lượng, chân chất, ít tính toán thiệt hơn nhỏ nhặt và biết trân trọng niềm vui giản dị.",
-    "careerAndCraft": "Thuận lợi với dịch vụ hiếu khách, hậu cần, chăm sóc sức khỏe, văn hóa ẩm thực và nghiên cứu nhân văn.",
-    "harmonyAdvice": "Thiết lập ranh giới rõ ràng trong cam kết tài chính và công việc để sự tốt bụng không bị lạm dụng.",
+    "tuHanhXungSlugs": ["ti", "dan", "than"],
+    "lucHaiSlug": "than",
+    "overview": "Khép lại vòng 12 Địa Chi với khí Âm Thủy sâu lắng đầu mùa đông, tuổi Hợi tượng trưng cho sự khoan dung, phúc hậu, chân thành và khả năng hưởng trọn niềm vui bình dị trong đời sống.",
+    "temperament": "Hiền hòa, rộng lượng, ít tính toán so đo và giàu lòng trắc ẩn. Người tuổi Hợi tạo cảm giác thân thiện dễ tin cậy, thường có duyên gặp quý nhân nâng đỡ trong những chặng đường quan trọng.",
+    "careerAndCraft": "Rất hợp ngành ẩm thực – khách sạn, dịch vụ chăm sóc, giáo dục, nghệ thuật, thương mại, quản lý tài chính an toàn và công tác cộng đồng. Tài vận thường đủ đầy bền vững, nhưng cần tỉnh táo kiểm tra kỹ điều khoản trước khi tin người bảo lãnh hay góp vốn.",
+    "loveAndFamily": "Chân thành, dịu dàng và luôn mong muốn xây dựng tổ ấm bình yên, sum vầy. Gia đạo tuổi Hợi hạnh phúc dài lâu khi cả hai cùng chủ động vun đắp kinh tế và duy trì giao tiếp cởi mở.",
+    "healthAndWellness": "Cần lưu ý cân bằng chế độ dinh dưỡng, duy trì vận động đều đặn để giữ trao đổi chất linh hoạt và bảo vệ hệ Thận – Bàng quang. Hạn chế thức khuya và giữ lịch tập thể dục nhẹ hằng ngày rất có lợi.",
+    "harmonyAdvice": "Giữ tấm lòng thiện lương đi đôi với sự tỉnh táo kiểm chứng thông tin sẽ giúp phúc khí của tuổi Hợi ngày càng tròn đầy và bền chặt.",
+    "fiveNapAm": [
+      {
+        "canIndex": 1,
+        "canChi": "Ất Hợi",
+        "napAmName": "Sơn Đầu Hỏa",
+        "element": "hoa",
+        "years": [1935, 1995, 2055],
+        "trait": "Lửa trên đỉnh núi — bề ngoài ôn nhu dễ gần nhưng bên trong đầy nhiệt huyết cầu tiến, sáng tạo và giàu lòng tự trọng.",
+        "advice": "Duy trì thói quen kỷ luật dài hạn để nguồn cảm hứng mạnh mẽ kết thành thành quả vững chãi."
+      },
+      {
+        "canIndex": 3,
+        "canChi": "Đinh Hợi",
+        "napAmName": "Ốc Thượng Thổ",
+        "element": "tho",
+        "years": [1947, 2007, 2067],
+        "trait": "Ngói lợp mái nhà — sống tình cảm, ngăn nắp, luôn đặt sự bình yên của gia đình và cộng đồng làm trọng tâm.",
+        "advice": "Mạnh dạn mở rộng kết nối công việc để đón thêm nhiều cơ hội phát triển mới."
+      },
+      {
+        "canIndex": 5,
+        "canChi": "Kỷ Hợi",
+        "napAmName": "Bình Địa Mộc",
+        "element": "moc",
+        "years": [1959, 2019, 2079],
+        "trait": "Cây xanh đồng bằng hiền hòa — rộng lượng, dễ tạo thiện cảm, thích hợp tác hài hòa và thường có phúc lộc ổn định.",
+        "advice": "Rèn thêm tính quyết đoán khi đứng trước lựa chọn tài chính hoặc bước ngoặt sự nghiệp."
+      },
+      {
+        "canIndex": 7,
+        "canChi": "Tân Hợi",
+        "napAmName": "Thoa Xuyến Kim",
+        "element": "kim",
+        "years": [1971, 2031, 2091],
+        "trait": "Vàng trang sức tinh xảo — thanh nhã, tinh tế trong thẩm mỹ, khéo giao thiệp và có duyên với công việc chất lượng cao.",
+        "advice": "Tránh chi tiêu theo cảm hứng nhất thời, ưu tiên tích lũy tài sản bền vững cho tương lai."
+      },
+      {
+        "canIndex": 9,
+        "canChi": "Quý Hợi",
+        "napAmName": "Đại Hải Thủy",
+        "element": "thuy",
+        "years": [1923, 1983, 2043],
+        "trait": "Nước biển lớn mênh mông — tâm lượng rộng rãi, trí tuệ sâu sắc, giàu trực giác và có duyên với những hành trình lớn.",
+        "advice": "Giữ ranh giới rõ ràng trong quan hệ tài chính và tập trung cao độ vào mục tiêu cốt lõi."
+      }
+    ],
     "contentStatus": "published"
   }
 ]

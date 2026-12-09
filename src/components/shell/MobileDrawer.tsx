@@ -2,9 +2,8 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeftRight, Volume2, VolumeX, X } from 'lucide-react';
-import type { RealmTheme } from '@/lib/theme-tokens';
-import { CompassRoseSvg, LanternSvg } from '@/components/ornaments/AntiqueOrnaments';
+import { Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import { BrandLogo } from '@/components/shell/BrandLogo';
 
 export interface NavItem {
   label: string;
@@ -14,11 +13,10 @@ export interface NavItem {
 interface MobileDrawerProps {
   open: boolean;
   onClose: () => void;
-  activeRealm: RealmTheme;
-  isPortalHome: boolean;
   soundEnabled: boolean;
   onToggleSound: () => void;
-  onSwitchRealm: () => void;
+  motionReduced: boolean;
+  onToggleMotion: () => void;
   navItems: readonly NavItem[];
 }
 
@@ -32,11 +30,10 @@ const LEGAL_LINKS: readonly NavItem[] = [
 export function MobileDrawer({
   open,
   onClose,
-  activeRealm,
-  isPortalHome,
   soundEnabled,
   onToggleSound,
-  onSwitchRealm,
+  motionReduced,
+  onToggleMotion,
   navItems,
 }: MobileDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -63,12 +60,10 @@ export function MobileDrawer({
     };
   }, [onClose, open]);
 
-  const targetRealmLabel = activeRealm === 'east' ? 'Phương Tây' : 'Phương Đông';
-
   return (
     <div
       aria-hidden={!open}
-      className={`fixed inset-0 z-40 md:hidden transition-opacity duration-200 ${
+      className={`fixed inset-0 z-40 lg:hidden transition-opacity duration-200 ${
         open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
@@ -88,24 +83,9 @@ export function MobileDrawer({
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        {/* Đầu ngăn kéo có đèn lồng đung đưa & nút đóng 44x44 */}
         <div>
-          <div className="flex items-center justify-between px-4 py-3 border-b border-metal/35">
-            <div className="flex items-center gap-2.5">
-              <LanternSvg className="w-6 h-10 text-metal animate-lantern shrink-0" />
-              <div>
-                <p className="font-heading text-lg font-semibold text-surface-text leading-tight">
-                  Thiên Cơ Các
-                </p>
-                <p className="text-xs text-text-muted">
-                  {isPortalHome
-                    ? 'Cổng Giao Thoa Đông – Tây'
-                    : activeRealm === 'east'
-                      ? 'Phân khu Huyền Học Phương Đông'
-                      : 'Phân khu Chiêm Tinh Phương Tây'}
-                </p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between px-4 py-3 border-b border-jade/25">
+            <BrandLogo compact showSubtitle={false} />
 
             <button
               ref={closeBtnRef}
@@ -118,51 +98,76 @@ export function MobileDrawer({
             </button>
           </div>
 
-          {/* Cụm công tắc Đông ⇄ Tây và Âm thanh */}
-          <div className="p-4 space-y-2.5 border-b border-metal/25">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onSwitchRealm();
-              }}
-              className="touch-target w-full px-4 py-2.5 rounded border border-metal bg-accent-primary text-on-accent-primary font-medium text-sm flex items-center justify-between"
-            >
-              <span className="inline-flex items-center gap-2">
-                <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
-                <span>Đông ⇄ Tây · Sang {targetRealmLabel}</span>
-              </span>
-              <CompassRoseSvg className="w-5 h-5 shrink-0" />
-            </button>
-
+          {/* Công tắc Âm thanh & Hiệu ứng chuyển động */}
+          <div className="p-4 border-b border-metal/25 space-y-2.5">
             <button
               type="button"
               onClick={onToggleSound}
               aria-pressed={soundEnabled}
-              className="touch-target w-full px-4 py-2.5 rounded border border-metal/50 bg-bg text-surface-text text-sm flex items-center justify-between"
+              aria-label={
+                soundEnabled ? 'Tắt âm thanh nền' : 'Bật âm thanh nền thư giãn'
+              }
+              className={`touch-target w-full px-4 py-2.5 rounded border bg-bg text-surface-text text-sm flex items-center justify-between cursor-pointer ${
+                soundEnabled ? 'border-gold/80' : 'border-metal/50'
+              }`}
             >
               <span className="inline-flex items-center gap-2">
                 {soundEnabled ? (
-                  <Volume2 className="w-4 h-4 text-metal" aria-hidden="true" />
+                  <Volume2
+                    className="w-4 h-4 text-gold animate-sound-pulse"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <VolumeX className="w-4 h-4 text-text-muted" aria-hidden="true" />
                 )}
-                <span>Âm thanh cổ phong</span>
+                <span>Âm thanh nền thư giãn</span>
               </span>
-              <span className="text-xs font-medium text-metal">
+              <span className="text-xs font-medium text-gold">
                 {soundEnabled ? 'Đang bật' : 'Đang tắt'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleMotion}
+              aria-pressed={!motionReduced}
+              aria-label={
+                motionReduced
+                  ? 'Hiệu ứng chuyển động đang tối giản, bấm để bật đầy đủ'
+                  : 'Hiệu ứng chuyển động đang bật, bấm để giảm chuyển động'
+              }
+              className={`touch-target w-full px-4 py-2.5 rounded border bg-bg text-surface-text text-sm flex items-center justify-between cursor-pointer ${
+                !motionReduced ? 'border-jade/70' : 'border-metal/50'
+              }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <Sparkles
+                  className={`w-4 h-4 ${!motionReduced ? 'text-jade' : 'text-text-muted'}`}
+                  aria-hidden="true"
+                />
+                <span>Hiệu ứng chuyển động</span>
+              </span>
+              <span className={`text-xs font-medium ${!motionReduced ? 'text-jade' : 'text-text-muted'}`}>
+                {motionReduced ? 'Tối giản' : 'Đang bật'}
               </span>
             </button>
           </div>
 
-          {/* Danh sách liên kết phân khu */}
+          {/* Danh sách liên kết Huyền học Phương Đông */}
           <nav aria-label="Điều hướng chính trên di động" className="p-4 space-y-1">
             <p className="px-2 pb-1 text-xs uppercase tracking-wider text-metal font-medium">
-              Lối vào & Công cụ
+              Đại Sảnh &amp; Thư Khố Phương Đông
             </p>
+            <Link
+              href="/"
+              onClick={onClose}
+              className="touch-target flex items-center px-3 py-2 rounded text-base font-heading text-surface-text border border-transparent hover:border-metal/40"
+            >
+              Đại Sảnh Trang Chủ
+            </Link>
             {navItems.map((item) => (
               <Link
-                key={item.href + item.label}
+                key={item.href}
                 href={item.href}
                 onClick={onClose}
                 className="touch-target flex items-center px-3 py-2 rounded text-base font-heading text-surface-text border border-transparent hover:border-metal/40"
@@ -188,7 +193,7 @@ export function MobileDrawer({
             ))}
           </div>
           <p className="mt-2 px-2 text-[11px] text-text-muted">
-            Nội dung mang tính giải trí, tham khảo.
+            Nội dung mang tính tham khảo văn hóa, giải trí.
           </p>
         </div>
       </aside>

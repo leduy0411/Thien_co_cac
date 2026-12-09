@@ -1,45 +1,62 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   HỆ MÀU CỔ PHONG ĐÔNG – TÂY (ĐỒNG BỘ 1-1 VỚI src/lib/theme-tokens.ts)
+   BẢNG MÀU "DẠ TIÊN GIỚI" — TIÊN HIỆP TU TIÊN
+   (ĐỒNG BỘ 1-1 VỚI src/lib/theme-tokens.ts)
+   - Nền mực đêm lam (#0A0F1A / #05080F / #121B2A / #1A2638)
+   - Ánh trăng (#E8EEF2), Linh quang ngọc bích (#6FD3C1) làm màu nhấn CHÍNH
+   - Kim quang (#E3C77A) chỉ dùng rất tiết chế cho bùa chú
+   - Đỏ chu sa (#C0392B) chỉ dùng cho ấn triện/hào động; chữ đỏ dùng #F07167
    Cấm tuyệt đối backdrop-filter và canvas chạy liên tục.
    ========================================================================== */
 
 :root,
 [data-theme="east"] {
-  --bg: #14110f;
-  --bg-elevated: #1e1916;
-  --surface-text: #e8dcc0;
-  --text-muted: #bfb093;
-  --metal: #b08d3c;
-  --accent-primary: #b3261e;
-  --accent-secondary: #6b4f2a;
-  --accent-text: #f28b82;
+  --bg: #0a0f1a;
+  --bg-deep: #05080f;
+  --bg-elevated: #121b2a;
+  --surface: #121b2a;
+  --surface-raised: #1a2638;
+  --surface-text: #e8eef2;
+  --moon: #e8eef2;
+  --text: #e8eef2;
+  --text-muted: #9fb0bf;
+  --jade: #6fd3c1;
+  --jade-deep: #2e7d73;
+  --spirit-gold: #e3c77a;
+  --metal: #6fd3c1;
+  --gold: #6fd3c1;
+  --gold-muted: #6fd3c1;
+  --mist: #9fb0bf;
+  --cinnabar: #c0392b;
+  --accent-primary: #c0392b;
+  --accent-secondary: #2e7d73;
+  --cinnabar-text: #f07167;
+  --accent-text: #f07167;
   --on-accent-primary: #fff8eb;
-  --on-accent-secondary: #fff8eb;
-  --ink-on-surface: #14110f;
-}
-
-[data-theme="west"] {
-  --bg: #0f1a2e;
-  --bg-elevated: #16243d;
-  --surface-text: #d9cfb4;
-  --text-muted: #b5ab90;
-  --metal: #b8923a;
-  --accent-primary: #3f7f74;
-  --accent-secondary: #8e2a2a;
-  --accent-text: #7fd4c5;
-  --on-accent-primary: #ffffff;
-  --on-accent-secondary: #fff8eb;
-  --ink-on-surface: #0f1a2e;
+  --on-accent-secondary: #f4faf9;
+  --ink-on-surface: #0a0f1a;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
   --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-surface-text: var(--surface-text);
+  --color-moon: var(--moon);
+  --color-text: var(--text);
   --color-text-muted: var(--text-muted);
+  --color-jade: var(--jade);
+  --color-jade-deep: var(--jade-deep);
+  --color-spirit-gold: var(--spirit-gold);
   --color-metal: var(--metal);
+  --color-gold: var(--gold);
+  --color-gold-muted: var(--gold-muted);
+  --color-mist: var(--mist);
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-text: var(--cinnabar-text);
   --color-accent-primary: var(--accent-primary);
   --color-accent-secondary: var(--accent-secondary);
   --color-accent-text: var(--accent-text);
@@ -48,35 +65,469 @@
   --color-ink-on-surface: var(--ink-on-surface);
 
   --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-be-vietnam), system-ui, sans-serif;
-  --font-ritual: var(--font-cinzel), Georgia, serif;
+  --font-ritual: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-han: var(--font-noto-serif-tc), "Noto Serif TC", "PMingLiU", serif;
 }
 
 html {
   background-color: var(--bg);
-  color: var(--surface-text);
+  color: var(--moon);
   font-family: var(--font-body);
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #24364d var(--bg-deep);
 }
 
+/* Toàn trang dùng trực tiếp nền giấy tối có vân sợi (giay-toi.webp, opacity 1, repeat),
+   nằm cố định ở z-0 DƯỚI toàn bộ nội dung, header, modal, menu và dropdown */
 body {
+  position: relative;
   min-height: 100dvh;
   background-color: var(--bg);
-  color: var(--surface-text);
+  color: var(--moon);
   font-family: var(--font-body);
+  line-height: 1.7;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   overflow-x: hidden;
 }
 
-/* Vân giấy dó / giấy da tĩnh (SVG data-URI render 1 lần, không animate, < 1 KB) */
-.antique-grain {
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(176, 141, 60, 0.08), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23b08d3c' fill-opacity='0.035'%3E%3Ccircle cx='14' cy='18' r='1'/%3E%3Ccircle cx='68' cy='32' r='0.8'/%3E%3Ccircle cx='96' cy='78' r='1.1'/%3E%3Ccircle cx='38' cy='94' r='0.9'/%3E%3Cpath d='M8 62h10v0.6H8zM74 104h12v0.6H74z'/%3E%3C/g%3E%3C/svg%3E");
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image: url("/images/giay-toi.webp");
+  background-repeat: repeat;
+  background-size: 480px 270px;
+  opacity: 1;
 }
 
-/* Đảm bảo vùng chạm tối thiểu 44x44 px */
+/* Chữ số thẳng hàng cho tiêu đề, bảng số liệu và ngày giờ;
+   khóa font-variant-caps: normal để chữ Việt có dấu (Ơ, Ư, Ề, Ọ, Ố) cao đều 100% */
+.font-serif,
+.font-heading,
+.font-ritual,
+.tabular-figures,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+table,
+time {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-caps: normal;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+/* Chữ Hán phồn thể (tên quẻ, lời Kinh Dịch nguyên văn, thư pháp trang trí) */
+.font-han,
+[lang="zh-Hant"] {
+  font-family: var(--font-han);
+  font-variant-caps: normal;
+  font-variant-east-asian: traditional;
+  font-feature-settings: "trad" 1, "fwid" 1;
+}
+
+/* Vùng đọc nội dung dài yên tĩnh: tối thiểu 16px trên mobile, line-height 1.7 */
+.reading-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--moon);
+}
+
+/* ==========================================================================
+   THANH CUỘN DẠ TIÊN GIỚI (rộng 6px, lam đêm & ánh ngọc)
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24364d;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jade-deep);
+}
+
+/* ==========================================================================
+   CHẤT LIỆU BỀ MẶT DẠ TIÊN GIỚI: GIẤY TUYÊN, VIỀN NÉT MỰC & LINH QUANG NGỌC BÍCH
+   ========================================================================== */
+
+/* Ánh đêm sương lam nhẹ trên toàn sảnh */
+.antique-grain {
+  background-image: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    rgba(111, 211, 193, 0.08),
+    rgba(10, 15, 26, 0) 68%
+  );
+}
+
+/* Vầng linh quang ngọc bích (--jade) tỏa dịu phía sau các khối tiêu điểm */
+.halo-warm,
+.halo-jade {
+  position: relative;
+  isolation: isolate;
+}
+
+.halo-warm::before,
+.halo-jade::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(111, 211, 193, 0.13) 0%,
+    rgba(46, 125, 115, 0.06) 40%,
+    rgba(10, 15, 26, 0) 72%
+  );
+}
+
+/* Cột dọc cổ thư ánh ngọc lam mờ (cho trang 14 Chính Tinh & bảng sao) */
+.antique-book-columns {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 51px,
+    rgba(111, 211, 193, 0.08) 51px,
+    rgba(111, 211, 193, 0.08) 52px
+  );
+}
+
+/* ==========================================================================
+   KHUNG THẺ VIỀN NÉT MỰC (BỎ HOÀN TOÀN VIỀN VÀNG THẲNG TẮP)
+   Dùng /images/net-muc.webp làm mask tạo mép bút mực không đều ở cạnh trên & dưới,
+   tỏa linh quang --jade khi hover.
+   ========================================================================== */
+.ink-card,
+.lacquer-frame {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid rgba(111, 211, 193, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(111, 211, 193, 0.1),
+    0 12px 32px -18px rgba(5, 8, 15, 0.85);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease;
+}
+
+/* Mép trên bằng nét bút mực ngang trích đúng Nét 2 từ tấm gộp net-muc.webp */
+.ink-card::before,
+.lacquer-frame::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -3px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(46, 125, 115, 0.15) 0%,
+    rgba(111, 211, 193, 0.65) 50%,
+    rgba(46, 125, 115, 0.15) 100%
+  );
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 178% 1778%;
+  mask-size: 178% 1778%;
+  -webkit-mask-position: 5% 22.85%;
+  mask-position: 5% 22.85%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0.78;
+  transition: opacity 300ms ease;
+}
+
+.ink-card:hover,
+.lacquer-frame:hover,
+.ink-card:focus-within,
+.lacquer-frame:focus-within {
+  border-color: rgba(111, 211, 193, 0.42);
+  box-shadow:
+    inset 0 0 24px -12px rgba(111, 211, 193, 0.2),
+    0 0 24px -10px rgba(111, 211, 193, 0.28);
+}
+
+.ink-card:hover::before,
+.lacquer-frame:hover::before,
+.ink-card:focus-within::before,
+.lacquer-frame:focus-within::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   TRÍCH TỪNG PHẦN TẤM GỘP net-muc.webp BẰNG mask-size & mask-position
+   (960x640 RGBA alpha):
+   - .ink-stroke-bold: Nét ngang 1 (đường phân cách, nét dưới tiêu đề Hero)
+   - .ink-stroke-thin: Nét ngang 2 (gạch chân menu, nét hào trên Hoàng Phù)
+   - .ink-circle-ring: Vòng tròn góc trên phải (viền nền nút loa trên header)
+   - .ink-corner-frame: Khung góc dưới phải (viền khung lời quẻ)
+   ========================================================================== */
+.ink-stroke-bold {
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 172.65% 901.7%;
+  mask-size: 172.65% 901.7%;
+  -webkit-mask-position: 4.94% 7.38%;
+  mask-position: 4.94% 7.38%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ink-stroke-thin {
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 178% 1778%;
+  mask-size: 178% 1778%;
+  -webkit-mask-position: 5% 22.85%;
+  mask-position: 5% 22.85%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ink-circle-ring {
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 294.5% 205.1%;
+  mask-size: 294.5% 205.1%;
+  -webkit-mask-position: 96.21% 6.1%;
+  mask-position: 96.21% 6.1%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ink-corner-piece {
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 813.56% 551.72%;
+  mask-size: 813.56% 551.72%;
+  -webkit-mask-position: 76.25% 73.28%;
+  mask-position: 76.25% 73.28%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.ink-corner-frame {
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 298.1% 256%;
+  mask-size: 298.1% 256%;
+  -webkit-mask-position: 96.24% 88.71%;
+  mask-position: 96.24% 88.71%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Mây tường vân (tuong-van.webp làm mask, tô --jade) */
+.tuong-van-mask {
+  background-color: var(--jade);
+  -webkit-mask-image: url("/images/tuong-van.webp");
+  mask-image: url("/images/tuong-van.webp");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Đường phân cách nét bút mực ngang (trích Nét 1 từ net-muc.webp): đậm ở giữa, nhạt về hai đầu */
+.ink-brush-divider {
+  width: 100%;
+  height: 16px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(111, 211, 193, 0.35) 16%,
+    rgba(232, 238, 242, 0.72) 50%,
+    rgba(111, 211, 193, 0.35) 84%,
+    transparent 100%
+  );
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 172.65% 901.7%;
+  mask-size: 172.65% 901.7%;
+  -webkit-mask-position: 4.94% 7.38%;
+  mask-position: 4.94% 7.38%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0.82;
+}
+
+/* Nét bút mực gạch dưới mục menu đang chọn (trích Nét 2 từ net-muc.webp, không dùng khung hộp) */
+.nav-ink-underline {
+  display: block;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(111, 211, 193, 0.3) 0%,
+    var(--jade) 35%,
+    var(--moon) 50%,
+    var(--jade) 65%,
+    rgba(111, 211, 193, 0.3) 100%
+  );
+  -webkit-mask-image: url("/images/net-muc.webp");
+  mask-image: url("/images/net-muc.webp");
+  -webkit-mask-size: 178% 1778%;
+  mask-size: 178% 1778%;
+  -webkit-mask-position: 5% 22.85%;
+  mask-position: 5% 22.85%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ==========================================================================
+   KHUNG ĐỌC NỘI DUNG DÀI NỀN GIẤY SÁNG (giay-sang.webp + mep-giay.webp)
+   - Phủ lớp rgba(244,236,216,0.35) làm dịu vết ố
+   - Chữ mực tối #1C1B22 đạt tương phản >= 12:1 (vượt chuẩn 4.5:1)
+   - Mép trên & dưới dùng mep-giay.webp tạo mép giấy rách, hoàn toàn yên tĩnh
+   ========================================================================== */
+.light-paper-surface {
+  background-color: #f1e5cb;
+  background-image:
+    linear-gradient(rgba(244, 236, 216, 0.35), rgba(244, 236, 216, 0.35)),
+    url("/images/giay-sang.webp");
+  background-repeat: repeat;
+  background-size: auto, 480px 270px;
+  color: #1c1b22;
+}
+
+.torn-paper-edge {
+  background-color: #f1e5cb;
+  background-image:
+    linear-gradient(rgba(244, 236, 216, 0.35), rgba(244, 236, 216, 0.35)),
+    url("/images/giay-sang.webp");
+  background-repeat: repeat;
+  background-size: auto, 480px 270px;
+  /* Phóng phần nửa trên của mep-giay.webp để cạnh trên rách tự nhiên còn cạnh dưới đặc kín, nối liền thân giấy không có khe hở */
+  -webkit-mask-image: url("/images/mep-giay.webp");
+  mask-image: url("/images/mep-giay.webp");
+  -webkit-mask-size: 100% 340%;
+  mask-size: 100% 340%;
+  -webkit-mask-position: center 33%;
+  mask-position: center 33%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Ánh sáng ngọc bài ngang (ngoc-bai-ngang.webp) đậm lên nhẹ khi hover / vừa xuất hiện */
+.jade-plaque-glow {
+  filter: drop-shadow(0 0 24px rgba(111, 211, 193, 0.25));
+  transition: filter 600ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jade-plaque-glow:hover {
+    filter: drop-shadow(0 0 32px rgba(111, 211, 193, 0.44));
+  }
+}
+
+/* Thẻ nhỏ dạng "ngọc bài": bo góc kiểu ngọc bội, viền --jade mờ, ánh ngọc nhẹ bên trong */
+.jade-tile {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(26, 38, 56, 0.92) 0%,
+    rgba(18, 27, 42, 0.96) 55%,
+    rgba(10, 15, 26, 0.96) 100%
+  );
+  border: 1px solid rgba(111, 211, 193, 0.32);
+  border-radius: 10px 3px 10px 3px;
+  box-shadow:
+    inset 0 0 20px -10px rgba(111, 211, 193, 0.22),
+    inset 0 1px 0 rgba(232, 238, 242, 0.08);
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jade-tile:hover {
+    border-color: rgba(111, 211, 193, 0.72);
+    box-shadow:
+      inset 0 0 24px -8px rgba(111, 211, 193, 0.32),
+      0 10px 24px -10px rgba(111, 211, 193, 0.32);
+  }
+}
+
+/* Nút hành động chính dạng "ngọc bài" (bo góc kiểu ngọc bội, nền --surface, viền --jade, ánh ngọc nhẹ) */
+.jade-plaque-btn {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 38, 56, 0.92) 0%,
+    rgba(18, 27, 42, 0.96) 100%
+  );
+  border: 1px solid rgba(111, 211, 193, 0.72);
+  border-radius: 12px 4px 12px 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(111, 211, 193, 0.18),
+    inset 0 0 18px -6px rgba(111, 211, 193, 0.22),
+    0 8px 24px -10px rgba(5, 8, 15, 0.8);
+  color: var(--moon);
+}
+
+.jade-plaque-btn::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9px 2px 9px 2px;
+  border: 1px solid rgba(111, 211, 193, 0.28);
+  pointer-events: none;
+}
+
+/* Chữ Hán nền & nhãn phụ viết dọc cổ phong */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.lacquer-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  color: var(--jade-deep);
+  pointer-events: none;
+  transition:
+    color 300ms ease,
+    opacity 300ms ease;
+  opacity: 0.7;
+}
+
+.lacquer-frame:hover .lacquer-corner,
+.lacquer-frame:focus-within .lacquer-corner {
+  color: var(--jade);
+  opacity: 1;
+}
+
+/* Đảm bảo vùng chạm tối thiểu 44x44 px & loại bỏ độ trễ chạm kép trên di động */
+button,
+a,
+[role="button"],
+.touch-target {
+  touch-action: manipulation;
+}
+
 .touch-target {
   min-width: 44px;
   min-height: 44px;
@@ -91,17 +542,21 @@ body {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
+.safe-content-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 /* ==========================================================================
-   CHUYỂN ĐỘNG CỔ PHONG (CHỈ DÙNG transform VÀ opacity)
+   KEYFRAMES CẤP GỐC (CHỈ ANIMATE TRANSFORM & OPACITY)
    ========================================================================== */
 
 @keyframes lantern-sway {
   0%,
   100% {
-    transform: rotate(-3.5deg);
+    transform: rotate(-4deg);
   }
   50% {
-    transform: rotate(3.5deg);
+    transform: rotate(4deg);
   }
 }
 
@@ -126,17 +581,17 @@ body {
 @keyframes star-twinkle {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.35;
   }
   50% {
-    opacity: 0.9;
+    opacity: 1;
   }
 }
 
 @keyframes fade-reveal-once {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -144,109 +599,1017 @@ body {
   }
 }
 
-.animate-lantern {
-  transform-origin: 50% 0%;
-  animation: lantern-sway 5.5s ease-in-out infinite;
+@keyframes seal-stamp-down {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(-4deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(0.96) rotate(0.8deg);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1.02) rotate(-0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
-.animate-wheel-slow {
-  transform-origin: 50% 50%;
-  animation: slow-wheel-spin 84s linear infinite;
+@keyframes qi-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  15% {
+    opacity: 0.92;
+  }
+  75% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--qi-drift, 16px), -340px, 0) scale(1.12);
+  }
 }
 
-.animate-wheel-reverse {
-  transform-origin: 50% 50%;
-  animation: slow-wheel-spin-reverse 110s linear infinite;
+@keyframes cloud-drift-ltr {
+  0%,
+  100% {
+    transform: translate3d(-10%, 0, 0);
+  }
+  50% {
+    transform: translate3d(10%, 0, 0);
+  }
 }
 
-.animate-star-twinkle {
-  animation: star-twinkle 4.4s ease-in-out infinite;
+@keyframes cloud-drift-rtl {
+  0%,
+  100% {
+    transform: translate3d(10%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10%, 0, 0);
+  }
 }
 
-.animate-reveal-once {
-  animation: fade-reveal-once 0.55s ease-out 1 both;
+/* 3 lớp sương mây Vân Hải Tiên Sơn trôi ngang với tốc độ khác nhau */
+@keyframes mist-layer-far {
+  0%,
+  100% {
+    transform: translate3d(-7%, 0, 0);
+  }
+  50% {
+    transform: translate3d(7%, 0, 0);
+  }
 }
 
-@keyframes natal-stroke-draw {
+@keyframes mist-layer-mid {
+  0%,
+  100% {
+    transform: translate3d(9%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-9%, 0, 0);
+  }
+}
+
+@keyframes mist-layer-near {
+  0%,
+  100% {
+    transform: translate3d(-11%, 0, 0);
+  }
+  50% {
+    transform: translate3d(11%, 0, 0);
+  }
+}
+
+/* Chuyển trang: một vệt mực quét ngang màn hình trong 400ms */
+@keyframes page-ink-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-105%, 0, 0);
+  }
+  28% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(105%, 0, 0);
+  }
+}
+
+/* Hiện nội dung "mực loang": mask radial-gradient mở rộng từ tâm ra ngoài trong 700ms */
+@keyframes ink-bloom-mask {
+  0% {
+    opacity: 0;
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    -webkit-mask-size: 230% 230%;
+    mask-size: 230% 230%;
+  }
+}
+
+/* Bóng hạc bay rất chậm ngang trời mỗi 30–40 giây một lần */
+@keyframes crane-glide-across {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14vw, 18px, 0) scale(0.92);
+  }
+  10% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.4;
+    transform: translate3d(52vw, -16px, 0) scale(1);
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(114vw, -36px, 0) scale(0.9);
+  }
+}
+
+/* Dải mây hero-5 lặp liền mạch (ghép gốc + lật ngang x2 = 400%, dịch -50% không đường nối) */
+@keyframes cloud-ribbon-rtl {
   from {
-    stroke-dashoffset: 1400;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cloud-ribbon-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Vầng sáng ấm nhẹ tại đèn lầu các trên núi giữa nhấp nháy chậm (4s) */
+@keyframes lantern-pavilion-glow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translate3d(-50%, -50%, 0) scale(0.92);
+  }
+  50% {
+    opacity: 0.94;
+    transform: translate3d(-50%, -50%, 0) scale(1.12);
+  }
+}
+
+/* Chế độ giảm chuyển động: vầng sáng lầu các chỉ đổi opacity cực dịu theo chu kỳ 6s */
+@keyframes lantern-pavilion-glow-gentle {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes incense-smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scaleY(0.85);
+  }
+  30% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.34;
+    transform: translate3d(4px, -14px, 0) scaleY(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-3px, -26px, 0) scaleY(1.15);
+  }
+}
+
+@keyframes coin-toss-bounce {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(0, -24px, 0);
+  }
+  76% {
+    transform: translate3d(0, 3px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hex-ink-sweep {
+  from {
+    opacity: 0.25;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes moving-line-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes tianji-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  35% {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.16;
+    transform: scale(1);
+  }
+}
+
+@keyframes center-halo-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  40% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+/* Đủ 6 hào: cột sáng linh quang --jade giáng xuống (~1.5s, chỉ transform & opacity) */
+@keyframes jade-beam-descend {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18%, 0) scaleY(0.12) scaleX(0.65);
+  }
+  28% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0) scaleY(1) scaleX(1.08);
+  }
+  62% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scaleY(1) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 4%, 0) scaleY(1.05) scaleX(1.35);
+  }
+}
+
+/* Đủ 6 hào: lá bùa bừng sáng kim quang --spirit-gold & cháy sáng mép bùa (~1.5s) */
+@keyframes talisman-gold-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  32% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+  70% {
+    opacity: 0.52;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+}
+
+@keyframes hao-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hao-drawer-enter-desktop {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Lập xong lá số Tử Vi: trận pháp Thiên Bàn bừng sáng linh quang một lần rồi dịu xuống */
+@keyframes formation-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  35% {
+    opacity: 0.78;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes stroke-self-draw {
+  from {
+    stroke-dashoffset: 600;
   }
   to {
     stroke-dashoffset: 0;
   }
 }
 
-.natal-draw-circle {
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 0;
-  animation: natal-stroke-draw 1.1s ease-out 1 both;
+/* Vệt sáng lướt quanh vòng ngoài Bát Quái mỗi 12s — CHỈ dùng opacity */
+@keyframes bagua-glint-sweep {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.92;
+  }
+  12% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
-/* Tạm dừng toàn bộ animation khi tab ẩn (visibilitychange) */
+@keyframes dipper-star-ignite {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  40%,
+  65% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes sound-icon-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+/* ==========================================================================
+   LỚP CHUYỂN ĐỘNG
+   ========================================================================== */
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lantern-sway 4.5s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-wheel-slow {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin 30s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-wheel-mid,
+.animate-wheel-reverse {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin-reverse 45s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-wheel-inner {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin 65s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 3.8s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.animate-reveal-once {
+  animation: fade-reveal-once 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.animate-seal-stamp {
+  transform-origin: center center;
+  animation: seal-stamp-down 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s 1 both;
+  will-change: transform, opacity;
+}
+
+.animate-qi-particle {
+  animation: qi-rise var(--qi-dur, 10s) ease-in-out var(--qi-delay, 0s) infinite;
+  animation-play-state: running;
+  will-change: transform, opacity;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift-ltr 46s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-cloud-drift-slow {
+  animation: cloud-drift-rtl 62s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-bagua-120s {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin 120s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-bagua-inner-160s {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: slow-wheel-spin-reverse 160s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* 3 tầng vòng Bát Quái Hero (tất cả <g> dùng fill-box + center quanh vòng định tâm 450,450):
+   - Ngoài: 70s thuận · Giữa (Bát Quái): 50s NGƯỢC · Trong: 90s thuận · Sao băng: 20s thuận · Sáng lướt: 12s */
+.animate-bagua-outer-70s {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-wheel-spin 70s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-bagua-mid-50s-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-wheel-spin-reverse 50s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-bagua-inner-90s {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-wheel-spin 90s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-bagua-comet-20s {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-wheel-spin 20s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-bagua-glint-12s {
+  opacity: 0;
+  animation: bagua-glint-sweep 12s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: opacity;
+}
+
+.animate-mist-far {
+  animation: mist-layer-far 85s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-mist-mid {
+  animation: mist-layer-mid 58s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-mist-near {
+  animation: mist-layer-near 38s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-crane-glide {
+  animation: crane-glide-across var(--crane-dur, 36s) linear var(--crane-delay, 0s) infinite;
+  animation-play-state: running;
+  will-change: transform, opacity;
+}
+
+.animate-cloud-ribbon-90s {
+  animation: cloud-ribbon-rtl 90s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-cloud-ribbon-60s-reverse {
+  animation: cloud-ribbon-ltr 60s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-cloud-ribbon-75s-mobile {
+  animation: cloud-ribbon-rtl 75s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-cloud-ribbon-layer2 {
+  animation: cloud-ribbon-rtl 75s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .animate-cloud-ribbon-layer2 {
+    animation: cloud-ribbon-ltr 60s linear infinite;
+    animation-play-state: running;
+  }
+}
+
+.animate-pavilion-glow {
+  transform: translate3d(-50%, -50%, 0);
+  animation: lantern-pavilion-glow 4s ease-in-out infinite;
+  animation-play-state: running;
+  will-change: transform, opacity;
+}
+
+.animate-moonbeams-slow {
+  animation: slow-wheel-spin 180s linear infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.animate-page-ink-sweep {
+  animation: page-ink-sweep 400ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  will-change: transform, opacity;
+}
+
+.ink-bloom-active {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    #000 54%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    #000 54%,
+    transparent 74%
+  );
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: ink-bloom-mask 700ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.animate-incense-smoke {
+  animation: incense-smoke-rise 4.8s ease-in-out infinite running;
+  will-change: transform, opacity;
+}
+
+.animate-coin-bounce {
+  animation: coin-toss-bounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform;
+}
+
+.animate-hex-ink {
+  transform-origin: left center;
+  animation: hex-ink-sweep 0.38s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+.animate-moving-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moving-line-pulse 2.2s ease-in-out infinite running;
+  will-change: transform, opacity;
+}
+
+.animate-tianji-flash {
+  transform-origin: center center;
+  animation: tianji-flash 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+.animate-center-bloom {
+  transform-origin: center center;
+  animation: center-halo-bloom 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+.animate-jade-beam {
+  transform-origin: top center;
+  animation: jade-beam-descend 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+.animate-talisman-gold {
+  transform-origin: center center;
+  animation: talisman-gold-ignite 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+.animate-formation-ignite {
+  transform-origin: center center;
+  animation: formation-ignite 1.35s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+.animate-stroke-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: stroke-self-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+}
+
+.animate-hao-drawer {
+  animation: hao-drawer-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) 1 both running;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 1024px) {
+  .animate-hao-drawer {
+    animation-name: hao-drawer-enter-desktop;
+  }
+}
+
+.animate-dipper-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dipper-star-ignite 4.8s ease-in-out infinite running;
+}
+
+.animate-sound-pulse {
+  animation: sound-icon-pulse 2.4s ease-in-out infinite running;
+  will-change: transform, opacity;
+}
+
+.solar-needle-rotate {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover phát sáng linh quang --jade (thay cho vàng) */
+.antique-hover-lift {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .antique-hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--jade);
+    box-shadow: 0 8px 22px -6px rgba(111, 211, 193, 0.32);
+  }
+}
+
+/* Kiếm quang khi hover: vệt sáng mảnh màu ánh trăng (--moon) chém chéo qua thẻ trong 0.5s */
+.sword-sheen {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.sword-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(111, 211, 193, 0.14) 46%,
+    rgba(232, 238, 242, 0.45) 50%,
+    rgba(111, 211, 193, 0.14) 54%,
+    transparent 62%
+  );
+  transform: translate3d(-145%, 0, 0);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sword-sheen:hover {
+    transform: translateY(-5px);
+    border-color: var(--jade);
+    box-shadow: 0 14px 30px -10px rgba(111, 211, 193, 0.35);
+  }
+
+  .sword-sheen:hover::after {
+    transform: translate3d(145%, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   TẠM DỪNG KHI TAB ẨN HOẶC KHỐI RA KHỎI MÀN HÌNH
+   ========================================================================== */
 [data-page-hidden="true"] .animate-lantern,
 [data-page-hidden="true"] .animate-wheel-slow,
+[data-page-hidden="true"] .animate-wheel-mid,
 [data-page-hidden="true"] .animate-wheel-reverse,
-[data-page-hidden="true"] .animate-star-twinkle {
+[data-page-hidden="true"] .animate-wheel-inner,
+[data-page-hidden="true"] .animate-star-twinkle,
+[data-page-hidden="true"] .animate-dipper-star,
+[data-page-hidden="true"] .animate-qi-particle,
+[data-page-hidden="true"] .animate-cloud-drift,
+[data-page-hidden="true"] .animate-cloud-drift-slow,
+[data-page-hidden="true"] .animate-bagua-120s,
+[data-page-hidden="true"] .animate-bagua-inner-160s,
+[data-page-hidden="true"] .animate-bagua-outer-70s,
+[data-page-hidden="true"] .animate-bagua-mid-50s-reverse,
+[data-page-hidden="true"] .animate-bagua-inner-90s,
+[data-page-hidden="true"] .animate-bagua-comet-20s,
+[data-page-hidden="true"] .animate-bagua-glint-12s,
+[data-page-hidden="true"] .animate-mist-far,
+[data-page-hidden="true"] .animate-mist-mid,
+[data-page-hidden="true"] .animate-mist-near,
+[data-page-hidden="true"] .animate-crane-glide,
+[data-page-hidden="true"] .animate-cloud-ribbon-90s,
+[data-page-hidden="true"] .animate-cloud-ribbon-60s-reverse,
+[data-page-hidden="true"] .animate-cloud-ribbon-75s-mobile,
+[data-page-hidden="true"] .animate-cloud-ribbon-layer2,
+[data-page-hidden="true"] .animate-pavilion-glow,
+[data-page-hidden="true"] .animate-moonbeams-slow,
+[data-page-hidden="true"] .animate-incense-smoke,
+[data-page-hidden="true"] .animate-moving-pulse,
+[data-page-hidden="true"] .animate-sound-pulse,
+[data-offscreen="true"] .animate-lantern,
+[data-offscreen="true"] .animate-wheel-slow,
+[data-offscreen="true"] .animate-wheel-mid,
+[data-offscreen="true"] .animate-wheel-reverse,
+[data-offscreen="true"] .animate-wheel-inner,
+[data-offscreen="true"] .animate-star-twinkle,
+[data-offscreen="true"] .animate-dipper-star,
+[data-offscreen="true"] .animate-qi-particle,
+[data-offscreen="true"] .animate-cloud-drift,
+[data-offscreen="true"] .animate-cloud-drift-slow,
+[data-offscreen="true"] .animate-bagua-120s,
+[data-offscreen="true"] .animate-bagua-inner-160s,
+[data-offscreen="true"] .animate-bagua-outer-70s,
+[data-offscreen="true"] .animate-bagua-mid-50s-reverse,
+[data-offscreen="true"] .animate-bagua-inner-90s,
+[data-offscreen="true"] .animate-bagua-comet-20s,
+[data-offscreen="true"] .animate-bagua-glint-12s,
+[data-offscreen="true"] .animate-mist-far,
+[data-offscreen="true"] .animate-mist-mid,
+[data-offscreen="true"] .animate-mist-near,
+[data-offscreen="true"] .animate-crane-glide,
+[data-offscreen="true"] .animate-cloud-ribbon-90s,
+[data-offscreen="true"] .animate-cloud-ribbon-60s-reverse,
+[data-offscreen="true"] .animate-cloud-ribbon-75s-mobile,
+[data-offscreen="true"] .animate-cloud-ribbon-layer2,
+[data-offscreen="true"] .animate-pavilion-glow,
+[data-offscreen="true"] .animate-moonbeams-slow,
+[data-offscreen="true"] .animate-incense-smoke,
+[data-offscreen="true"] .animate-moving-pulse,
+[data-offscreen="true"] .animate-sound-pulse {
+  animation-play-state: paused;
+}
+
+/* Chế độ giảm chuyển động:
+   - Kích hoạt theo hệ điều hành (trừ khi người dùng bật tay data-motion="on") HOẶC khi người dùng tắt tay (data-motion="off").
+   - Tắt xoay, parallax, trôi nhanh, đốm bay; NHƯNG giữ vầng sáng lầu các nhấp nháy opacity dịu 6s & mây trôi cực chậm 180s. */
+:root[data-motion="off"] .animate-lantern,
+:root[data-motion="off"] .animate-wheel-slow,
+:root[data-motion="off"] .animate-wheel-mid,
+:root[data-motion="off"] .animate-wheel-reverse,
+:root[data-motion="off"] .animate-wheel-inner,
+:root[data-motion="off"] .animate-star-twinkle,
+:root[data-motion="off"] .animate-dipper-star,
+:root[data-motion="off"] .animate-qi-particle,
+:root[data-motion="off"] .animate-cloud-drift,
+:root[data-motion="off"] .animate-cloud-drift-slow,
+:root[data-motion="off"] .animate-bagua-120s,
+:root[data-motion="off"] .animate-bagua-inner-160s,
+:root[data-motion="off"] .animate-bagua-outer-70s,
+:root[data-motion="off"] .animate-bagua-mid-50s-reverse,
+:root[data-motion="off"] .animate-bagua-inner-90s,
+:root[data-motion="off"] .animate-bagua-comet-20s,
+:root[data-motion="off"] .animate-bagua-glint-12s,
+:root[data-motion="off"] .animate-mist-far,
+:root[data-motion="off"] .animate-mist-mid,
+:root[data-motion="off"] .animate-mist-near,
+:root[data-motion="off"] .animate-crane-glide,
+:root[data-motion="off"] .animate-moonbeams-slow,
+:root[data-motion="off"] .animate-incense-smoke,
+:root[data-motion="off"] .animate-moving-pulse,
+:root[data-motion="off"] .animate-hex-ink,
+:root[data-motion="off"] .animate-hao-drawer,
+:root[data-motion="off"] .animate-seal-stamp,
+:root[data-motion="off"] .animate-sound-pulse {
+  animation: none !important;
+}
+
+:root[data-motion="off"] .animate-qi-particle,
+:root[data-motion="off"] .animate-bagua-comet-20s {
+  display: none !important;
+}
+
+:root[data-motion="off"] .animate-pavilion-glow {
+  animation: lantern-pavilion-glow-gentle 6s ease-in-out infinite !important;
+}
+
+:root[data-motion="off"] .animate-cloud-ribbon-90s,
+:root[data-motion="off"] .animate-cloud-ribbon-60s-reverse,
+:root[data-motion="off"] .animate-cloud-ribbon-75s-mobile,
+:root[data-motion="off"] .animate-cloud-ribbon-layer2 {
+  animation-duration: 180s !important;
+}
+
+:root[data-motion="off"] .sword-sheen::after {
+  display: none;
+}
+
+:root[data-motion="off"] .sword-sheen:hover {
+  transform: none;
+}
+
+:root[data-motion="off"] .jade-plaque-glow {
+  transition: none;
+}
+
+:root[data-motion="off"] .horizontal-scroll-unroll,
+:root[data-motion="off"] .reveal-section-box,
+:root[data-motion="off"] .ink-bloom-box,
+:root[data-motion="off"] .scroll-unroll-body {
+  transform: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+:root[data-motion="off"] .ink-bloom-active,
+:root[data-motion="off"] .animate-page-ink-sweep,
+:root[data-motion="off"] .animate-jade-beam,
+:root[data-motion="off"] .animate-talisman-gold,
+:root[data-motion="off"] .animate-formation-ignite {
+  animation: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) .animate-lantern,
+  :root:not([data-motion="on"]) .animate-wheel-slow,
+  :root:not([data-motion="on"]) .animate-wheel-mid,
+  :root:not([data-motion="on"]) .animate-wheel-reverse,
+  :root:not([data-motion="on"]) .animate-wheel-inner,
+  :root:not([data-motion="on"]) .animate-star-twinkle,
+  :root:not([data-motion="on"]) .animate-dipper-star,
+  :root:not([data-motion="on"]) .animate-qi-particle,
+  :root:not([data-motion="on"]) .animate-cloud-drift,
+  :root:not([data-motion="on"]) .animate-cloud-drift-slow,
+  :root:not([data-motion="on"]) .animate-bagua-120s,
+  :root:not([data-motion="on"]) .animate-bagua-inner-160s,
+  :root:not([data-motion="on"]) .animate-bagua-outer-70s,
+  :root:not([data-motion="on"]) .animate-bagua-mid-50s-reverse,
+  :root:not([data-motion="on"]) .animate-bagua-inner-90s,
+  :root:not([data-motion="on"]) .animate-bagua-comet-20s,
+  :root:not([data-motion="on"]) .animate-bagua-glint-12s,
+  :root:not([data-motion="on"]) .animate-mist-far,
+  :root:not([data-motion="on"]) .animate-mist-mid,
+  :root:not([data-motion="on"]) .animate-mist-near,
+  :root:not([data-motion="on"]) .animate-crane-glide,
+  :root:not([data-motion="on"]) .animate-moonbeams-slow,
+  :root:not([data-motion="on"]) .animate-incense-smoke,
+  :root:not([data-motion="on"]) .animate-moving-pulse,
+  :root:not([data-motion="on"]) .animate-hex-ink,
+  :root:not([data-motion="on"]) .animate-hao-drawer,
+  :root:not([data-motion="on"]) .animate-seal-stamp,
+  :root:not([data-motion="on"]) .animate-sound-pulse {
+    animation: none !important;
+  }
+
+  :root:not([data-motion="on"]) .animate-qi-particle,
+  :root:not([data-motion="on"]) .animate-bagua-comet-20s {
+    display: none !important;
+  }
+
+  :root:not([data-motion="on"]) .animate-pavilion-glow {
+    animation: lantern-pavilion-glow-gentle 6s ease-in-out infinite !important;
+  }
+
+  :root:not([data-motion="on"]) .animate-cloud-ribbon-90s,
+  :root:not([data-motion="on"]) .animate-cloud-ribbon-60s-reverse,
+  :root:not([data-motion="on"]) .animate-cloud-ribbon-75s-mobile,
+  :root:not([data-motion="on"]) .animate-cloud-ribbon-layer2 {
+    animation-duration: 180s !important;
+  }
+
+  :root:not([data-motion="on"]) .sword-sheen::after {
+    display: none;
+  }
+
+  :root:not([data-motion="on"]) .sword-sheen:hover {
+    transform: none;
+  }
+
+  :root:not([data-motion="on"]) .jade-plaque-glow {
+    transition: none;
+  }
+
+  :root:not([data-motion="on"]) .horizontal-scroll-unroll,
+  :root:not([data-motion="on"]) .reveal-section-box,
+  :root:not([data-motion="on"]) .ink-bloom-box,
+  :root:not([data-motion="on"]) .scroll-unroll-body {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  :root:not([data-motion="on"]) .ink-bloom-active,
+  :root:not([data-motion="on"]) .animate-page-ink-sweep,
+  :root:not([data-motion="on"]) .animate-jade-beam,
+  :root:not([data-motion="on"]) .animate-talisman-gold,
+  :root:not([data-motion="on"]) .animate-formation-ignite {
+    animation: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+/* Giữ tắt hẳn khi ra khỏi màn hình hoặc tab ẩn (kể cả trong chế độ chuyển động nhẹ 6s / 180s) */
+[data-page-hidden="true"] .animate-pavilion-glow,
+[data-page-hidden="true"] .animate-cloud-ribbon-90s,
+[data-page-hidden="true"] .animate-cloud-ribbon-60s-reverse,
+[data-page-hidden="true"] .animate-cloud-ribbon-75s-mobile,
+[data-page-hidden="true"] .animate-cloud-ribbon-layer2,
+[data-offscreen="true"] .animate-pavilion-glow,
+[data-offscreen="true"] .animate-cloud-ribbon-90s,
+[data-offscreen="true"] .animate-cloud-ribbon-60s-reverse,
+[data-offscreen="true"] .animate-cloud-ribbon-75s-mobile,
+[data-offscreen="true"] .animate-cloud-ribbon-layer2 {
   animation-play-state: paused !important;
 }
 
-/* Hiệu ứng hover CHỈ bật trên thiết bị có con trỏ tinh */
-@media (hover: hover) and (pointer: fine) {
-  .antique-hover-lift {
-    transition: transform 240ms ease, opacity 240ms ease, border-color 240ms ease;
-  }
-
-  .antique-hover-lift:hover {
-    transform: translateY(-2px);
-  }
-
-  .portal-pane-hover {
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
-  }
-
-  .portal-pane-hover:hover .portal-ornament-scale {
-    transform: scale(1.04);
-  }
-}
-
-.portal-ornament-scale {
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Focus rõ ràng cho điều hướng bàn phím */
+/* Focus rõ ràng màu linh quang ngọc bích (--jade) cho điều hướng bàn phím */
 :focus-visible {
-  outline: 2px solid var(--metal);
+  outline: 2px solid var(--jade);
   outline-offset: 3px;
-}
-
-/* Tôn trọng prefers-reduced-motion: tắt xoay/lắc, chỉ dùng fade đơn giản */
-@media (prefers-reduced-motion: reduce) {
-  .animate-lantern,
-  .animate-wheel-slow,
-  .animate-wheel-reverse,
-  .animate-star-twinkle {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .animate-reveal-once,
-  .natal-draw-circle {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    stroke-dashoffset: 0 !important;
-  }
-
-  .antique-hover-lift,
-  .portal-pane-hover,
-  .portal-ornament-scale,
-  .coin-3d-flip {
-    transition: opacity 180ms linear !important;
-    transform: none !important;
-  }
-
-  .antique-hover-lift:hover,
-  .portal-pane-hover:hover .portal-ornament-scale {
-    transform: none !important;
-  }
 }

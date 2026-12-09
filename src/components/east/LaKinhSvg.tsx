@@ -1,13 +1,24 @@
 'use client';
 
+const EIGHT_TRIGRAMS = ['☰', '☱', '☲', '☳', '☴', '☵', '☶', '☷'] as const;
+
+const DIA_CHI_12 = [
+  'TÝ',
+  'SỬU',
+  'DẦN',
+  'MÃO',
+  'THÌN',
+  'TỴ',
+  'NGỌ',
+  'MÙI',
+  'THÂN',
+  'DẬU',
+  'TUẤT',
+  'HỢI',
+] as const;
+
 const RING_24_SON =
   'TÝ · QUÝ · SỬU · CẤN · DẦN · GIÁP · MÃO · ẤT · THÌN · TỐN · TỴ · BÍNH · NGỌ · ĐINH · MÙI · KHÔN · THÂN · CANH · DẬU · TÂN · TUẤT · CÀN · HỢI · NHÂM · ';
-
-const RING_HAU_THIEN_BAT_QUAI =
-  'KHẢM · CẤN · CHẤN · TỐN · LY · KHÔN · ĐOÀI · CÀN · ';
-
-const RING_DEGREES =
-  '0° · 45° · 90° · 135° · 180° · 225° · 270° · 315° · ';
 
 /** 8 quái Hậu Thiên từ Bắc (0° = Khảm) theo chiều kim đồng hồ */
 const HAU_THIEN_TRIGRAM_BITS: ReadonlyArray<readonly [0 | 1, 0 | 1, 0 | 1]> = [
@@ -34,43 +45,57 @@ function circlePath(cx: number, cy: number, r: number): string {
 }
 
 /**
- * La Kinh nhiều vòng đồng tâm sinh 100% bằng code (vạch chia độ, 24 Sơn, 8 quái SVG, textPath).
+ * Trận bàn La Kinh cổ phong 3 vòng đồng tâm (45s / 65s ngược chiều / 95s):
+ * - Vòng ngoài (45s thuận): vạch chia độ, 8 quẻ Bát Quái (☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷) & 12 Địa Chi.
+ * - Vòng giữa (65s ngược): 24 Sơn & vạch Bát Quái Hậu Thiên.
+ * - Vòng trong (95s thuận): phù văn hình học SVG tự vẽ (bát giác, sao tám cánh & huy hiệu hình học).
+ * - Trung tâm Thiên Trì tĩnh định cực.
  */
 export function LaKinhSvg({ className = '' }: { className?: string }) {
   const ticks = Array.from({ length: 72 }, (_, idx) => {
     const angle = idx * 5;
-    const isMajor = idx % 3 === 0;
-    const outer = polar(210, 210, 198, angle);
-    const inner = polar(210, 210, isMajor ? 184 : 191, angle);
-    return { angle, isMajor, outer, inner };
+    const isMajor = idx % 9 === 0;
+    const isMid = idx % 3 === 0;
+    const outer = polar(220, 220, 212, angle);
+    const inner = polar(220, 220, isMajor ? 196 : isMid ? 202 : 206, angle);
+    return { angle, isMajor, isMid, outer, inner };
   });
 
-  const mountainDividers = Array.from({ length: 24 }, (_, idx) => {
-    const angle = idx * 15 - 7.5;
-    const outer = polar(210, 210, 182, angle);
-    const inner = polar(210, 210, 142, angle);
+  const chiDividers = Array.from({ length: 12 }, (_, idx) => {
+    const angle = idx * 30 - 15;
+    const outer = polar(220, 220, 174, angle);
+    const inner = polar(220, 220, 138, angle);
     return { angle, outer, inner };
   });
 
-  return (
-    <svg
-      viewBox="0 0 420 420"
-      fill="none"
-      role="img"
-      aria-label="La Kinh Đông Phương nhiều vòng đồng tâm"
-      className={className}
-    >
-      <defs>
-        <path id="lakinh-full-deg" d={circlePath(210, 210, 170)} />
-        <path id="lakinh-full-son" d={circlePath(210, 210, 150)} />
-        <path id="lakinh-full-quai" d={circlePath(210, 210, 114)} />
-      </defs>
+  // Đỉnh bát giác cho phù văn hình học vòng trong (95s)
+  const octagonPoints = Array.from({ length: 8 }, (_, i) => {
+    const p = polar(220, 220, 74, i * 45 + 22.5);
+    return `${p.x},${p.y}`;
+  }).join(' ');
 
-      {/* Vòng ngoài & 24 Sơn xoay thuận rất chậm */}
-      <g className="animate-wheel-slow" style={{ transformOrigin: '210px 210px' }}>
-        <circle cx="210" cy="210" r="200" stroke="#b08d3c" strokeWidth="1.6" strokeOpacity="0.7" />
-        <circle cx="210" cy="210" r="182" stroke="#b08d3c" strokeWidth="1.1" strokeOpacity="0.45" />
-        <circle cx="210" cy="210" r="142" stroke="#b08d3c" strokeWidth="1.1" strokeOpacity="0.45" />
+  const innerStarPoints = Array.from({ length: 8 }, (_, i) => {
+    const p = polar(220, 220, 62, i * 45);
+    return `${p.x},${p.y}`;
+  }).join(' ');
+
+  return (
+    <div
+      role="img"
+      aria-label="Trận bàn La Kinh ba vòng đồng tâm khắc Bát Quái, 12 Địa Chi và phù văn hình học"
+      className={`relative select-none ${className}`}
+    >
+      {/* Vòng 1 (Ngoài cùng): xoay thuận 45s — khắc 8 quẻ Bát Quái & 12 Địa Chi */}
+      <svg
+        viewBox="0 0 440 440"
+        fill="none"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full animate-wheel-slow"
+      >
+        <circle cx="220" cy="220" r="214" stroke="#6fd3c1" strokeWidth="1.8" strokeOpacity="0.88" />
+        <circle cx="220" cy="220" r="196" stroke="#2e7d73" strokeWidth="1.1" strokeOpacity="0.68" />
+        <circle cx="220" cy="220" r="174" stroke="#6fd3c1" strokeWidth="1.5" strokeOpacity="0.8" />
+        <circle cx="220" cy="220" r="138" stroke="#2e7d73" strokeWidth="1.35" strokeOpacity="0.74" />
 
         {ticks.map((t) => (
           <line
@@ -79,74 +104,107 @@ export function LaKinhSvg({ className = '' }: { className?: string }) {
             y1={t.inner.y}
             x2={t.outer.x}
             y2={t.outer.y}
-            stroke="#b08d3c"
-            strokeOpacity={t.isMajor ? 0.8 : 0.35}
-            strokeWidth={t.isMajor ? 1.3 : 0.75}
+            stroke="#6fd3c1"
+            strokeOpacity={t.isMajor ? 0.92 : t.isMid ? 0.65 : 0.42}
+            strokeWidth={t.isMajor ? 1.6 : 0.9}
           />
         ))}
 
-        {mountainDividers.map((d) => (
+        {/* 8 quẻ Bát Quái (☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷) trên vành ngoài */}
+        {EIGHT_TRIGRAMS.map((glyph, idx) => {
+          const angle = idx * 45;
+          return (
+            <g
+              key={glyph}
+              transform={`translate(220 220) rotate(${angle}) translate(0 -185)`}
+            >
+              <text
+                x="0"
+                y="0"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="#6fd3c1"
+                fontSize="14.5"
+                fontWeight="600"
+              >
+                {glyph}
+              </text>
+            </g>
+          );
+        })}
+
+        {chiDividers.map((d) => (
           <line
             key={d.angle}
             x1={d.inner.x}
             y1={d.inner.y}
             x2={d.outer.x}
             y2={d.outer.y}
-            stroke="#b08d3c"
-            strokeOpacity="0.28"
-            strokeWidth="0.8"
+            stroke="#2e7d73"
+            strokeOpacity="0.58"
+            strokeWidth="1.1"
           />
         ))}
 
-        <text
-          fill="#bfb093"
-          fontSize="9"
-          letterSpacing="5.6"
-          className="font-ritual"
-        >
-          <textPath href="#lakinh-full-deg" startOffset="1%">
-            {RING_DEGREES}
-          </textPath>
-        </text>
+        {DIA_CHI_12.map((chi, idx) => {
+          const angle = idx * 30;
+          return (
+            <g
+              key={chi}
+              transform={`translate(220 220) rotate(${angle}) translate(0 -155)`}
+            >
+              <text
+                x="0"
+                y="0"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="#e8eef2"
+                fontSize="12.5"
+                fontWeight="700"
+                letterSpacing="1.1"
+                className="font-body"
+              >
+                {chi}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Vòng 2 (Giữa): xoay ngược chiều 65s — 24 Sơn & vạch Bát Quái Hậu Thiên */}
+      <svg
+        viewBox="0 0 440 440"
+        fill="none"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full animate-wheel-mid"
+      >
+        <defs>
+          <path id="tinhban-son-path" d={circlePath(220, 220, 124)} />
+        </defs>
+
+        <circle cx="220" cy="220" r="116" stroke="#2e7d73" strokeWidth="1.25" strokeOpacity="0.68" />
+        <circle cx="220" cy="220" r="84" stroke="#6fd3c1" strokeWidth="1.1" strokeOpacity="0.55" />
 
         <text
-          fill="#e8dcc0"
-          fontSize="11"
-          letterSpacing="2.35"
-          className="font-heading font-semibold"
+          fill="#6fd3c1"
+          fontSize="8.8"
+          letterSpacing="1.5"
+          className="font-body font-semibold"
         >
-          <textPath href="#lakinh-full-son" startOffset="0.5%">
+          <textPath href="#tinhban-son-path" startOffset="0.5%">
             {RING_24_SON}
           </textPath>
         </text>
-      </g>
 
-      {/* Vòng Bát Quái Hậu Thiên xoay ngược rất chậm */}
-      <g className="animate-wheel-reverse" style={{ transformOrigin: '210px 210px' }}>
-        <circle cx="210" cy="210" r="104" stroke="#b08d3c" strokeWidth="1" strokeOpacity="0.48" />
-        <circle cx="210" cy="210" r="70" stroke="#b08d3c" strokeWidth="1" strokeOpacity="0.48" />
-
-        <text
-          fill="#b08d3c"
-          fontSize="11.5"
-          letterSpacing="6.2"
-          className="font-heading font-semibold"
-        >
-          <textPath href="#lakinh-full-quai" startOffset="2%">
-            {RING_HAU_THIEN_BAT_QUAI}
-          </textPath>
-        </text>
-
-        {/* Vẽ 8 quái bằng các vạch liền/đứt SVG (tuyệt đối không dùng ký tự Unicode) */}
         {HAU_THIEN_TRIGRAM_BITS.map((bits, idx) => {
           const angle = idx * 45;
           return (
             <g
               key={angle}
-              transform={`translate(210 210) rotate(${angle}) translate(0 -87)`}
+              transform={`translate(220 220) rotate(${angle}) translate(0 -100)`}
             >
               {bits.map((bit, bIdx) => {
-                const y = (1 - bIdx) * 5.5;
+                const y = (1 - bIdx) * 5;
                 return bit === 1 ? (
                   <line
                     key={bIdx}
@@ -154,7 +212,8 @@ export function LaKinhSvg({ className = '' }: { className?: string }) {
                     y1={y}
                     x2="9"
                     y2={y}
-                    stroke="#e8dcc0"
+                    stroke="#6fd3c1"
+                    strokeOpacity="0.88"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                   />
@@ -165,7 +224,8 @@ export function LaKinhSvg({ className = '' }: { className?: string }) {
                       y1={y}
                       x2="-2"
                       y2={y}
-                      stroke="#e8dcc0"
+                      stroke="#6fd3c1"
+                      strokeOpacity="0.88"
                       strokeWidth="1.8"
                       strokeLinecap="round"
                     />
@@ -174,7 +234,8 @@ export function LaKinhSvg({ className = '' }: { className?: string }) {
                       y1={y}
                       x2="9"
                       y2={y}
-                      stroke="#e8dcc0"
+                      stroke="#6fd3c1"
+                      strokeOpacity="0.88"
                       strokeWidth="1.8"
                       strokeLinecap="round"
                     />
@@ -184,22 +245,71 @@ export function LaKinhSvg({ className = '' }: { className?: string }) {
             </g>
           );
         })}
-      </g>
+      </svg>
 
-      {/* Thiên Trì trung tâm: Trời tròn Đất vuông & Kim chỉ Nam Chu Sa */}
-      <circle cx="210" cy="210" r="52" fill="#14110f" stroke="#b3261e" strokeWidth="1.5" />
-      <rect
-        x="184"
-        y="184"
-        width="52"
-        height="52"
-        stroke="#b08d3c"
-        strokeOpacity="0.65"
-        strokeWidth="1.1"
-      />
-      <line x1="210" y1="166" x2="210" y2="254" stroke="#b3261e" strokeWidth="1.8" />
-      <polygon points="210,162 205,174 215,174" fill="#b3261e" />
-      <circle cx="210" cy="210" r="5" fill="#b08d3c" />
-    </svg>
+      {/* Vòng 3 (Trong cùng): xoay thuận rất chậm 95s — phù văn hình học tự vẽ bằng SVG */}
+      <svg
+        viewBox="0 0 440 440"
+        fill="none"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full animate-wheel-inner"
+      >
+        <polygon
+          points={octagonPoints}
+          stroke="#6fd3c1"
+          strokeOpacity="0.72"
+          strokeWidth="1.15"
+        />
+        <polygon
+          points={innerStarPoints}
+          stroke="#6fd3c1"
+          strokeOpacity="0.55"
+          strokeWidth="0.95"
+          strokeDasharray="4 3"
+        />
+
+        {/* 8 phù văn hình học (hồi văn & ấn ký tối giản) xoay đều quanh vòng trong */}
+        {Array.from({ length: 8 }, (_, idx) => {
+          const angle = idx * 45;
+          return (
+            <g
+              key={angle}
+              transform={`translate(220 220) rotate(${angle}) translate(0 -66)`}
+            >
+              <path
+                d="M-5 -4H5V4H-3V0H3"
+                stroke="#6fd3c1"
+                strokeOpacity="0.85"
+                strokeWidth="1.15"
+                strokeLinecap="square"
+              />
+              <circle cx="0" cy="-9" r="1.4" fill="#6fd3c1" fillOpacity="0.8" />
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Thiên Trì trung tâm tĩnh (Trời tròn Đất vuông & Kim chỉ Nam Chu Sa) */}
+      <svg
+        viewBox="0 0 440 440"
+        fill="none"
+        aria-hidden="true"
+        className="relative w-full h-full"
+      >
+        <circle cx="220" cy="220" r="46" fill="#0a0f1a" stroke="#c0392b" strokeWidth="1.7" />
+        <rect
+          x="197"
+          y="197"
+          width="46"
+          height="46"
+          stroke="#2e7d73"
+          strokeOpacity="0.78"
+          strokeWidth="1.1"
+        />
+        <line x1="220" y1="179" x2="220" y2="261" stroke="#c0392b" strokeWidth="1.8" />
+        <polygon points="220,174 215.5,184 224.5,184" fill="#c0392b" />
+        <circle cx="220" cy="220" r="4.5" fill="#6fd3c1" />
+      </svg>
+    </div>
   );
 }

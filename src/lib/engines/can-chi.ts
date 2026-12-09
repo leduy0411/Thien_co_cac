@@ -65,8 +65,84 @@ export const CHI_ELEMENTS: readonly NguHanh[] = [
   'thuy', // Hợi
 ];
 
+/**
+ * Bảng chuẩn 30 cặp (60 Hoa Giáp) Lục Thập Hoa Giáp Nạp Âm cổ điển
+ * sắp xếp theo đúng thứ tự chỉ số cặp 0..29 (pairIndex = floor(sexagenaryIndex / 2)).
+ */
+export const LUC_THAP_HOA_GIAP_NAP_AM: ReadonlyArray<{
+  name: string;
+  element: NguHanh;
+}> = [
+  { name: 'Hải Trung Kim', element: 'kim' },     // 0: Giáp Tý / Ất Sửu
+  { name: 'Lư Trung Hỏa', element: 'hoa' },      // 1: Bính Dần / Đinh Mão
+  { name: 'Đại Lâm Mộc', element: 'moc' },       // 2: Mậu Thìn / Kỷ Tỵ
+  { name: 'Lộ Bàng Thổ', element: 'tho' },       // 3: Canh Ngọ / Tân Mùi
+  { name: 'Kiếm Phong Kim', element: 'kim' },    // 4: Nhâm Thân / Quý Dậu
+  { name: 'Sơn Đầu Hỏa', element: 'hoa' },       // 5: Giáp Tuất / Ất Hợi
+  { name: 'Giản Hạ Thủy', element: 'thuy' },     // 6: Bính Tý / Đinh Sửu
+  { name: 'Thành Đầu Thổ', element: 'tho' },     // 7: Mậu Dần / Kỷ Mão
+  { name: 'Bạch Lạp Kim', element: 'kim' },      // 8: Canh Thìn / Tân Tỵ
+  { name: 'Dương Liễu Mộc', element: 'moc' },    // 9: Nhâm Ngọ / Quý Mùi
+  { name: 'Tuyền Trung Thủy', element: 'thuy' }, // 10: Giáp Thân / Ất Dậu
+  { name: 'Ốc Thượng Thổ', element: 'tho' },     // 11: Bính Tuất / Đinh Hợi
+  { name: 'Tích Lịch Hỏa', element: 'hoa' },     // 12: Mậu Tý / Kỷ Sửu
+  { name: 'Tùng Bách Mộc', element: 'moc' },     // 13: Canh Dần / Tân Mão
+  { name: 'Trường Lưu Thủy', element: 'thuy' },  // 14: Nhâm Thìn / Quý Tỵ
+  { name: 'Sa Trung Kim', element: 'kim' },      // 15: Giáp Ngọ / Ất Mùi
+  { name: 'Sơn Hạ Hỏa', element: 'hoa' },        // 16: Bính Thân / Đinh Dậu
+  { name: 'Bình Địa Mộc', element: 'moc' },      // 17: Mậu Tuất / Kỷ Hợi
+  { name: 'Bích Thượng Thổ', element: 'tho' },   // 18: Canh Tý / Tân Sửu
+  { name: 'Kim Bạch Kim', element: 'kim' },      // 19: Nhâm Dần / Quý Mão
+  { name: 'Phú Đăng Hỏa', element: 'hoa' },      // 20: Giáp Thìn / Ất Tỵ
+  { name: 'Thiên Hà Thủy', element: 'thuy' },    // 21: Bính Ngọ / Đinh Mùi
+  { name: 'Đại Trạch Thổ', element: 'tho' },     // 22: Mậu Thân / Kỷ Dậu
+  { name: 'Thoa Xuyến Kim', element: 'kim' },    // 23: Canh Tuất / Tân Hợi
+  { name: 'Tang Đố Mộc', element: 'moc' },       // 24: Nhâm Tý / Quý Sửu
+  { name: 'Đại Khê Thủy', element: 'thuy' },     // 25: Giáp Dần / Ất Mão
+  { name: 'Sa Trung Thổ', element: 'tho' },      // 26: Bính Thìn / Đinh Tỵ
+  { name: 'Thiên Thượng Hỏa', element: 'hoa' },  // 27: Mậu Ngọ / Kỷ Mùi
+  { name: 'Thạch Lựu Mộc', element: 'moc' },     // 28: Canh Thân / Tân Dậu
+  { name: 'Đại Hải Thủy', element: 'thuy' },     // 29: Nhâm Tuất / Quý Hợi
+];
+
 function posMod(value: number, divisor: number): number {
   return ((value % divisor) + divisor) % divisor;
+}
+
+/**
+ * Tính chỉ số Lục Thập Hoa Giáp [0..59] (0 = Giáp Tý, 1 = Ất Sửu, ..., 59 = Quý Hợi)
+ * từ cặp (canIndex 0..9, chiIndex 0..11) cùng tính Âm/Dương.
+ */
+export function sexagenaryIndexFromCanChi(
+  canIndex: number,
+  chiIndex: number
+): number {
+  const c = posMod(canIndex, 10);
+  const b = posMod(chiIndex, 12);
+  if (c % 2 !== b % 2) {
+    throw new RangeError(
+      `Tổ hợp Can Chi không hợp lệ trong Lục Thập Hoa Giáp: ${THIEN_CAN[c]} ${DIA_CHI[b]}`
+    );
+  }
+  return posMod(6 * c - 5 * b, 60);
+}
+
+/**
+ * Tra cứu Ngũ Hành Nạp Âm chuẩn từ (canIndex, chiIndex) trong 60 Hoa Giáp.
+ */
+export function getNapAmFromCanChi(
+  canIndex: number,
+  chiIndex: number
+): { name: string; element: NguHanh; sexagenaryIndex: number; pairIndex: number } {
+  const sexagenaryIndex = sexagenaryIndexFromCanChi(canIndex, chiIndex);
+  const pairIndex = Math.floor(sexagenaryIndex / 2);
+  const entry = LUC_THAP_HOA_GIAP_NAP_AM[pairIndex];
+  return {
+    name: entry.name,
+    element: entry.element,
+    sexagenaryIndex,
+    pairIndex,
+  };
 }
 
 export function buildCanChiPillar(canIndex: number, chiIndex: number): CanChiPillar {

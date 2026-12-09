@@ -1,11 +1,33 @@
 import type { NguHanh, Polarity } from '@/lib/engines/types';
 import type { TrigramId } from '@/lib/engines/bat-quai-engine';
+import type {
+  ClassicalHexagramEntry,
+  HexagramAspects,
+} from '@/lib/engines/chu-hy-rule';
 import zodiacRaw from '@/data/east/zodiac-12.json';
 import hexagramsRaw from '@/data/east/hexagrams-64.json';
 import compatibilityRaw from '@/data/east/compatibility-east.json';
 import starsRaw from '@/data/east/stars-14.json';
+import ichingBatch1 from '@/data/east/iching/hexagrams-01-08.json';
+import ichingBatch2 from '@/data/east/iching/hexagrams-09-16.json';
+import ichingBatch3 from '@/data/east/iching/hexagrams-17-24.json';
+import ichingBatch4 from '@/data/east/iching/hexagrams-25-32.json';
+import ichingBatch5 from '@/data/east/iching/hexagrams-33-40.json';
+import ichingBatch6 from '@/data/east/iching/hexagrams-41-48.json';
+import ichingBatch7 from '@/data/east/iching/hexagrams-49-56.json';
+import ichingBatch8 from '@/data/east/iching/hexagrams-57-64.json';
 
 export type ContentStatus = 'draft' | 'published';
+
+export interface ZodiacNapAmItem {
+  canIndex: number;
+  canChi: string;
+  napAmName: string;
+  element: NguHanh;
+  years: number[];
+  trait: string;
+  advice: string;
+}
 
 export interface ZodiacEntry {
   chiIndex: number;
@@ -21,10 +43,15 @@ export interface ZodiacEntry {
   tamHopSlugs: string[];
   lucHopSlug: string;
   tuongXungSlug: string;
+  tuHanhXungSlugs: string[];
+  lucHaiSlug: string;
   overview: string;
   temperament: string;
   careerAndCraft: string;
+  loveAndFamily: string;
+  healthAndWellness: string;
   harmonyAdvice: string;
+  fiveNapAm: ZodiacNapAmItem[];
   contentStatus: ContentStatus;
 }
 
@@ -36,6 +63,7 @@ export interface ZodiacCardSlice {
   animalName: string;
   element: NguHanh;
   hoursRange: string;
+  direction?: string;
 }
 
 export interface HexagramEntry {
@@ -43,6 +71,7 @@ export interface HexagramEntry {
   slug: string;
   shortName: string;
   fullName: string;
+  tenHan: string;
   upperTrigram: TrigramId;
   upperTrigramLabel: string;
   lowerTrigram: TrigramId;
@@ -52,21 +81,30 @@ export interface HexagramEntry {
   nuclearNumber: number;
   theme: string;
   summary: string;
+  giaiNghiaDoiThuong: string;
+  nenLam: string[];
+  khongNenLam: string[];
+  khiaCanh: HexagramAspects;
   counsel: string;
   caution: string;
   contentStatus: ContentStatus;
 }
 
-/** Lát cắt gọn cho trang công cụ Gieo Quẻ phía client */
+/** Lát cắt gọn cho trang công cụ Gieo Quẻ phía client (đủ lời khuyên đời thường, nên/kiêng & 4 khía cạnh) */
 export interface HexagramToolSlice {
   number: number;
   slug: string;
   shortName: string;
   fullName: string;
+  tenHan: string;
   upperTrigramLabel: string;
   lowerTrigramLabel: string;
   theme: string;
   summary: string;
+  giaiNghiaDoiThuong: string;
+  nenLam: string[];
+  khongNenLam: string[];
+  khiaCanh: HexagramAspects;
 }
 
 export interface EastCompatibilityEntry {
@@ -107,6 +145,21 @@ const COMPATIBILITY_LIST =
   compatibilityRaw as unknown as readonly EastCompatibilityEntry[];
 const STARS_14_LIST = starsRaw as unknown as readonly Star14Entry[];
 
+const CLASSICAL_HEXAGRAM_LIST: readonly ClassicalHexagramEntry[] = [
+  ...(ichingBatch1 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch2 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch3 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch4 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch5 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch6 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch7 as unknown as ClassicalHexagramEntry[]),
+  ...(ichingBatch8 as unknown as ClassicalHexagramEntry[]),
+].sort((a, b) => a.so - b.so);
+
+const CLASSICAL_HEXAGRAM_MAP = new Map<number, ClassicalHexagramEntry>(
+  CLASSICAL_HEXAGRAM_LIST.map((item) => [item.so, item])
+);
+
 export function filterPublishedParams<
   T extends { contentStatus: ContentStatus },
   R,
@@ -128,6 +181,7 @@ export function getZodiacCardSlices(): ZodiacCardSlice[] {
     animalName: z.animalName,
     element: z.element,
     hoursRange: z.hoursRange,
+    direction: z.direction,
   }));
 }
 
@@ -147,6 +201,16 @@ export function getAllHexagrams(): readonly HexagramEntry[] {
   return HEXAGRAM_LIST;
 }
 
+export function getAllClassicalHexagrams(): readonly ClassicalHexagramEntry[] {
+  return CLASSICAL_HEXAGRAM_LIST;
+}
+
+export function getClassicalHexagramByNumber(
+  number: number
+): ClassicalHexagramEntry | undefined {
+  return CLASSICAL_HEXAGRAM_MAP.get(number);
+}
+
 export function getHexagramToolSlices(): Record<number, HexagramToolSlice> {
   const record: Record<number, HexagramToolSlice> = {};
   for (const h of HEXAGRAM_LIST) {
@@ -155,10 +219,15 @@ export function getHexagramToolSlices(): Record<number, HexagramToolSlice> {
       slug: h.slug,
       shortName: h.shortName,
       fullName: h.fullName,
+      tenHan: h.tenHan,
       upperTrigramLabel: h.upperTrigramLabel,
       lowerTrigramLabel: h.lowerTrigramLabel,
       theme: h.theme,
       summary: h.summary,
+      giaiNghiaDoiThuong: h.giaiNghiaDoiThuong,
+      nenLam: h.nenLam,
+      khongNenLam: h.khongNenLam,
+      khiaCanh: h.khiaCanh,
     };
   }
   return record;

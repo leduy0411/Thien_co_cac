@@ -75,7 +75,6 @@ export function computeBatTuChart(input: BirthInput): BatTuChart {
     date: solarDate,
     time: input.time,
     tzOffsetMinutes: input.tzOffsetMinutes,
-    place: input.place,
   });
 
   const warnings: ChartWarning[] = [];

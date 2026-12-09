@@ -33,8 +33,8 @@ export default function ContactPage() {
             <span className="text-surface-text font-medium">lienhe@thiencocac.example.com</span>
           </p>
           <p className="text-text-muted text-sm">
-            · Khi báo cáo sai lệch lá số hoặc bản đồ sao, vui lòng đính kèm đường dẫn tham số công cụ (hoặc ảnh chụp
-            cấu hình múi giờ / chế độ Giờ Tý / hệ Nhà) để đội ngũ kỹ thuật kiểm chứng nhanh chóng.
+            · Khi báo cáo sai lệch lá số, vui lòng đính kèm đường dẫn tham số công cụ (hoặc ảnh chụp
+            cấu hình múi giờ / chế độ Giờ Tý) để đội ngũ kỹ thuật kiểm chứng nhanh chóng.
           </p>
         </div>
       </div>

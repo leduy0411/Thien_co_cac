@@ -6,10 +6,6 @@ import {
   getPublishedStarParams,
   getPublishedZodiacParams,
 } from '@/lib/east-data';
-import {
-  getPublishedSignParams,
-  getPublishedWestPairParams,
-} from '@/lib/west-data';
 
 const STATIC_AND_TOOL_ROUTES: ReadonlyArray<{
   path: string;
@@ -22,10 +18,8 @@ const STATIC_AND_TOOL_ROUTES: ReadonlyArray<{
   { path: '/phuong-dong/bat-tu', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/phuong-dong/gieo-que', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/phuong-dong/lich-van-nien', priority: 0.9, changeFrequency: 'daily' },
-  { path: '/phuong-tay', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/phuong-tay/ban-do-sao', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/phuong-tay/hop-doi', priority: 0.85, changeFrequency: 'weekly' },
-  { path: '/phuong-tay/lich-thien-van', priority: 0.85, changeFrequency: 'daily' },
+  { path: '/phuong-dong/con-giap', priority: 0.85, changeFrequency: 'monthly' },
+  { path: '/phuong-dong/sao', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/gioi-thieu', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/chinh-sach-rieng-tu', priority: 0.3, changeFrequency: 'monthly' },
   { path: '/dieu-khoan', priority: 0.3, changeFrequency: 'monthly' },
@@ -73,24 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const { pair } of getPublishedEastPairParams()) {
     entries.push({
       url: `${baseUrl}/phuong-dong/hop-tuoi/${pair}`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.65,
-    });
-  }
-
-  for (const { slug } of getPublishedSignParams()) {
-    entries.push({
-      url: `${baseUrl}/phuong-tay/cung/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.75,
-    });
-  }
-
-  for (const { pair } of getPublishedWestPairParams()) {
-    entries.push({
-      url: `${baseUrl}/phuong-tay/hop-cung/${pair}`,
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.65,

@@ -7,6 +7,7 @@ import type {
   TuViChart,
   TuViOptions,
   TuViPalace,
+  TuViPatternMatch,
   TuViStarPlacement,
 } from '@/lib/engines/types';
 import {
@@ -15,6 +16,7 @@ import {
 } from '@/lib/engines/time';
 import {
   DIA_CHI,
+  getNapAmFromCanChi,
   hourBranchIndex,
   hourPillar,
   resolveDayAndHourPillars,
@@ -40,39 +42,6 @@ const PALACE_NAMES_ORDER: ReadonlyArray<{ id: string; name: string }> = [
   { id: 'phu-the', name: 'Phu Thê' },
   { id: 'huynh-de', name: 'Huynh Đệ' },
 ];
-
-const NAP_AM_NAMES: Record<string, string> = {
-  '0-0': 'Hải Trung Kim',
-  '0-2': 'Lư Trung Hỏa',
-  '0-4': 'Đại Lâm Mộc',
-  '0-6': 'Lộ Bàng Thổ',
-  '0-8': 'Kiếm Phong Kim',
-  '0-10': 'Sơn Đầu Hỏa',
-  '1-0': 'Giản Hạ Thủy',
-  '1-2': 'Thành Đầu Thổ',
-  '1-4': 'Bạch Lạp Kim',
-  '1-6': 'Dương Liễu Mộc',
-  '1-8': 'Tuyền Trung Thủy',
-  '1-10': 'Ốc Thượng Thổ',
-  '2-0': 'Tích Lịch Hỏa',
-  '2-2': 'Tùng Bách Mộc',
-  '2-4': 'Trường Lưu Thủy',
-  '2-6': 'Sa Trung Kim',
-  '2-8': 'Sơn Hạ Hỏa',
-  '2-10': 'Bình Địa Mộc',
-  '3-0': 'Bích Thượng Thổ',
-  '3-2': 'Kim Bạch Kim',
-  '3-4': 'Phú Đăng Hỏa',
-  '3-6': 'Thiên Hà Thủy',
-  '3-8': 'Đại Trạch Thổ',
-  '3-10': 'Thoa Xuyến Kim',
-  '4-0': 'Tang Đố Mộc',
-  '4-2': 'Đại Khê Thủy',
-  '4-4': 'Sa Trung Thổ',
-  '4-6': 'Thiên Thượng Hỏa',
-  '4-8': 'Thạch Lựu Mộc',
-  '4-10': 'Đại Hải Thủy',
-};
 
 /**
  * Bảng Tứ Hóa mặc định theo truyền thống Tử Vi Việt Nam (có thể ghi đè qua TuViOptions.tuHoaTable).
@@ -176,30 +145,25 @@ const MAJOR_STAR_META: Record<
 };
 
 export function getNapAmName(canIndex: number, chiIndex: number): string {
-  const canPair = Math.floor(posMod(canIndex, 10) / 2);
-  const chiStart = Math.floor(posMod(chiIndex, 12) / 2) * 2;
-  return NAP_AM_NAMES[`${canPair}-${chiStart}`] ?? 'Bản Mệnh';
+  return getNapAmFromCanChi(canIndex, chiIndex).name;
 }
 
 export function computeCucFromMenhCanChi(
   menhCanIndex: number,
   menhChiIndex: number
 ): { cucNumber: 2 | 3 | 4 | 5 | 6; cucName: string } {
-  const canVal = Math.floor(posMod(menhCanIndex, 10) / 2) + 1; // 1..5
-  const chiVal = Math.floor((posMod(menhChiIndex, 12) % 6) / 2); // 0..2
-  const code = ((canVal + chiVal - 1) % 5) + 1;
-
-  switch (code) {
-    case 1:
-      return { cucNumber: 4, cucName: 'Kim Tứ Cục' };
-    case 2:
+  const { element } = getNapAmFromCanChi(menhCanIndex, menhChiIndex);
+  switch (element) {
+    case 'thuy':
       return { cucNumber: 2, cucName: 'Thủy Nhị Cục' };
-    case 3:
-      return { cucNumber: 6, cucName: 'Hỏa Lục Cục' };
-    case 4:
-      return { cucNumber: 5, cucName: 'Thổ Ngũ Cục' };
-    default:
+    case 'moc':
       return { cucNumber: 3, cucName: 'Mộc Tam Cục' };
+    case 'kim':
+      return { cucNumber: 4, cucName: 'Kim Tứ Cục' };
+    case 'tho':
+      return { cucNumber: 5, cucName: 'Thổ Ngũ Cục' };
+    case 'hoa':
+      return { cucNumber: 6, cucName: 'Hỏa Lục Cục' };
   }
 }
 
@@ -296,7 +260,6 @@ export function computeTuViChart(
     date: solarDate,
     time: input.time,
     tzOffsetMinutes: input.tzOffsetMinutes,
-    place: input.place,
   });
 
   const warnings: ChartWarning[] = [...timeResolved.warnings];
@@ -531,12 +494,19 @@ export function computeTuViChart(
     });
   }
 
+  // Bản Mệnh LUÔN lấy Nạp Âm của Can Chi năm sinh Âm lịch (lunarDay.yearPillar),
+  // tách biệt hoàn toàn với Can Chi cung Mệnh (chỉ dùng để định Cục).
+  const menhElementName = getNapAmName(
+    lunarDay.yearPillar.canIndex,
+    lunarDay.yearPillar.chiIndex
+  );
+
   return {
     solarDate,
     lunarDay,
     gender,
     hourPillar: resolvedHourPillar,
-    menhElementName: getNapAmName(yearCanIdx, yearChiIdx),
+    menhElementName,
     cucName,
     cucNumber,
     menhChiIndex,
@@ -547,4 +517,155 @@ export function computeTuViChart(
     warnings,
     notes,
   };
+}
+
+/**
+ * Trả về bảng độ sáng (M, V, Đ, B, H) qua 12 Địa Chi (0=Tý .. 11=Hợi) của một Chính Tinh.
+ */
+export function getMajorStarBrightnessByChi(
+  starId: string
+): readonly BrightnessCode[] | null {
+  return MAJOR_STAR_META[starId]?.brightnessByChi ?? null;
+}
+
+/**
+ * Nhận diện các Cách Cục cơ bản trong Tam Phương Tứ Chính của Cung Mệnh
+ * (Mệnh, Tài Bạch, Quan Lộc và Xung Chiếu Thiên Di).
+ */
+export function detectTuViPatterns(chart: TuViChart): TuViPatternMatch[] {
+  const menhIdx = chart.menhChiIndex;
+  const tamHopIndices = [menhIdx, posMod(menhIdx + 4, 12), posMod(menhIdx + 8, 12)];
+  const diIdx = posMod(menhIdx + 6, 12);
+  const tuChinhIndices = [...tamHopIndices, diIdx];
+
+  const starToPalaceLabel = new Map<string, string>();
+  const tamHopStars = new Set<string>();
+  const menhStars = new Set<string>();
+  const diStars = new Set<string>();
+
+  for (const idx of tuChinhIndices) {
+    const palace = chart.palaces[idx];
+    for (const s of palace.majorStars) {
+      starToPalaceLabel.set(s.id, `${palace.palaceName} (${palace.chiName})`);
+      if (idx === menhIdx) {
+        menhStars.add(s.id);
+      }
+      if (idx === diIdx) {
+        diStars.add(s.id);
+      }
+      if (tamHopIndices.includes(idx)) {
+        tamHopStars.add(s.id);
+      }
+    }
+  }
+
+  const collectPalaces = (ids: readonly string[]): string[] => {
+    const seen = new Set<string>();
+    for (const id of ids) {
+      const label = starToPalaceLabel.get(id);
+      if (label) {
+        seen.add(label);
+      }
+    }
+    return Array.from(seen);
+  };
+
+  const hasAllInTamHop = (ids: readonly string[]) =>
+    ids.every((id) => tamHopStars.has(id));
+  const hasCountInTamHop = (ids: readonly string[], min: number) =>
+    ids.filter((id) => tamHopStars.has(id)).length >= min;
+  const hasCountInTuChinh = (ids: readonly string[], min: number) =>
+    ids.filter((id) => starToPalaceLabel.has(id)).length >= min;
+
+  const isVoChinhDieu = chart.palaces[menhIdx].majorStars.length === 0;
+
+  const patterns: TuViPatternMatch[] = [
+    {
+      id: 'tu-phu-vu-tuong',
+      name: 'Tử Phủ Vũ Tướng',
+      matched: hasCountInTamHop(
+        ['tu-vi', 'thien-phu', 'vu-khuc', 'thien-tuong'],
+        3
+      ),
+      summary:
+        'Tam hợp Mệnh – Tài – Quan hội quy bộ đế tinh và tài ấn (Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng), chủ khí độ điều hành và kỷ cương.',
+      matchedPalaces: collectPalaces([
+        'tu-vi',
+        'thien-phu',
+        'vu-khuc',
+        'thien-tuong',
+      ]),
+    },
+    {
+      id: 'sat-pha-lang',
+      name: 'Sát Phá Liêm Tham (Sát Phá Lang)',
+      matched: hasAllInTamHop(['that-sat', 'pha-quan', 'tham-lang']),
+      summary:
+        'Tam hợp hội đủ bộ trúc la Thất Sát – Phá Quân – Tham Lang (thường kèm Liêm Trinh), chủ khai phá, biến chuyển mạnh và hành động quyết liệt.',
+      matchedPalaces: collectPalaces([
+        'that-sat',
+        'pha-quan',
+        'tham-lang',
+        'liem-trinh',
+      ]),
+    },
+    {
+      id: 'co-nguyet-dong-luong',
+      name: 'Cơ Nguyệt Đồng Lương',
+      matched: hasCountInTamHop(
+        ['thien-co', 'thai-am', 'thien-dong', 'thien-luong'],
+        3
+      ),
+      summary:
+        'Tam hợp hội bộ mưu lược – văn đoàn (Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương), hợp công việc tham mưu, học thuật, quy trình và phúc ấm.',
+      matchedPalaces: collectPalaces([
+        'thien-co',
+        'thai-am',
+        'thien-dong',
+        'thien-luong',
+      ]),
+    },
+    {
+      id: 'cu-nhat',
+      name: 'Cự Nhật Đồng Lâm / Hội Chiếu',
+      matched:
+        hasAllInTamHop(['cu-mon', 'thai-duong']) ||
+        (menhStars.has('cu-mon') && diStars.has('thai-duong')) ||
+        (menhStars.has('thai-duong') && diStars.has('cu-mon')),
+      summary:
+        'Thái Dương chiếu sáng ám tinh Cự Môn trong Mệnh hoặc Tam Phương Tứ Chính, chuyển hóa khẩu tài thành lý lẽ sắc bén và danh tiếng.',
+      matchedPalaces: collectPalaces(['cu-mon', 'thai-duong']),
+    },
+    {
+      id: 'nhat-nguyet-hoi-chieu',
+      name: 'Nhật Nguyệt Tịnh Minh / Hội Chiếu',
+      matched: hasCountInTuChinh(['thai-duong', 'thai-am'], 2),
+      summary:
+        'Cung Mệnh quy tụ ánh sáng của cả Thái Dương lẫn Thái Âm trong Tam Phương Tứ Chính, chủ trí tuệ song hành lý tính và trực giác.',
+      matchedPalaces: collectPalaces(['thai-duong', 'thai-am']),
+    },
+    {
+      id: 'phu-tuong-trieu-vien',
+      name: 'Phủ Tướng Triều Viên',
+      matched:
+        tamHopStars.has('thien-phu') && tamHopStars.has('thien-tuong'),
+      summary:
+        'Thiên Phủ (kho lộc) và Thiên Tướng (ấn tín) củng chiếu trong tam hợp Mệnh, chủ sự cẩn trọng, bền vững và trọng chữ tín.',
+      matchedPalaces: collectPalaces(['thien-phu', 'thien-tuong']),
+    },
+    {
+      id: 'menh-vo-chinh-dieu',
+      name: 'Mệnh Vô Chính Diệu Đắc Chính Tinh Xung Chiếu',
+      matched: isVoChinhDieu && diStars.size > 0,
+      summary:
+        'Cung Mệnh không có Chính Tinh tọa thủ, mượn ánh sáng Chính Tinh cung Thiên Di xung chiếu, chủ tính linh hoạt và khả năng thích ứng cao.',
+      matchedPalaces:
+        isVoChinhDieu && diStars.size > 0
+          ? [`${chart.palaces[diIdx].palaceName} (${chart.palaces[diIdx].chiName})`]
+          : [],
+    },
+  ];
+
+  // Đưa các cách cục Khớp lên đầu danh sách để dễ quan sát
+  return patterns.sort((a, b) => Number(b.matched) - Number(a.matched));
 }

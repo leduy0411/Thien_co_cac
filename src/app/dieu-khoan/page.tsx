@@ -45,7 +45,7 @@ export default function TermsPage() {
             3. Khác biệt trường phái học thuật
           </h2>
           <p>
-            Các bộ môn Tử Vi, Bát Tự, Kinh Dịch và Chiêm Tinh Phương Tây tồn tại nhiều trường phái an sao, chia nhà
+            Các bộ môn Tử Vi, Bát Tự và Kinh Dịch tồn tại nhiều trường phái an sao, tiết khí
             và quy ước giờ sinh khác nhau. Thiên Cơ Các cung cấp rõ tùy chọn cấu hình và cảnh báo biên thời gian để
             người dùng chủ động đối chiếu.
           </p>

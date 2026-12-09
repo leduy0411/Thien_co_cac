@@ -1,5 +1,3 @@
-import type { RealmTheme } from '@/lib/theme-tokens';
-
 let sharedAudioContext: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
@@ -22,18 +20,18 @@ function getAudioContext(): AudioContext | null {
 }
 
 /**
- * Tạo tiếng khánh đồng (Phương Đông) hoặc chuông đồng astrolabe (Phương Tây)
- * rất khẽ bằng Web Audio API khi người dùng đã chủ động bật nút loa.
+ * Tạo tiếng khánh đồng cổ phong Phương Đông rất khẽ bằng Web Audio API
+ * khi người dùng đã chủ động bật nút loa.
  */
-export function playAntiqueChime(realm: RealmTheme): void {
+export function playAntiqueChime(): void {
   const ctx = getAudioContext();
   if (!ctx) {
     return;
   }
 
   const now = ctx.currentTime;
-  const fundamental = realm === 'east' ? 528 : 587.33;
-  const overtone = realm === 'east' ? 792 : 880;
+  const fundamental = 528;
+  const overtone = 792;
 
   const masterGain = ctx.createGain();
   masterGain.gain.setValueAtTime(0.0001, now);
