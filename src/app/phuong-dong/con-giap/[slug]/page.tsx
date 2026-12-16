@@ -114,28 +114,28 @@ export default async function ConGiapDetailPage({
   const staticSixSections = (
     <AntiqueScrollCard>
       <div className="space-y-6">
-        <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-metal/35 pb-5">
+        <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-jade/18 pb-5">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded bg-accent-secondary text-on-accent-secondary text-xs font-medium">
+              <span className="px-2.5 py-0.5 rounded-md border border-jade/35 bg-jade-deep/40 text-moon text-xs font-medium">
                 {NGU_HANH_LABELS[zodiac.element]}
               </span>
-              <span className="px-2.5 py-0.5 rounded border border-metal/50 text-xs text-metal">
+              <span className="px-2.5 py-0.5 rounded-md border border-jade/20 bg-bg/70 text-xs text-jade/90">
                 {zodiac.polarity === 'duong' ? 'Dương Chi' : 'Âm Chi'}
               </span>
               {zodiac.contentStatus === 'draft' ? (
-                <span className="px-2.5 py-0.5 rounded border border-accent-primary/60 text-[11px] text-accent-text">
+                <span className="px-2.5 py-0.5 rounded-md border border-cinnabar-text/45 text-[11px] text-cinnabar-text">
                   Bản thảo đang hiệu đính
                 </span>
               ) : null}
             </div>
 
-            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-surface-text">
+            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-moon">
               {zodiac.title}
             </h1>
             <p className="text-xs sm:text-sm text-text-muted">
-              Phương vị: <strong className="text-surface-text">{zodiac.direction}</strong> · Khung
-              giờ bản mệnh: <strong className="text-surface-text">{zodiac.hoursRange}</strong>
+              Phương vị: <strong className="text-moon">{zodiac.direction}</strong> · Khung
+              giờ bản mệnh: <strong className="text-moon tabular-figures">{zodiac.hoursRange}</strong>
             </p>
           </div>
 
@@ -146,46 +146,46 @@ export default async function ConGiapDetailPage({
         </header>
 
         {/* 4 Mục luận giải cốt lõi (vùng đọc >= 16px, line-height 1.7) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-base text-surface-text leading-[1.7]">
-          <article className="rounded border border-metal/35 bg-bg p-4 sm:p-5 space-y-2.5">
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-base text-moon/92 leading-[1.7]">
+          <article className="tcc-subcard p-4 sm:p-5 space-y-2.5">
+            <p className="tcc-eyebrow">
               Mục 1 · Cốt Cách
             </p>
-            <h2 className="font-heading text-xl font-bold text-surface-text">
+            <h2 className="font-heading text-xl font-bold text-moon">
               Tổng Quan &amp; Cốt Cách Tuổi {zodiac.chiName}
             </h2>
             <p>{zodiac.overview}</p>
             <p className="text-text-muted text-base leading-[1.7]">{zodiac.temperament}</p>
           </article>
 
-          <article className="rounded border border-metal/35 bg-bg p-4 sm:p-5 space-y-2.5">
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
+          <article className="tcc-subcard p-4 sm:p-5 space-y-2.5">
+            <p className="tcc-eyebrow">
               Mục 2 · Công Danh
             </p>
-            <h2 className="font-heading text-xl font-bold text-surface-text">
+            <h2 className="font-heading text-xl font-bold text-moon">
               Sự Nghiệp &amp; Tài Lộc
             </h2>
             <p>{zodiac.careerAndCraft}</p>
             <p className="text-text-muted text-base leading-[1.7]">
-              <strong className="text-metal">Điểm cân bằng:</strong> {zodiac.harmonyAdvice}
+              <strong className="text-jade">Điểm cân bằng:</strong> {zodiac.harmonyAdvice}
             </p>
           </article>
 
-          <article className="rounded border border-metal/35 bg-bg p-4 sm:p-5 space-y-2.5">
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
+          <article className="tcc-subcard p-4 sm:p-5 space-y-2.5">
+            <p className="tcc-eyebrow">
               Mục 3 · Nhân Duyên
             </p>
-            <h2 className="font-heading text-xl font-bold text-surface-text">
+            <h2 className="font-heading text-xl font-bold text-moon">
               Tình Duyên &amp; Gia Đạo
             </h2>
             <p>{zodiac.loveAndFamily}</p>
           </article>
 
-          <article className="rounded border border-metal/35 bg-bg p-4 sm:p-5 space-y-2.5">
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
+          <article className="tcc-subcard p-4 sm:p-5 space-y-2.5">
+            <p className="tcc-eyebrow">
               Mục 4 · Dưỡng Sinh
             </p>
-            <h2 className="font-heading text-xl font-bold text-surface-text">
+            <h2 className="font-heading text-xl font-bold text-moon">
               Sức Khỏe &amp; Dưỡng Sinh
             </h2>
             <p>{zodiac.healthAndWellness}</p>
@@ -193,27 +193,27 @@ export default async function ConGiapDetailPage({
         </div>
 
         {/* Mục 5: Tam Hợp, Lục Hợp (link chuyển trang con giáp) & Tứ Hành Xung, Lục Hại */}
-        <div className="space-y-4 border-t border-metal/30 pt-5">
+        <div className="space-y-4 border-t border-jade/16 pt-5">
           <div>
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
+            <p className="tcc-eyebrow">
               Mục 5 · Tương Tác Địa Chi
             </p>
-            <h2 className="font-heading text-2xl font-bold text-surface-text mt-0.5">
+            <h2 className="font-heading text-2xl font-bold text-moon mt-0.5">
               Tam Hợp · Lục Hợp &amp; Tứ Hành Xung · Lục Hại
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Cột trái: Nhóm Tuổi Cát Hợp (2 khối: Tam Hợp & Lục Hợp) */}
-            <div className="rounded border border-[#8fc1a9]/50 bg-bg p-4 sm:p-5 space-y-4">
-              <p className="text-xs uppercase tracking-wider text-[#b8e2cd] font-semibold border-b border-[#8fc1a9]/25 pb-2">
+            <div className="rounded-xl border border-jade/28 bg-jade-deep/10 p-4 sm:p-5 space-y-4">
+              <p className="text-xs uppercase tracking-[0.14em] text-jade font-semibold border-b border-jade/18 pb-2">
                 Nhóm Tuổi Cát Hợp
               </p>
 
               {/* Khối 1: Tam Hợp */}
-              <div className="rounded border border-metal/30 bg-bg-elevated/70 p-3.5 space-y-2.5">
+              <div className="tcc-subcard p-3.5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-xs font-semibold text-[#b8e2cd]">
+                  <span className="text-xs font-semibold text-jade">
                     Tam Hợp
                   </span>
                   <span className="text-[11px] text-text-muted">
@@ -225,12 +225,12 @@ export default async function ConGiapDetailPage({
                     <Link
                       key={target.slug}
                       href={`/phuong-dong/con-giap/${target.slug}`}
-                      className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#8fc1a9]/45 bg-bg text-xs sm:text-sm font-medium text-surface-text antique-hover-lift hover:border-[#8fc1a9]"
+                      className="tcc-btn-secondary touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium"
                     >
                       <span>
                         Tuổi {target.chiName} ({target.animalName})
                       </span>
-                      <span className="text-[#b8e2cd]" aria-hidden="true">
+                      <span className="text-jade" aria-hidden="true">
                         →
                       </span>
                     </Link>
@@ -240,9 +240,9 @@ export default async function ConGiapDetailPage({
 
               {/* Khối 2: Lục Hợp (Nhị Hợp) */}
               {lucHopTarget ? (
-                <div className="rounded border border-metal/30 bg-bg-elevated/70 p-3.5 space-y-2.5">
+                <div className="tcc-subcard p-3.5 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="text-xs font-semibold text-metal">
+                    <span className="text-xs font-semibold text-jade">
                       Lục Hợp (Nhị Hợp)
                     </span>
                     <span className="text-[11px] text-text-muted">
@@ -252,12 +252,12 @@ export default async function ConGiapDetailPage({
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href={`/phuong-dong/con-giap/${lucHopTarget.slug}`}
-                      className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/55 bg-bg text-xs sm:text-sm font-medium text-surface-text antique-hover-lift hover:border-metal"
+                      className="tcc-btn-secondary touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium"
                     >
                       <span>
                         Tuổi {lucHopTarget.chiName} ({lucHopTarget.animalName})
                       </span>
-                      <span className="text-metal" aria-hidden="true">
+                      <span className="text-jade" aria-hidden="true">
                         →
                       </span>
                     </Link>
@@ -267,15 +267,15 @@ export default async function ConGiapDetailPage({
             </div>
 
             {/* Cột phải: Nhóm Cần Dung Hòa (2 khối: Tứ Hành Xung & Lục Hại) */}
-            <div className="rounded border border-accent-primary/65 bg-bg p-4 sm:p-5 space-y-4">
-              <p className="text-xs uppercase tracking-wider text-accent-text font-semibold border-b border-accent-primary/30 pb-2">
+            <div className="rounded-xl border border-cinnabar-text/28 bg-cinnabar/8 p-4 sm:p-5 space-y-4">
+              <p className="text-xs uppercase tracking-[0.14em] text-cinnabar-text font-semibold border-b border-cinnabar-text/18 pb-2">
                 Nhóm Cần Dung Hòa
               </p>
 
               {/* Khối 1: Tứ Hành Xung */}
-              <div className="rounded border border-metal/30 bg-bg-elevated/70 p-3.5 space-y-2.5">
+              <div className="tcc-subcard p-3.5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-xs font-semibold text-accent-text">
+                  <span className="text-xs font-semibold text-cinnabar-text">
                     Tứ Hành Xung
                   </span>
                   <span className="text-[11px] text-text-muted">
@@ -289,21 +289,21 @@ export default async function ConGiapDetailPage({
                       <Link
                         key={target.slug}
                         href={`/phuong-dong/con-giap/${target.slug}`}
-                        className={`touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-xs sm:text-sm font-medium text-surface-text antique-hover-lift ${
+                        className={`touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium text-moon transition-colors ${
                           isDirectClash
-                            ? 'border-accent-primary/80 bg-accent-primary/15 hover:border-accent-primary'
-                            : 'border-metal/40 bg-bg hover:border-metal'
+                            ? 'border-cinnabar-text/50 bg-cinnabar/15 hover:border-cinnabar-text'
+                            : 'border-jade/20 bg-bg/85 hover:border-cinnabar-text/45'
                         }`}
                       >
                         <span>
                           Tuổi {target.chiName} ({target.animalName})
                         </span>
                         {isDirectClash ? (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-accent-primary/25 border border-accent-primary/60 text-accent-text font-semibold">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-cinnabar/25 border border-cinnabar-text/45 text-cinnabar-text font-semibold">
                             Lục Xung
                           </span>
                         ) : null}
-                        <span className="text-accent-text" aria-hidden="true">
+                        <span className="text-cinnabar-text" aria-hidden="true">
                           →
                         </span>
                       </Link>
@@ -314,9 +314,9 @@ export default async function ConGiapDetailPage({
 
               {/* Khối 2: Lục Hại */}
               {lucHaiTarget ? (
-                <div className="rounded border border-metal/30 bg-bg-elevated/70 p-3.5 space-y-2.5">
+                <div className="tcc-subcard p-3.5 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="text-xs font-semibold text-accent-text">
+                    <span className="text-xs font-semibold text-cinnabar-text">
                       Lục Hại
                     </span>
                     <span className="text-[11px] text-text-muted">
@@ -326,12 +326,12 @@ export default async function ConGiapDetailPage({
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href={`/phuong-dong/con-giap/${lucHaiTarget.slug}`}
-                      className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/40 bg-bg text-xs sm:text-sm font-medium text-surface-text antique-hover-lift hover:border-accent-primary/70"
+                      className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-jade/20 bg-bg/85 text-xs sm:text-sm font-medium text-moon transition-colors hover:border-cinnabar-text/45"
                     >
                       <span>
                         Tuổi {lucHaiTarget.chiName} ({lucHaiTarget.animalName})
                       </span>
-                      <span className="text-accent-text" aria-hidden="true">
+                      <span className="text-cinnabar-text" aria-hidden="true">
                         →
                       </span>
                     </Link>

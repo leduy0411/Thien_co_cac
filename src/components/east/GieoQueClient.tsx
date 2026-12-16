@@ -1880,10 +1880,10 @@ export function GieoQueClient({
       })() : null}
 
       {/* Lịch sử riêng tư trên thiết bị */}
-      <div className="rounded border border-metal/40 bg-bg-elevated p-5 space-y-3">
+      <div className="tcc-panel p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-heading text-lg font-bold text-surface-text">
+            <h3 className="font-heading text-lg font-bold text-moon">
               Lịch Sử Quẻ Đã Gieo Gần Đây
             </h3>
             <p className="text-xs text-text-muted">
@@ -1895,7 +1895,7 @@ export function GieoQueClient({
             <button
               type="button"
               onClick={handleClearAllHistory}
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/45 bg-bg text-xs text-accent-text cursor-pointer"
+              className="tcc-btn-danger-ghost touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Xóa tất cả</span>
@@ -1912,13 +1912,13 @@ export function GieoQueClient({
             {historyList.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-2 rounded border border-metal/30 bg-bg px-3 py-2"
+                className="tcc-subcard tcc-subcard-hover flex items-center justify-between gap-2 px-3.5 py-2"
               >
                 <Link
                   href={`/phuong-dong/gieo-que?q=${item.code}`}
                   className="touch-target flex flex-col justify-center min-w-0"
                 >
-                  <span className="font-heading text-sm font-semibold text-surface-text truncate">
+                  <span className="font-heading text-sm font-semibold text-moon truncate">
                     Quẻ {item.primaryNumber} · {item.primaryName}
                   </span>
                   <span className="text-[11px] text-text-muted">
@@ -1930,7 +1930,7 @@ export function GieoQueClient({
                   type="button"
                   onClick={() => handleDeleteOneHistory(item.id)}
                   aria-label={`Xóa quẻ ${item.primaryName} khỏi lịch sử`}
-                  className="touch-target inline-flex items-center justify-center px-2 text-text-muted hover:text-accent-text cursor-pointer shrink-0"
+                  className="touch-target inline-flex items-center justify-center px-2 text-text-muted hover:text-cinnabar-text cursor-pointer shrink-0"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>

@@ -121,7 +121,7 @@ export default function Stars14IndexPage() {
                             </p>
                           </div>
 
-                          <span className="px-2.5 py-0.5 rounded bg-jade-deep text-on-accent-secondary text-xs font-medium shrink-0">
+                          <span className="px-2.5 py-0.5 rounded-md border border-jade/35 bg-jade-deep/40 text-moon text-xs font-medium shrink-0">
                             {NGU_HANH_LABELS[star.element]}
                           </span>
                         </div>
@@ -132,11 +132,11 @@ export default function Stars14IndexPage() {
                       </div>
 
                       {brightness ? (
-                        <div className="space-y-1.5 pt-2 border-t border-jade/25">
-                          <p className="text-[11px] uppercase tracking-wider text-jade">
+                        <div className="space-y-1.5 pt-2.5 border-t border-jade/16">
+                          <p className="text-[11px] uppercase tracking-[0.12em] text-jade/90">
                             Độ sáng tiêu biểu (Tý · Dần · Tỵ · Ngọ · Thân · Hợi)
                           </p>
-                          <div className="grid grid-cols-6 border border-jade/30 rounded bg-bg/90 divide-x divide-jade/20">
+                          <div className="grid grid-cols-6 border border-jade/18 rounded-lg overflow-hidden bg-bg/90 divide-x divide-jade/14">
                             {sampleChiIndices.map((chiIdx, colIdx) => (
                               <div
                                 key={chiIdx}

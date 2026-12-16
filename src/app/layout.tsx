@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Be_Vietnam_Pro, Cormorant_Garamond, Noto_Serif_TC } from 'next/font/google';
+import { Be_Vietnam_Pro, Cormorant_Garamond } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { RealmShellProvider } from '@/components/shell/RealmShellProvider';
 import { RealmHeader } from '@/components/shell/RealmHeader';
@@ -8,6 +9,7 @@ import { SealRoughFilterDefs } from '@/components/ornaments/AntiqueOrnaments';
 import { AudioProvider } from '@/components/audio/AudioProvider';
 import { InkPageTransition } from '@/components/motion/InkPageTransition';
 import { PwaInstallPrompt } from '@/components/shell/PwaInstallPrompt';
+import { EntryGateOverlay } from '@/components/shell/EntryGateOverlay';
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin', 'vietnamese'],
@@ -23,9 +25,9 @@ const beVietnamPro = Be_Vietnam_Pro({
   variable: '--font-be-vietnam',
 });
 
-const notoSerifTC = Noto_Serif_TC({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['400', '600', '700'],
+const notoSerifTC = localFont({
+  src: '../assets/fonts/NotoSerifTC-Subset.woff2',
+  weight: '400 700',
   display: 'swap',
   variable: '--font-noto-serif-tc',
 });
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
     template: '%s | Thiên Cơ Các',
   },
   description:
-    'Không gian tra cứu huyền học Phương Đông cổ phong miễn phí, không cơ sở dữ liệu: Tử Vi Đẩu Số, Bát Tự Tứ Trụ, Gieo Quẻ Kinh Dịch, Lịch Vạn Niên, 12 Con Giáp và 14 Chính Tinh.',
+    'Không gian tra cứu huyền học Phương Đông cổ phong miễn phí, riêng tư ngay trên thiết bị: Tử Vi Đẩu Số, Bát Tự Tứ Trụ, Gieo Quẻ Kinh Dịch, Lịch Vạn Niên, 12 Con Giáp và 14 Chính Tinh.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -123,6 +125,7 @@ export default function RootLayout({
             </main>
             <PwaInstallPrompt />
             <SiteFooter />
+            <EntryGateOverlay />
           </RealmShellProvider>
         </AudioProvider>
       </body>

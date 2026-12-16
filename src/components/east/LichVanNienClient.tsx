@@ -278,9 +278,9 @@ export function LichVanNienClient() {
       {parsedQuery.status === 'invalid' ? (
         <div
           role="alert"
-          className="rounded border border-accent-primary bg-accent-primary/15 px-4 py-3 text-sm text-surface-text"
+          className="rounded-xl border border-cinnabar-text/35 bg-cinnabar/10 px-4 py-3 text-sm text-moon"
         >
-          <strong className="text-accent-text">Thông báo tham số URL: </strong>
+          <strong className="text-cinnabar-text">Thông báo đường dẫn: </strong>
           {parsedQuery.message} Hệ thống đang hiển thị ngày mặc định để bạn tiếp tục tra cứu.
         </div>
       ) : null}
@@ -288,20 +288,20 @@ export function LichVanNienClient() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* CỘT TRÁI: Lưới Lịch Tháng & Bộ Đổi Ngày Âm -> Dương */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded border border-metal/50 bg-bg-elevated p-4 sm:p-6 space-y-4">
+          <div className="tcc-panel p-4 sm:p-6 space-y-4">
             {/* Thanh điều hướng tháng */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleStepMonth(-1)}
                   disabled={activeDate.year === 1900 && activeDate.month === 1}
                   aria-label="Tháng trước"
-                  className="touch-target inline-flex items-center justify-center rounded border border-metal/50 bg-bg px-3 text-surface-text disabled:opacity-40 cursor-pointer"
+                  className="tcc-btn-secondary touch-target inline-flex items-center justify-center px-3 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 </button>
-                <h2 className="font-heading text-xl sm:text-2xl font-bold text-surface-text px-2">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-moon px-2 tabular-figures">
                   Tháng {activeDate.month} · {activeDate.year}
                 </h2>
                 <button
@@ -309,7 +309,7 @@ export function LichVanNienClient() {
                   onClick={() => handleStepMonth(1)}
                   disabled={activeDate.year === 2100 && activeDate.month === 12}
                   aria-label="Tháng sau"
-                  className="touch-target inline-flex items-center justify-center rounded border border-metal/50 bg-bg px-3 text-surface-text disabled:opacity-40 cursor-pointer"
+                  className="tcc-btn-secondary touch-target inline-flex items-center justify-center px-3 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -332,12 +332,12 @@ export function LichVanNienClient() {
                       }
                     }
                   }}
-                  className="touch-target px-2.5 py-1.5 rounded border border-metal/50 bg-bg text-xs sm:text-sm text-surface-text"
+                  className="tcc-input touch-target w-auto px-3 py-2 text-xs sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => selectSolarDate(defaultSolar)}
-                  className="touch-target px-3 py-1.5 rounded border border-metal bg-accent-secondary text-on-accent-secondary text-xs font-medium cursor-pointer"
+                  className="tcc-seg-btn tcc-seg-btn-active touch-target px-4 py-2 text-xs whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Hôm nay
                 </button>
@@ -345,14 +345,14 @@ export function LichVanNienClient() {
             </div>
 
             {/* Tiêu đề thứ */}
-            <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-metal border-b border-metal/25 pb-2">
+            <div className="grid grid-cols-7 gap-2 text-center text-xs font-medium text-text-muted border-b border-jade/16 pb-3">
               {WEEKDAY_LABELS.map((wd) => (
                 <div key={wd}>{wd}</div>
               ))}
             </div>
 
             {/* Lưới ngày (tối ưu cho cả màn hình 375 px) */}
-            <div className="grid grid-cols-7 gap-1">
+            <div className="grid grid-cols-7 gap-2 tabular-figures">
               {monthGrid.map((cell) => {
                 if (cell.kind === 'blank') {
                   return <div key={cell.key} className="h-12 sm:h-14" />;
@@ -371,12 +371,12 @@ export function LichVanNienClient() {
                     type="button"
                     onClick={() => selectSolarDate(cell.solar)}
                     aria-pressed={isSelected}
-                    className={`touch-target h-12 sm:h-14 rounded border flex flex-col items-center justify-center leading-tight cursor-pointer ${
+                    className={`touch-target h-12 sm:h-14 rounded-lg border flex flex-col items-center justify-center leading-tight transition-colors duration-150 cursor-pointer ${
                       isSelected
-                        ? 'border-metal bg-accent-primary text-on-accent-primary'
+                        ? 'border-spirit-gold/75 bg-jade-deep/75 text-moon'
                         : isToday
-                          ? 'border-metal bg-bg text-surface-text'
-                          : 'border-metal/20 bg-bg/70 text-surface-text hover:border-metal/60'
+                          ? 'border-jade/55 bg-surface-raised/85 text-moon'
+                          : 'border-jade/12 bg-bg/75 text-moon/92 hover:border-jade/45 hover:bg-surface-raised/60'
                     }`}
                   >
                     <span className="text-sm sm:text-base font-semibold">
@@ -385,9 +385,9 @@ export function LichVanNienClient() {
                     <span
                       className={`text-[10px] sm:text-[11px] ${
                         isSelected
-                          ? 'text-on-accent-primary'
+                          ? 'text-moon/90 font-medium'
                           : isLunarFirstOrFull
-                            ? 'text-accent-text font-medium'
+                            ? 'text-cinnabar-text font-medium'
                             : 'text-text-muted'
                       }`}
                     >
@@ -404,15 +404,15 @@ export function LichVanNienClient() {
           {/* Hộp đổi ngày Âm lịch sang Dương lịch */}
           <form
             onSubmit={handleConvertLunarToSolar}
-            className="rounded border border-metal/45 bg-bg-elevated p-5 space-y-4"
+            className="tcc-panel p-5 sm:p-6 space-y-4"
           >
-            <h3 className="font-heading text-xl font-bold text-surface-text">
+            <h3 className="font-heading text-xl font-bold text-moon">
               Đổi Ngày Âm Lịch Sang Dương Lịch
             </h3>
 
             <div className="grid grid-cols-3 gap-3">
-              <label className="space-y-1">
-                <span className="text-xs text-metal">Ngày Âm (1–30)</span>
+              <label className="space-y-1.5">
+                <span className="tcc-label">Ngày Âm (1–30)</span>
                 <input
                   type="number"
                   min={1}
@@ -421,12 +421,12 @@ export function LichVanNienClient() {
                   onChange={(e) =>
                     setLunarInputDay(Number.parseInt(e.target.value, 10) || 1)
                   }
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/45 bg-bg text-sm text-surface-text"
+                  className="tcc-input touch-target px-3 py-2"
                 />
               </label>
 
-              <label className="space-y-1">
-                <span className="text-xs text-metal">Tháng Âm (1–12)</span>
+              <label className="space-y-1.5">
+                <span className="tcc-label">Tháng Âm (1–12)</span>
                 <input
                   type="number"
                   min={1}
@@ -435,12 +435,12 @@ export function LichVanNienClient() {
                   onChange={(e) =>
                     setLunarInputMonth(Number.parseInt(e.target.value, 10) || 1)
                   }
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/45 bg-bg text-sm text-surface-text"
+                  className="tcc-input touch-target px-3 py-2"
                 />
               </label>
 
-              <label className="space-y-1">
-                <span className="text-xs text-metal">Năm Âm</span>
+              <label className="space-y-1.5">
+                <span className="tcc-label">Năm Âm</span>
                 <input
                   type="number"
                   min={1900}
@@ -451,32 +451,32 @@ export function LichVanNienClient() {
                       Number.parseInt(e.target.value, 10) || 2026
                     )
                   }
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/45 bg-bg text-sm text-surface-text"
+                  className="tcc-input touch-target px-3 py-2"
                 />
               </label>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={lunarInputLeap}
                   onChange={(e) => setLunarInputLeap(e.target.checked)}
-                  className="w-4 h-4 accent-[#b3261e]"
+                  className="w-4 h-4 accent-[#6fd3c1]"
                 />
                 <span>Tháng nhuận</span>
               </label>
 
               <button
                 type="submit"
-                className="touch-target px-5 py-2 rounded border border-metal bg-accent-primary text-on-accent-primary text-sm font-medium cursor-pointer"
+                className="jade-plaque-btn sword-sheen touch-target px-5 py-2 font-heading text-base font-semibold cursor-pointer"
               >
                 Đối Chiếu Sang Dương Lịch
               </button>
             </div>
 
             {converterError ? (
-              <p role="alert" className="text-xs text-accent-text">
+              <p role="alert" className="text-xs text-cinnabar-text">
                 {converterError}
               </p>
             ) : null}
@@ -487,17 +487,17 @@ export function LichVanNienClient() {
         <div className="lg:col-span-5">
           <AntiqueScrollCard>
             <div className="space-y-5">
-              <div className="flex items-start justify-between gap-3 border-b border-metal/35 pb-4">
+              <div className="flex items-start justify-between gap-3 border-b border-jade/18 pb-4">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-metal font-medium">
-                    {weekdayName} · JDN {selectedLunar.jd}
+                  <p className="tcc-eyebrow tabular-figures">
+                    {weekdayName} · Ngày lịch số {selectedLunar.jd}
                   </p>
-                  <h2 className="font-heading text-3xl font-bold text-surface-text mt-1">
-                    {formatIsoSolarDate(activeDate)}
+                  <h2 className="font-heading text-3xl font-bold text-moon mt-1 tabular-figures">
+                    {formatIsoSolarDate(activeDate).split('-').reverse().join('/')}
                   </h2>
                   <p className="text-sm text-text-muted mt-0.5">
                     Âm lịch:{' '}
-                    <strong className="text-surface-text">
+                    <strong className="text-moon">
                       {formatLunarDate(selectedLunar)}
                     </strong>{' '}
                     ({selectedLunar.monthLength === 30 ? 'Tháng đủ 30 ngày' : 'Tháng thiếu 29 ngày'})
@@ -511,61 +511,61 @@ export function LichVanNienClient() {
               </div>
 
               {/* Tứ trụ Can Chi tham chiếu của ngày */}
-              <div className="grid grid-cols-2 gap-2.5 text-sm">
-                <div className="rounded border border-metal/35 bg-bg p-3">
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div className="tcc-subcard p-4">
                   <p className="text-xs text-text-muted">Năm Âm lịch</p>
-                  <p className="font-heading text-lg font-bold text-surface-text">
+                  <p className="font-heading text-lg font-bold text-moon mt-1">
                     {selectedLunar.yearPillar.name}
                   </p>
-                  <p className="text-[11px] text-metal">
+                  <p className="text-xs text-jade/90">
                     {NGU_HANH_LABELS[selectedLunar.yearPillar.canElement]}
                   </p>
                 </div>
 
-                <div className="rounded border border-metal/35 bg-bg p-3">
+                <div className="tcc-subcard p-4">
                   <p className="text-xs text-text-muted">Tháng Âm lịch</p>
-                  <p className="font-heading text-lg font-bold text-surface-text">
+                  <p className="font-heading text-lg font-bold text-moon mt-1">
                     {selectedLunar.monthPillar.name}
                   </p>
-                  <p className="text-[11px] text-metal">
+                  <p className="text-xs text-jade/90">
                     {NGU_HANH_LABELS[selectedLunar.monthPillar.canElement]}
                   </p>
                 </div>
 
-                <div className="rounded border border-metal/35 bg-bg p-3">
+                <div className="tcc-subcard p-4">
                   <p className="text-xs text-text-muted">Can Chi Ngày</p>
-                  <p className="font-heading text-lg font-bold text-surface-text">
+                  <p className="font-heading text-lg font-bold text-moon mt-1">
                     {selectedLunar.dayPillar.name}
                   </p>
-                  <p className="text-[11px] text-metal">
+                  <p className="text-xs text-jade/90">
                     {NGU_HANH_LABELS[selectedLunar.dayPillar.canElement]}
                   </p>
                 </div>
 
-                <div className="rounded border border-metal/35 bg-bg p-3">
+                <div className="tcc-subcard p-4">
                   <p className="text-xs text-text-muted">Khởi Giờ Tý (00:00)</p>
-                  <p className="font-heading text-lg font-bold text-surface-text">
+                  <p className="font-heading text-lg font-bold text-moon mt-1">
                     {firstRatHourPillar.name}
                   </p>
-                  <p className="text-[11px] text-metal">
+                  <p className="text-xs text-jade/90">
                     {NGU_HANH_LABELS[firstRatHourPillar.canElement]}
                   </p>
                 </div>
               </div>
 
               {/* Tiết Khí */}
-              <div className="rounded border border-metal/35 bg-bg p-3.5 space-y-1.5 text-xs sm:text-sm">
-                <p className="text-xs uppercase tracking-wider text-metal font-medium">
+              <div className="tcc-subcard p-4 space-y-2 text-xs sm:text-sm">
+                <p className="tcc-eyebrow">
                   Tiết Khí Trong Năm ({activeDate.year})
                 </p>
-                <p className="text-surface-text">
+                <p className="text-moon/92">
                   · Tiết khí đương lệnh:{' '}
                   <strong>{nearestSolarTerms.current.name}</strong> (
                   {nearestSolarTerms.current.longitude}°)
                 </p>
                 <p className="text-text-muted">
                   · Tiết khí kế tiếp:{' '}
-                  <strong className="text-surface-text">
+                  <strong className="text-moon">
                     {nearestSolarTerms.upcoming.name}
                   </strong>{' '}
                   (ngày{' '}
@@ -579,35 +579,35 @@ export function LichVanNienClient() {
               </div>
 
               {/* 6 Giờ Hoàng Đạo */}
-              <div className="space-y-2">
-                <p className="text-xs uppercase tracking-wider text-metal font-medium">
+              <div className="space-y-3">
+                <p className="tcc-eyebrow">
                   Sáu Khung Giờ Hoàng Đạo Trong Ngày
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {auspiciousHours.map((h) => (
                     <div
                       key={h.chiIndex}
-                      className="rounded border border-metal/30 bg-bg px-2.5 py-2 text-center"
+                      className="tcc-subcard px-3 py-2 text-center"
                     >
-                      <p className="font-heading text-sm font-bold text-surface-text">
+                      <p className="font-heading text-sm font-bold text-moon">
                         Giờ {h.chiName}
                       </p>
-                      <p className="text-[11px] text-text-muted">{h.range}</p>
+                      <p className="text-xs text-text-muted tabular-figures">{h.range}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-metal/25">
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-jade/14">
                 <button
                   type="button"
                   onClick={handleCopyShareUrl}
-                  className="touch-target inline-flex items-center gap-2 px-4 py-2 rounded border border-metal/60 bg-bg text-xs sm:text-sm text-surface-text cursor-pointer"
+                  className="tcc-btn-secondary touch-target inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm cursor-pointer"
                 >
                   {copied ? (
-                    <Check className="w-4 h-4 text-metal" aria-hidden="true" />
+                    <Check className="w-4 h-4 text-jade" aria-hidden="true" />
                   ) : (
-                    <Copy className="w-4 h-4 text-metal" aria-hidden="true" />
+                    <Copy className="w-4 h-4 text-jade" aria-hidden="true" />
                   )}
                   <span>
                     {copied ? 'Đã chép liên kết ngày' : 'Sao chép liên kết ngày'}

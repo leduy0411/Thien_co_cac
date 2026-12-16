@@ -280,13 +280,11 @@ export function BatTuClient() {
       {/* Biểu mẫu nhập thông tin Bát Tự */}
       <form
         onSubmit={handleSubmit}
-        className="rounded border border-metal/50 bg-bg-elevated p-5 sm:p-6 space-y-5"
+        className="tcc-panel p-5 sm:p-6 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <label className="block space-y-1.5">
-            <span className="text-xs uppercase tracking-wider text-metal font-medium">
-              Ngày Sinh (1900–2100)
-            </span>
+            <span className="tcc-label">Ngày sinh (1900–2100)</span>
             <input
               type="date"
               min="1900-01-01"
@@ -294,25 +292,21 @@ export function BatTuClient() {
               required
               value={dateStr}
               onChange={(e) => setDateStr(e.target.value)}
-              className="touch-target w-full px-3.5 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text"
+              className="tcc-input touch-target px-3.5 py-2"
             />
           </label>
 
           <div className="space-y-1.5">
-            <span className="block text-xs uppercase tracking-wider text-metal font-medium">
-              Hệ Lịch
-            </span>
-            <div className="grid grid-cols-2 gap-2">
+            <span className="tcc-label">Hệ lịch</span>
+            <div className="tcc-seg-group grid-cols-2">
               <button
                 type="button"
                 onClick={() => {
                   setCalendar('solar');
                   setIsLeapMonth(false);
                 }}
-                className={`touch-target px-3 py-2 rounded border text-sm font-medium cursor-pointer ${
-                  calendar === 'solar'
-                    ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                    : 'border-metal/40 bg-bg text-text-muted'
+                className={`tcc-seg-btn touch-target px-3 py-1.5 text-sm cursor-pointer ${
+                  calendar === 'solar' ? 'tcc-seg-btn-active' : ''
                 }`}
               >
                 Dương lịch
@@ -320,10 +314,8 @@ export function BatTuClient() {
               <button
                 type="button"
                 onClick={() => setCalendar('lunar')}
-                className={`touch-target px-3 py-2 rounded border text-sm font-medium cursor-pointer ${
-                  calendar === 'lunar'
-                    ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                    : 'border-metal/40 bg-bg text-text-muted'
+                className={`tcc-seg-btn touch-target px-3 py-1.5 text-sm cursor-pointer ${
+                  calendar === 'lunar' ? 'tcc-seg-btn-active' : ''
                 }`}
               >
                 Âm lịch
@@ -333,14 +325,12 @@ export function BatTuClient() {
 
           <div className="grid grid-cols-2 gap-2">
             <label className="block space-y-1.5">
-              <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                Giờ (0–23)
-              </span>
+              <span className="tcc-label">Giờ (0–23)</span>
               <select
                 disabled={unknownTime}
                 value={hour}
                 onChange={(e) => setHour(Number.parseInt(e.target.value, 10))}
-                className="touch-target w-full px-2.5 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text disabled:opacity-45"
+                className="tcc-input touch-target px-2.5 py-2"
               >
                 {Array.from({ length: 24 }, (_, h) => (
                   <option key={h} value={h}>
@@ -351,14 +341,12 @@ export function BatTuClient() {
             </label>
 
             <label className="block space-y-1.5">
-              <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                Phút (0–59)
-              </span>
+              <span className="tcc-label">Phút (0–59)</span>
               <select
                 disabled={unknownTime}
                 value={minute}
                 onChange={(e) => setMinute(Number.parseInt(e.target.value, 10))}
-                className="touch-target w-full px-2.5 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text disabled:opacity-45"
+                className="tcc-input touch-target px-2.5 py-2"
               >
                 {Array.from({ length: 60 }, (_, m) => (
                   <option key={m} value={m}>
@@ -370,23 +358,23 @@ export function BatTuClient() {
           </div>
 
           <div className="flex flex-col justify-end gap-2">
-            <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+            <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
               <input
                 type="checkbox"
                 checked={unknownTime}
                 onChange={(e) => setUnknownTime(e.target.checked)}
-                className="w-4 h-4 accent-[#c0392b]"
+                className="w-4 h-4 accent-[#6fd3c1]"
               />
               <span>Không rõ giờ sinh</span>
             </label>
 
             {calendar === 'lunar' ? (
-              <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+              <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isLeapMonth}
                   onChange={(e) => setIsLeapMonth(e.target.checked)}
-                  className="w-4 h-4 accent-[#c0392b]"
+                  className="w-4 h-4 accent-[#6fd3c1]"
                 />
                 <span>Tháng nhuận</span>
               </label>
@@ -395,19 +383,15 @@ export function BatTuClient() {
         </div>
 
         {/* Công tắc Giờ Tý */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-metal/25 pt-4">
-          <div className="space-y-1">
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
-              Quy Ước Giờ Dạ Tý (23:00–23:59)
-            </p>
-            <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-jade/14 pt-4">
+          <div className="space-y-1.5">
+            <p className="tcc-label">Quy ước Giờ Dạ Tý (23:00–23:59)</p>
+            <div className="tcc-seg-group grid-cols-2 max-w-md">
               <button
                 type="button"
                 onClick={() => setLateRatMode('next-day-at-23')}
-                className={`touch-target px-3 py-1.5 rounded border text-xs font-medium cursor-pointer ${
-                  lateRatMode === 'next-day-at-23'
-                    ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                    : 'border-metal/40 bg-bg text-text-muted'
+                className={`tcc-seg-btn touch-target px-3 py-1 text-xs cursor-pointer ${
+                  lateRatMode === 'next-day-at-23' ? 'tcc-seg-btn-active' : ''
                 }`}
               >
                 Đổi ngày lúc 23:00 (Mặc định)
@@ -415,10 +399,8 @@ export function BatTuClient() {
               <button
                 type="button"
                 onClick={() => setLateRatMode('same-day-until-24')}
-                className={`touch-target px-3 py-1.5 rounded border text-xs font-medium cursor-pointer ${
-                  lateRatMode === 'same-day-until-24'
-                    ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                    : 'border-metal/40 bg-bg text-text-muted'
+                className={`tcc-seg-btn touch-target px-3 py-1 text-xs cursor-pointer ${
+                  lateRatMode === 'same-day-until-24' ? 'tcc-seg-btn-active' : ''
                 }`}
               >
                 Giữ ngày cũ đến 24:00
@@ -435,7 +417,7 @@ export function BatTuClient() {
         </div>
 
         {formError ? (
-          <p role="alert" className="text-xs text-accent-text">
+          <p role="alert" className="text-xs text-cinnabar-text">
             {formError}
           </p>
         ) : null}
@@ -443,12 +425,12 @@ export function BatTuClient() {
 
       {/* Cảnh báo học thuật / biên thời gian */}
       {chart.warnings.length > 0 ? (
-        <div className="rounded border border-metal/50 bg-bg-elevated p-4 space-y-2">
-          <p className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-accent-text font-semibold">
+        <div className="rounded-xl border border-cinnabar-text/28 bg-cinnabar/8 p-4 space-y-2">
+          <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-cinnabar-text font-semibold">
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Lưu Ý Mệnh Lý &amp; Thời Gian</span>
           </p>
-          <ul className="space-y-1 text-xs sm:text-sm text-surface-text">
+          <ul className="space-y-1 text-xs sm:text-sm text-moon/90">
             {chart.warnings.map((w) => (
               <li key={w}>· {WARNING_MESSAGES[w]}</li>
             ))}
@@ -469,19 +451,19 @@ export function BatTuClient() {
       {/* CUỘN TRỤC TỨ TRỤ BÁT TỰ */}
       <AntiqueScrollCard>
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-metal/35 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-jade/16 pb-4">
             <div className="space-y-1">
-              <p className="text-xs uppercase tracking-widest text-metal font-medium">
+              <p className="tcc-eyebrow tabular-figures">
                 Dương lịch {formatIsoSolarDate(chart.solarDate).split('-').reverse().join('/')} · Âm lịch{' '}
                 {formatLunarDate(chart.lunarDay)} (Giờ Việt Nam)
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-moon">
                 Tứ Trụ Nhật Chủ {chart.dayPillar.can} ({NGU_HANH_LABELS[chart.dayPillar.canElement]})
               </h2>
               <p className="text-xs sm:text-sm text-text-muted">
-                Năm Tiết Khí: <strong className="text-surface-text">{chart.solarTermYear}</strong>{' '}
+                Năm Tiết Khí: <strong className="text-moon">{chart.solarTermYear}</strong>{' '}
                 · Tiết đang hành lệnh:{' '}
-                <strong className="text-surface-text">{chart.activeSolarTerm.name}</strong>
+                <strong className="text-moon">{chart.activeSolarTerm.name}</strong>
               </p>
             </div>
 
@@ -489,12 +471,12 @@ export function BatTuClient() {
               <button
                 type="button"
                 onClick={handleCopyShareUrl}
-                className="touch-target inline-flex items-center gap-2 px-4 py-2 rounded border border-metal/60 bg-bg text-xs sm:text-sm text-surface-text cursor-pointer"
+                className="tcc-btn-secondary touch-target inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm cursor-pointer"
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-metal" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-jade" aria-hidden="true" />
                 ) : (
-                  <Copy className="w-4 h-4 text-metal" aria-hidden="true" />
+                  <Copy className="w-4 h-4 text-jade" aria-hidden="true" />
                 )}
                 <span>{copied ? 'Đã chép link chia sẻ' : 'Sao chép liên kết'}</span>
               </button>
@@ -526,34 +508,34 @@ export function BatTuClient() {
           </div>
 
           {/* 4 cột Tứ Trụ cuộn trục */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {pillarsDisplay.map((col) => (
               <div
                 key={col.label}
-                className={`rounded border p-4 text-center space-y-2 ${
+                className={`rounded-xl border p-4 text-center space-y-2 transition-colors ${
                   col.highlight
-                    ? 'border-metal bg-bg ring-1 ring-inset ring-metal/40'
-                    : 'border-metal/40 bg-bg'
+                    ? 'border-spirit-gold/55 bg-surface-raised/85'
+                    : 'border-jade/16 bg-bg/85'
                 }`}
               >
-                <p className="text-xs uppercase tracking-wider text-metal font-medium">
+                <p className={`text-xs uppercase tracking-[0.14em] font-medium ${col.highlight ? 'text-spirit-gold' : 'text-text-muted'}`}>
                   {col.label}
                 </p>
                 {col.pillar ? (
                   <>
                     <div className="py-2 space-y-1">
-                      <p className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+                      <p className="font-heading text-2xl sm:text-3xl font-bold text-moon">
                         {col.pillar.can}
                       </p>
-                      <p className="text-[11px] text-text-muted">
+                      <p className="text-xs text-text-muted">
                         {NGU_HANH_LABELS[col.pillar.canElement]}
                       </p>
                     </div>
-                    <div className="border-t border-metal/25 pt-2 space-y-1">
-                      <p className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+                    <div className="border-t border-jade/14 pt-2 space-y-1">
+                      <p className="font-heading text-2xl sm:text-3xl font-bold text-moon">
                         {col.pillar.chi}
                       </p>
-                      <p className="text-[11px] text-text-muted">
+                      <p className="text-xs text-text-muted">
                         {NGU_HANH_LABELS[col.pillar.chiElement]}
                       </p>
                     </div>
@@ -563,7 +545,7 @@ export function BatTuClient() {
                     Chưa có trụ giờ do thiếu giờ sinh
                   </div>
                 )}
-                <p className="text-[11px] text-metal pt-1 border-t border-metal/20">
+                <p className="text-xs text-jade/85 pt-2 border-t border-jade/12">
                   {col.sub}
                 </p>
               </div>
@@ -571,9 +553,9 @@ export function BatTuClient() {
           </div>
 
           {/* Biểu đồ cân bằng 5 hành */}
-          <div className="rounded border border-metal/40 bg-bg p-4 sm:p-5 space-y-3">
+          <div className="tcc-subcard p-4 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-heading text-xl font-bold text-surface-text">
+              <h3 className="font-heading text-xl font-bold text-moon">
                 Cân Bằng Ngũ Hành Trên Tứ Trụ
               </h3>
               <span className="text-xs text-text-muted">
@@ -581,25 +563,25 @@ export function BatTuClient() {
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {ELEMENT_ORDER.map((el) => {
                 const count = chart.elementCount[el];
                 const widthPct = Math.round((count / maxElementValue) * 100);
                 return (
                   <div key={el} className="grid grid-cols-12 items-center gap-3 text-xs sm:text-sm">
-                    <span className="col-span-3 sm:col-span-2 font-medium text-surface-text">
+                    <span className="col-span-3 sm:col-span-2 font-medium text-moon/92">
                       {NGU_HANH_LABELS[el]}
                     </span>
-                    <div className="col-span-7 sm:col-span-8 h-4 rounded-sm bg-bg-elevated border border-metal/25 overflow-hidden">
+                    <div className="col-span-7 sm:col-span-8 h-3 rounded-full bg-surface border border-jade/14 overflow-hidden">
                       <div
-                        className="h-full transition-[width] duration-300"
+                        className="h-full rounded-full transition-[width] duration-300"
                         style={{
                           width: `${widthPct}%`,
                           backgroundColor: ELEMENT_BAR_COLORS[el],
                         }}
                       />
                     </div>
-                    <span className="col-span-2 text-right font-ritual font-bold text-metal">
+                    <span className="col-span-2 text-right font-ritual font-bold text-jade tabular-figures">
                       {count}
                     </span>
                   </div>
@@ -834,10 +816,10 @@ export function BatTuClient() {
       </LightPaperReadingBox>
 
       {/* Lịch sử tra cứu riêng tư trên thiết bị */}
-      <div className="rounded border border-metal/40 bg-bg-elevated p-5 space-y-3">
+      <div className="tcc-panel p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-heading text-lg font-bold text-surface-text">
+            <h3 className="font-heading text-lg font-bold text-moon">
               Hồ Sơ Bát Tự Đã Tra Cứu
             </h3>
             <p className="text-xs text-text-muted">
@@ -848,7 +830,7 @@ export function BatTuClient() {
             <button
               type="button"
               onClick={() => saveHistoryList([])}
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/45 bg-bg text-xs text-accent-text cursor-pointer"
+              className="tcc-btn-danger-ghost touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Xóa tất cả</span>
@@ -859,11 +841,11 @@ export function BatTuClient() {
         {history.length === 0 ? (
           <p className="text-xs text-text-muted">Chưa có hồ sơ nào được lưu.</p>
         ) : (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {history.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-2 rounded border border-metal/30 bg-bg px-3 py-2"
+                className="tcc-subcard tcc-subcard-hover flex items-center justify-between gap-2 px-3.5 py-2"
               >
                 <button
                   type="button"
@@ -874,7 +856,7 @@ export function BatTuClient() {
                   }
                   className="touch-target text-left min-w-0 cursor-pointer"
                 >
-                  <p className="text-sm font-heading font-semibold text-surface-text truncate">
+                  <p className="text-sm font-heading font-semibold text-moon truncate">
                     Nhật chủ {item.dayMaster}
                   </p>
                   <p className="text-[11px] text-text-muted truncate">{item.label}</p>
@@ -885,7 +867,7 @@ export function BatTuClient() {
                   onClick={() =>
                     saveHistoryList(history.filter((h) => h.id !== item.id))
                   }
-                  className="touch-target px-2 text-text-muted hover:text-accent-text cursor-pointer"
+                  className="touch-target px-2 text-text-muted hover:text-cinnabar-text cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>

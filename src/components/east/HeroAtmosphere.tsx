@@ -482,12 +482,7 @@ export function HeroAtmosphere({ children }: { children: React.ReactNode }) {
       if (baguaRef.current) baguaRef.current.style.transform = '';
     };
 
-    const isMotionReducedNow = () => {
-      const pref = document.documentElement.dataset.motion;
-      if (pref === 'on') return false;
-      if (pref === 'off') return true;
-      return reducedMotionQuery.matches;
-    };
+    const isMotionReducedNow = () => reducedMotionQuery.matches;
 
     const applyTransforms = () => {
       rafId = null;
@@ -550,12 +545,6 @@ export function HeroAtmosphere({ children }: { children: React.ReactNode }) {
       }
     };
 
-    const attrObserver = new MutationObserver(onEnvChange);
-    attrObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-motion'],
-    });
-
     const sectionEl = sectionRef.current;
     sectionEl?.addEventListener('pointermove', onPointerMove, { passive: true });
     sectionEl?.addEventListener('pointerleave', onPointerLeave);
@@ -563,7 +552,6 @@ export function HeroAtmosphere({ children }: { children: React.ReactNode }) {
     desktopQuery.addEventListener('change', onEnvChange);
 
     return () => {
-      attrObserver.disconnect();
       sectionEl?.removeEventListener('pointermove', onPointerMove);
       sectionEl?.removeEventListener('pointerleave', onPointerLeave);
       reducedMotionQuery.removeEventListener('change', onEnvChange);
@@ -613,9 +601,9 @@ export function HeroAtmosphere({ children }: { children: React.ReactNode }) {
                 'radial-gradient(circle at center, rgba(180, 220, 230, 0.15) 0%, rgba(160, 210, 220, 0.08) 38%, rgba(111, 211, 193, 0.03) 62%, transparent 78%)',
             }}
           />
-          {/* Tia ánh trăng xiên cực mờ (opacity 0.07 <= 0.08) xoay rất chậm */}
+          {/* Tia ánh trăng xiên cực mờ tĩnh (giữ Hero tối đa 3 chuyển động đồng thời: Bát Quái, Mây, Linh khí) */}
           <div
-            className="animate-moonbeams-slow absolute inset-[6%] rounded-full opacity-[0.07]"
+            className="absolute inset-[6%] rounded-full opacity-[0.07]"
             style={{
               background:
                 'conic-gradient(from 195deg at 50% 50%, transparent 0deg, rgba(190, 230, 240, 0.9) 12deg, transparent 28deg, transparent 58deg, rgba(160, 215, 225, 0.8) 70deg, transparent 88deg, transparent 140deg, rgba(180, 220, 230, 0.7) 152deg, transparent 174deg, transparent 235deg, rgba(190, 230, 240, 0.85) 252deg, transparent 275deg, transparent 360deg)',
@@ -715,10 +703,10 @@ export function HeroAtmosphere({ children }: { children: React.ReactNode }) {
               className="w-full h-full"
               style={{
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 76% 80% at 44% 52%, #000 50%, transparent 96%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%), linear-gradient(to right, #000 0%, #000 80%, transparent 100%)',
+                  'radial-gradient(ellipse 84% 88% at 44% 50%, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%), linear-gradient(to right, #000 0%, #000 84%, transparent 100%)',
                 WebkitMaskComposite: 'source-in',
                 maskImage:
-                  'radial-gradient(ellipse 76% 80% at 44% 52%, #000 50%, transparent 96%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%), linear-gradient(to right, #000 0%, #000 80%, transparent 100%)',
+                  'radial-gradient(ellipse 84% 88% at 44% 50%, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%), linear-gradient(to right, #000 0%, #000 84%, transparent 100%)',
                 maskComposite: 'intersect',
               }}
             >
@@ -737,23 +725,23 @@ export function HeroAtmosphere({ children }: { children: React.ReactNode }) {
                   className="w-full h-full object-contain object-left-bottom select-none"
                   style={{
                     filter:
-                      'brightness(0.7) saturate(0.8) drop-shadow(6px -4px 14px rgba(160, 210, 220, 0.25))',
+                      'brightness(0.84) saturate(0.88) drop-shadow(6px -4px 14px rgba(160, 210, 220, 0.25))',
                   }}
                 />
               </picture>
             </div>
 
-            {/* Vầng sáng ấm nhẹ tại ô đèn lầu các (72.4% x, 18.2% y), nhấp nháy chậm 4s */}
+            {/* Vầng sáng ấm dịu tại ô đèn lầu các (72.4% x, 18.2% y) hòa cùng thân núi */}
             <span
-              className="animate-pavilion-glow absolute rounded-full"
+              className="absolute rounded-full opacity-65"
               style={{
                 left: '72.4%',
                 top: '18.2%',
-                width: '11%',
-                height: '7%',
+                width: '9%',
+                height: '6%',
                 mixBlendMode: 'screen',
                 background:
-                  'radial-gradient(circle, rgba(255, 224, 148, 0.72) 0%, rgba(227, 199, 122, 0.28) 44%, rgba(227, 199, 122, 0) 76%)',
+                  'radial-gradient(circle, rgba(255, 224, 148, 0.56) 0%, rgba(227, 199, 122, 0.2) 44%, rgba(227, 199, 122, 0) 76%)',
               }}
             />
           </div>

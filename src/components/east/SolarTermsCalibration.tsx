@@ -112,8 +112,16 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
     }
 
     const timer = window.setInterval(() => {
-      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
-        return;
+      if (typeof document !== 'undefined') {
+        if (document.visibilityState === 'hidden') {
+          return;
+        }
+        if (
+          typeof window !== 'undefined' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          return;
+        }
       }
       setStepCount((prev) => prev + 1);
     }, 850);
@@ -151,36 +159,36 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
           )
         }
         aria-pressed={isPinned}
-        className={`touch-target w-full text-left rounded border p-4 transition-colors cursor-pointer flex flex-col justify-between gap-2.5 ${
+        className={`touch-target w-full text-left rounded-lg border p-4 transition-colors duration-200 cursor-pointer flex flex-col justify-between gap-3 ${
           isActive
-            ? 'border-[#6fd3c1] bg-bg-elevated ring-1 ring-inset ring-[#6fd3c1]/65'
-            : 'border-metal/35 bg-bg-elevated/75 hover:border-metal/65'
+            ? 'border-jade/60 bg-surface-raised/90'
+            : 'border-jade/14 bg-bg/80 hover:border-jade/38 hover:bg-surface/85'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-ritual tracking-wider uppercase text-metal font-semibold">
+          <span className="text-xs font-ritual tracking-wider uppercase text-jade/90 font-semibold">
             {card.code}
           </span>
           <span
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xs text-[11px] font-semibold transition-opacity ${
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium transition-opacity ${
               isActive
-                ? 'bg-accent-primary text-on-accent-primary border border-[#6fd3c1] opacity-100'
-                : 'border border-metal/35 bg-bg text-text-muted opacity-65'
+                ? 'bg-jade-deep/75 text-moon border border-jade/55 opacity-100'
+                : 'border border-jade/18 bg-bg-deep/70 text-text-muted opacity-75'
             }`}
           >
             <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
-            <span>{isActive ? 'Đã xác nhận' : 'Chuẩn hóa'}</span>
+            <span>{isActive ? 'Đang đối chiếu' : 'Chuẩn hóa'}</span>
           </span>
         </div>
 
         <div className="space-y-1">
-          <h3 className="font-heading text-lg sm:text-xl font-bold text-surface-text leading-snug">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-moon leading-snug">
             {card.title}
           </h3>
           <p className="text-xs text-text-muted leading-relaxed">{card.detail}</p>
         </div>
 
-        <p className="text-[11px] text-metal border-t border-metal/20 pt-2">
+        <p className="text-xs text-jade/80 border-t border-jade/12 pt-2">
           Cung quét: {card.rangeLabel}
         </p>
       </button>
@@ -190,22 +198,22 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
   return (
     <section
       aria-label="Vòng 24 Tiết Khí và 4 Lớp Hiệu Chỉnh Lịch Pháp"
-      className="rounded border border-metal/45 bg-bg-elevated/60 p-5 sm:p-7 space-y-6"
+      className="tcc-panel p-6 sm:p-8 space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-metal/30 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-jade/16 pb-4">
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-[0.2em] text-metal font-medium">
+          <p className="tcc-eyebrow">
             Chuẩn Mực Học Thuật · Thiên Văn Lịch Pháp
           </p>
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-moon">
             Vòng 24 Tiết Khí &amp; 4 Lớp Hiệu Chỉnh Lịch Pháp
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-text-muted">
+        <div className="flex items-center gap-3 text-xs text-text-muted">
           <span>
             Kim đang quét:{' '}
-            <strong className="text-surface-text font-semibold">
+            <strong className="text-moon font-semibold">
               {activeTerm.name} ({activeTerm.lon}°)
             </strong>
           </span>
@@ -213,7 +221,7 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
             <button
               type="button"
               onClick={() => setPinnedQuadrant(null)}
-              className="touch-target px-2.5 py-1 rounded border border-metal/50 bg-bg text-metal text-xs cursor-pointer"
+              className="tcc-btn-secondary touch-target px-3 py-1 text-xs text-jade cursor-pointer"
             >
               Tiếp tục quét
             </button>
@@ -267,14 +275,14 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
             <line x1="200" y1="12" x2="200" y2="388" stroke="#2e7d73" strokeOpacity="0.24" strokeDasharray="3 4" />
             <line x1="12" y1="200" x2="388" y2="200" stroke="#2e7d73" strokeOpacity="0.24" strokeDasharray="3 4" />
 
-            {/* Cung sáng phần tư đang được kim chỉ quét qua */}
+            {/* Cung sáng phần tư đang được kim chỉ quét qua (tông linh quang ngọc lam Dạ Tiên Giới) */}
             <path
               d={quadrantArcPath(200, 200, 186, 92, quadStartDeg, quadEndDeg)}
-              fill="#e05a2b"
-              fillOpacity="0.16"
+              fill="#6fd3c1"
+              fillOpacity="0.13"
               stroke="#6fd3c1"
-              strokeWidth="1.4"
-              strokeOpacity="0.85"
+              strokeWidth="1.2"
+              strokeOpacity="0.72"
             />
 
             {/* 24 vạch và nhãn Tiết Khí */}
@@ -351,7 +359,7 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
               );
             })}
 
-            {/* Kim chỉ đỏ cam quét vòng tròn */}
+            {/* Kim chỉ tinh bàn (kim quang + mũi chu sa) quét vòng tròn */}
             <g
               className="solar-needle-rotate"
               style={{ transform: `rotate(${needleDeg}deg)` }}
@@ -361,26 +369,27 @@ export function SolarTermsCalibration({ compact = false }: { compact?: boolean }
                 x1="200"
                 y1="200"
                 x2="200"
-                y2="232"
-                stroke="#2e7d73"
-                strokeWidth="2"
+                y2="230"
+                stroke="#6fd3c1"
+                strokeOpacity="0.55"
+                strokeWidth="1.8"
                 strokeLinecap="round"
               />
-              {/* Thân kim đỏ cam */}
+              {/* Thân kim quang mảnh thanh thoát */}
               <line
                 x1="200"
                 y1="200"
                 x2="200"
-                y2="34"
-                stroke="#e05a2b"
-                strokeWidth="2.6"
+                y2="35"
+                stroke="#e3c77a"
+                strokeWidth="2.1"
                 strokeLinecap="round"
               />
-              {/* Đầu mũi tên đỏ chu sa / vàng cam */}
+              {/* Đầu mũi tên chu sa mảnh */}
               <polygon
-                points="200,22 194,38 206,38"
-                fill="#e05a2b"
-                stroke="#6fd3c1"
+                points="200,22 195,38 205,38"
+                fill="#c0392b"
+                stroke="#e3c77a"
                 strokeWidth="0.9"
               />
             </g>

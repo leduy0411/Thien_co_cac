@@ -96,12 +96,12 @@ export function EastQuickForm() {
   };
 
   return (
-    <div className="rounded border border-metal/60 bg-bg-elevated overflow-hidden">
+    <div className="tcc-panel overflow-hidden">
       {/* Thanh 3 Tab: Lập Lá Số Tử Vi | Xem Bát Tự | Gieo Quẻ Dịch */}
       <div
         role="tablist"
         aria-label="Tra cứu nhanh Huyền học Phương Đông"
-        className="grid grid-cols-3 border-b border-metal/40 bg-bg"
+        className="grid grid-cols-3 border-b border-jade/18 bg-bg-deep/75"
       >
         <button
           type="button"
@@ -113,14 +113,26 @@ export function EastQuickForm() {
             setActiveTab('tu-vi');
             playTabOrPalaceSfx();
           }}
-          className={`touch-target px-2 sm:px-4 py-3.5 text-xs sm:text-sm font-heading font-semibold flex items-center justify-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+          className={`relative touch-target px-2 sm:px-4 py-4 text-xs sm:text-sm font-heading font-semibold flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer ${
             activeTab === 'tu-vi'
-              ? 'border-metal bg-bg-elevated text-surface-text'
-              : 'border-transparent text-text-muted hover:text-surface-text'
+              ? 'bg-surface/85 text-moon'
+              : 'text-text-muted hover:text-moon hover:bg-surface/35'
           }`}
         >
-          <Compass className="w-4 h-4 text-metal shrink-0" aria-hidden="true" />
-          <span>Lập Lá Số Tử Vi</span>
+          <Compass
+            className={`w-4 h-4 shrink-0 transition-colors ${
+              activeTab === 'tu-vi' ? 'text-jade' : 'text-jade/55'
+            }`}
+            aria-hidden="true"
+          />
+          <span className="whitespace-nowrap sm:hidden">Tử Vi</span>
+          <span className="hidden sm:inline whitespace-nowrap">Lập Lá Số Tử Vi</span>
+          <span
+            aria-hidden="true"
+            className={`nav-ink-underline absolute inset-x-4 bottom-0 transition-opacity duration-200 ${
+              activeTab === 'tu-vi' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         </button>
 
         <button
@@ -133,14 +145,26 @@ export function EastQuickForm() {
             setActiveTab('bat-tu');
             playTabOrPalaceSfx();
           }}
-          className={`touch-target px-2 sm:px-4 py-3.5 text-xs sm:text-sm font-heading font-semibold flex items-center justify-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+          className={`relative touch-target px-2 sm:px-4 py-4 text-xs sm:text-sm font-heading font-semibold flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer border-x border-jade/10 ${
             activeTab === 'bat-tu'
-              ? 'border-metal bg-bg-elevated text-surface-text'
-              : 'border-transparent text-text-muted hover:text-surface-text'
+              ? 'bg-surface/85 text-moon'
+              : 'text-text-muted hover:text-moon hover:bg-surface/35'
           }`}
         >
-          <ScrollText className="w-4 h-4 text-metal shrink-0" aria-hidden="true" />
-          <span>Xem Bát Tự</span>
+          <ScrollText
+            className={`w-4 h-4 shrink-0 transition-colors ${
+              activeTab === 'bat-tu' ? 'text-jade' : 'text-jade/55'
+            }`}
+            aria-hidden="true"
+          />
+          <span className="whitespace-nowrap sm:hidden">Bát Tự</span>
+          <span className="hidden sm:inline whitespace-nowrap">Xem Bát Tự</span>
+          <span
+            aria-hidden="true"
+            className={`nav-ink-underline absolute inset-x-4 bottom-0 transition-opacity duration-200 ${
+              activeTab === 'bat-tu' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         </button>
 
         <button
@@ -153,32 +177,42 @@ export function EastQuickForm() {
             setActiveTab('gieo-que');
             playTabOrPalaceSfx();
           }}
-          className={`touch-target px-2 sm:px-4 py-3.5 text-xs sm:text-sm font-heading font-semibold flex items-center justify-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+          className={`relative touch-target px-2 sm:px-4 py-4 text-xs sm:text-sm font-heading font-semibold flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer ${
             activeTab === 'gieo-que'
-              ? 'border-metal bg-bg-elevated text-surface-text'
-              : 'border-transparent text-text-muted hover:text-surface-text'
+              ? 'bg-surface/85 text-moon'
+              : 'text-text-muted hover:text-moon hover:bg-surface/35'
           }`}
         >
-          <Coins className="w-4 h-4 text-metal shrink-0" aria-hidden="true" />
-          <span>Gieo Quẻ Dịch</span>
+          <Coins
+            className={`w-4 h-4 shrink-0 transition-colors ${
+              activeTab === 'gieo-que' ? 'text-jade' : 'text-jade/55'
+            }`}
+            aria-hidden="true"
+          />
+          <span className="whitespace-nowrap sm:hidden">Gieo Quẻ</span>
+          <span className="hidden sm:inline whitespace-nowrap">Gieo Quẻ Dịch</span>
+          <span
+            aria-hidden="true"
+            className={`nav-ink-underline absolute inset-x-4 bottom-0 transition-opacity duration-200 ${
+              activeTab === 'gieo-que' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         </button>
       </div>
 
       {/* Nội dung từng Tab */}
-      <div className="p-5 sm:p-6">
+      <div className="p-6 sm:p-8">
         {activeTab === 'tu-vi' ? (
           <form
             id="tab-panel-tuvi"
             role="tabpanel"
             aria-labelledby="tab-btn-tuvi"
             onSubmit={handleTuViSubmit}
-            className="space-y-4"
+            className="space-y-6"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <label className="block space-y-1.5">
-                <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                  Ngày Sinh (1900–2100)
-                </span>
+              <label className="block space-y-2">
+                <span className="tcc-label">Ngày sinh (1900–2100)</span>
                 <input
                   type="date"
                   min="1900-01-01"
@@ -186,25 +220,21 @@ export function EastQuickForm() {
                   required
                   value={dateStr}
                   onChange={(e) => setDateStr(e.target.value)}
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-surface-text text-sm"
+                  className="tcc-input touch-target px-3 py-2"
                 />
               </label>
 
-              <div className="space-y-1.5">
-                <span className="block text-xs uppercase tracking-wider text-metal font-medium">
-                  Hệ Lịch
-                </span>
-                <div className="grid grid-cols-2 gap-2">
+              <div className="space-y-2">
+                <span className="tcc-label">Hệ lịch</span>
+                <div className="tcc-seg-group grid-cols-2">
                   <button
                     type="button"
                     onClick={() => {
                       setCalendar('solar');
                       setIsLeapMonth(false);
                     }}
-                    className={`touch-target px-3 py-2 rounded border text-xs sm:text-sm font-medium cursor-pointer ${
-                      calendar === 'solar'
-                        ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                        : 'border-metal/40 bg-bg text-text-muted'
+                    className={`tcc-seg-btn touch-target px-3 py-2 text-xs sm:text-sm cursor-pointer ${
+                      calendar === 'solar' ? 'tcc-seg-btn-active' : ''
                     }`}
                   >
                     Dương lịch
@@ -212,10 +242,8 @@ export function EastQuickForm() {
                   <button
                     type="button"
                     onClick={() => setCalendar('lunar')}
-                    className={`touch-target px-3 py-2 rounded border text-xs sm:text-sm font-medium cursor-pointer ${
-                      calendar === 'lunar'
-                        ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                        : 'border-metal/40 bg-bg text-text-muted'
+                    className={`tcc-seg-btn touch-target px-3 py-2 text-xs sm:text-sm cursor-pointer ${
+                      calendar === 'lunar' ? 'tcc-seg-btn-active' : ''
                     }`}
                   >
                     Âm lịch
@@ -223,10 +251,8 @@ export function EastQuickForm() {
                 </div>
               </div>
 
-              <label className="block space-y-1.5">
-                <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                  Canh Giờ Sinh
-                </span>
+              <label className="block space-y-2">
+                <span className="tcc-label">Canh giờ sinh</span>
                 <select
                   disabled={unknownTime}
                   value={
@@ -242,7 +268,7 @@ export function EastQuickForm() {
                     setHour(Number.parseInt(e.target.value, 10));
                     setMinute(0);
                   }}
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text disabled:opacity-45"
+                  className="tcc-input touch-target px-3 py-2"
                 >
                   {CANH_GIO_OPTIONS.map((opt) => (
                     <option key={opt.hour} value={opt.hour}>
@@ -252,18 +278,14 @@ export function EastQuickForm() {
                 </select>
               </label>
 
-              <div className="space-y-1.5">
-                <span className="block text-xs uppercase tracking-wider text-metal font-medium">
-                  Giới Tính
-                </span>
-                <div className="grid grid-cols-2 gap-2">
+              <div className="space-y-2">
+                <span className="tcc-label">Giới tính</span>
+                <div className="tcc-seg-group grid-cols-2">
                   <button
                     type="button"
                     onClick={() => setGender('nam')}
-                    className={`touch-target px-3 py-2 rounded border text-xs sm:text-sm font-medium cursor-pointer ${
-                      gender === 'nam'
-                        ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                        : 'border-metal/40 bg-bg text-text-muted'
+                    className={`tcc-seg-btn touch-target px-3 py-2 text-xs sm:text-sm cursor-pointer ${
+                      gender === 'nam' ? 'tcc-seg-btn-active' : ''
                     }`}
                   >
                     Nam mệnh
@@ -271,10 +293,8 @@ export function EastQuickForm() {
                   <button
                     type="button"
                     onClick={() => setGender('nu')}
-                    className={`touch-target px-3 py-2 rounded border text-xs sm:text-sm font-medium cursor-pointer ${
-                      gender === 'nu'
-                        ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                        : 'border-metal/40 bg-bg text-text-muted'
+                    className={`tcc-seg-btn touch-target px-3 py-2 text-xs sm:text-sm cursor-pointer ${
+                      gender === 'nu' ? 'tcc-seg-btn-active' : ''
                     }`}
                   >
                     Nữ mệnh
@@ -283,25 +303,25 @@ export function EastQuickForm() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-jade/12">
               <div className="flex flex-wrap items-center gap-4">
-                <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+                <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={unknownTime}
                     onChange={(e) => setUnknownTime(e.target.checked)}
-                    className="w-4 h-4 accent-[#c0392b]"
+                    className="w-4 h-4 accent-[#6fd3c1]"
                   />
                   <span>Không rõ giờ sinh</span>
                 </label>
 
                 {calendar === 'lunar' ? (
-                  <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+                  <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isLeapMonth}
                       onChange={(e) => setIsLeapMonth(e.target.checked)}
-                      className="w-4 h-4 accent-[#c0392b]"
+                      className="w-4 h-4 accent-[#6fd3c1]"
                     />
                     <span>Tháng nhuận</span>
                   </label>
@@ -310,10 +330,10 @@ export function EastQuickForm() {
 
               <button
                 type="submit"
-                className="sword-sheen touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded border border-gold-muted bg-cinnabar text-on-accent-primary font-heading text-base font-semibold cursor-pointer"
+                className="jade-plaque-btn sword-sheen touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-heading text-base font-semibold cursor-pointer"
               >
                 <span>An 12 Cung Thiên Bàn Tử Vi</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-spirit-gold" aria-hidden="true" />
               </button>
             </div>
           </form>
@@ -325,13 +345,11 @@ export function EastQuickForm() {
             role="tabpanel"
             aria-labelledby="tab-btn-battu"
             onSubmit={handleBatTuSubmit}
-            className="space-y-4"
+            className="space-y-6"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <label className="block space-y-1.5">
-                <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                  Ngày Sinh (1900–2100)
-                </span>
+              <label className="block space-y-2">
+                <span className="tcc-label">Ngày sinh (1900–2100)</span>
                 <input
                   type="date"
                   min="1900-01-01"
@@ -339,25 +357,21 @@ export function EastQuickForm() {
                   required
                   value={dateStr}
                   onChange={(e) => setDateStr(e.target.value)}
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-surface-text text-sm"
+                  className="tcc-input touch-target px-3 py-2"
                 />
               </label>
 
-              <div className="space-y-1.5">
-                <span className="block text-xs uppercase tracking-wider text-metal font-medium">
-                  Hệ Lịch
-                </span>
-                <div className="grid grid-cols-2 gap-2">
+              <div className="space-y-2">
+                <span className="tcc-label">Hệ lịch</span>
+                <div className="tcc-seg-group grid-cols-2">
                   <button
                     type="button"
                     onClick={() => {
                       setCalendar('solar');
                       setIsLeapMonth(false);
                     }}
-                    className={`touch-target px-3 py-2 rounded border text-xs sm:text-sm font-medium cursor-pointer ${
-                      calendar === 'solar'
-                        ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                        : 'border-metal/40 bg-bg text-text-muted'
+                    className={`tcc-seg-btn touch-target px-3 py-2 text-xs sm:text-sm cursor-pointer ${
+                      calendar === 'solar' ? 'tcc-seg-btn-active' : ''
                     }`}
                   >
                     Dương lịch
@@ -365,10 +379,8 @@ export function EastQuickForm() {
                   <button
                     type="button"
                     onClick={() => setCalendar('lunar')}
-                    className={`touch-target px-3 py-2 rounded border text-xs sm:text-sm font-medium cursor-pointer ${
-                      calendar === 'lunar'
-                        ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                        : 'border-metal/40 bg-bg text-text-muted'
+                    className={`tcc-seg-btn touch-target px-3 py-2 text-xs sm:text-sm cursor-pointer ${
+                      calendar === 'lunar' ? 'tcc-seg-btn-active' : ''
                     }`}
                   >
                     Âm lịch
@@ -376,15 +388,13 @@ export function EastQuickForm() {
                 </div>
               </div>
 
-              <label className="block space-y-1.5">
-                <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                  Giờ Sinh (0–23)
-                </span>
+              <label className="block space-y-2">
+                <span className="tcc-label">Giờ sinh (0–23)</span>
                 <select
                   disabled={unknownTime}
                   value={hour}
                   onChange={(e) => setHour(Number.parseInt(e.target.value, 10))}
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text disabled:opacity-45"
+                  className="tcc-input touch-target px-3 py-2"
                 >
                   {Array.from({ length: 24 }, (_, h) => (
                     <option key={h} value={h}>
@@ -394,15 +404,13 @@ export function EastQuickForm() {
                 </select>
               </label>
 
-              <label className="block space-y-1.5">
-                <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                  Phút Sinh (0–59)
-                </span>
+              <label className="block space-y-2">
+                <span className="tcc-label">Phút sinh (0–59)</span>
                 <select
                   disabled={unknownTime}
                   value={minute}
                   onChange={(e) => setMinute(Number.parseInt(e.target.value, 10))}
-                  className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text disabled:opacity-45"
+                  className="tcc-input touch-target px-3 py-2"
                 >
                   {Array.from({ length: 60 }, (_, m) => (
                     <option key={m} value={m}>
@@ -413,25 +421,25 @@ export function EastQuickForm() {
               </label>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-jade/12">
               <div className="flex flex-wrap items-center gap-4">
-                <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+                <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={unknownTime}
                     onChange={(e) => setUnknownTime(e.target.checked)}
-                    className="w-4 h-4 accent-[#c0392b]"
+                    className="w-4 h-4 accent-[#6fd3c1]"
                   />
                   <span>Không rõ giờ sinh (tính 6 chữ)</span>
                 </label>
 
                 {calendar === 'lunar' ? (
-                  <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+                  <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isLeapMonth}
                       onChange={(e) => setIsLeapMonth(e.target.checked)}
-                      className="w-4 h-4 accent-[#c0392b]"
+                      className="w-4 h-4 accent-[#6fd3c1]"
                     />
                     <span>Tháng nhuận</span>
                   </label>
@@ -440,10 +448,10 @@ export function EastQuickForm() {
 
               <button
                 type="submit"
-                className="sword-sheen touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded border border-gold-muted bg-cinnabar text-on-accent-primary font-heading text-base font-semibold cursor-pointer"
+                className="jade-plaque-btn sword-sheen touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-heading text-base font-semibold cursor-pointer"
               >
                 <span>Lập Tứ Trụ &amp; Cân Bằng Ngũ Hành</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-spirit-gold" aria-hidden="true" />
               </button>
             </div>
           </form>
@@ -455,7 +463,7 @@ export function EastQuickForm() {
             role="tabpanel"
             aria-labelledby="tab-btn-que"
             onSubmit={handleHexagramSubmit}
-            className="space-y-4"
+            className="space-y-6"
           >
             <p className="text-sm text-text-muted leading-relaxed">
               Bước vào bàn gieo ba đồng tiền cổ lỗ vuông để lập Quẻ Chủ,
@@ -463,9 +471,9 @@ export function EastQuickForm() {
               đứng đầu) nếu bạn đã tự gieo xu.
             </p>
 
-            <label className="block space-y-1.5">
-              <span className="text-xs uppercase tracking-wider text-metal font-medium">
-                Mã 6 Hào Có Sẵn (Tùy Chọn · Ví Dụ 787878)
+            <label className="block space-y-2">
+              <span className="tcc-label">
+                Mã 6 hào có sẵn (tùy chọn · ví dụ 787878)
               </span>
               <input
                 type="text"
@@ -479,27 +487,27 @@ export function EastQuickForm() {
                     setCodeError(null);
                   }
                 }}
-                className="touch-target w-full px-3.5 py-2 rounded border border-metal/50 bg-bg text-surface-text text-sm font-ritual tracking-widest"
+                className="tcc-input touch-target px-4 py-3 font-ritual tracking-widest"
               />
             </label>
 
             {codeError ? (
-              <p role="alert" className="text-xs text-accent-text">
+              <p role="alert" className="text-xs text-cinnabar-text">
                 {codeError}
               </p>
             ) : null}
 
-            <div className="flex flex-wrap justify-end gap-3 pt-1">
+            <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-jade/12">
               <button
                 type="submit"
-                className="sword-sheen touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded border border-gold-muted bg-cinnabar text-on-accent-primary font-heading text-base font-semibold cursor-pointer"
+                className="jade-plaque-btn sword-sheen touch-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-heading text-base font-semibold cursor-pointer"
               >
                 <span>
                   {manualCode.trim()
                     ? 'Luận Giải Mã Quẻ Đã Nhập'
                     : 'Mở Bàn Gieo Ba Đồng Tiền Cổ'}
                 </span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-spirit-gold" aria-hidden="true" />
               </button>
             </div>
           </form>

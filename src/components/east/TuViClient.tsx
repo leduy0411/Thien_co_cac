@@ -559,13 +559,11 @@ export function TuViClient() {
       {/* Biểu mẫu lập lá số Tử Vi */}
       <form
         onSubmit={handleSubmit}
-        className="rounded border border-metal/50 bg-bg-elevated p-5 sm:p-6 space-y-5"
+        className="tcc-panel p-5 sm:p-6 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <label className="block space-y-1.5">
-            <span className="text-xs uppercase tracking-wider text-metal font-medium">
-              Ngày Sinh (1900–2100)
-            </span>
+            <span className="tcc-label">Ngày sinh (1900–2100)</span>
             <input
               type="date"
               min="1900-01-01"
@@ -573,14 +571,12 @@ export function TuViClient() {
               required
               value={dateStr}
               onChange={(e) => setDateStr(e.target.value)}
-              className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text"
+              className="tcc-input touch-target px-3 py-2"
             />
           </label>
 
           <div className="space-y-1.5">
-            <span className="block text-xs uppercase tracking-wider text-metal font-medium">
-              Hệ Lịch &amp; Giới Tính
-            </span>
+            <span className="tcc-label">Hệ lịch &amp; giới tính</span>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -588,14 +584,14 @@ export function TuViClient() {
                   setCalendar(calendar === 'solar' ? 'lunar' : 'solar');
                   if (calendar === 'lunar') setIsLeapMonth(false);
                 }}
-                className="touch-target px-2.5 py-2 rounded border border-metal/50 bg-bg text-xs sm:text-sm text-surface-text cursor-pointer"
+                className="tcc-btn-secondary touch-target px-2.5 py-2 text-xs sm:text-sm font-medium cursor-pointer"
               >
                 {calendar === 'solar' ? 'Dương lịch' : 'Âm lịch'}
               </button>
               <button
                 type="button"
                 onClick={() => setGender(gender === 'nam' ? 'nu' : 'nam')}
-                className="touch-target px-2.5 py-2 rounded border border-metal bg-accent-secondary text-on-accent-secondary text-xs sm:text-sm font-medium cursor-pointer"
+                className="tcc-seg-btn tcc-seg-btn-active touch-target px-2.5 py-2 text-xs sm:text-sm cursor-pointer"
               >
                 {gender === 'nam' ? 'Nam mệnh' : 'Nữ mệnh'}
               </button>
@@ -603,9 +599,7 @@ export function TuViClient() {
           </div>
 
           <label className="block space-y-1.5">
-            <span className="text-xs uppercase tracking-wider text-metal font-medium">
-              Giờ Sinh (Theo Canh Giờ)
-            </span>
+            <span className="tcc-label">Giờ sinh (theo canh giờ)</span>
             <select
               disabled={unknownTime}
               value={
@@ -621,7 +615,7 @@ export function TuViClient() {
                 setHour(Number.parseInt(e.target.value, 10));
                 setMinute(0);
               }}
-              className="touch-target w-full px-3 py-2 rounded border border-metal/50 bg-bg text-sm text-surface-text disabled:opacity-45"
+              className="tcc-input touch-target px-3 py-2"
             >
               {CHI_TWELVE_SLOTS.map((slot) => (
                 <option key={slot.hour} value={slot.hour}>
@@ -633,23 +627,23 @@ export function TuViClient() {
           </label>
 
           <div className="flex flex-col justify-end gap-2">
-            <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+            <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
               <input
                 type="checkbox"
                 checked={unknownTime}
                 onChange={(e) => setUnknownTime(e.target.checked)}
-                className="w-4 h-4 accent-[#c0392b]"
+                className="w-4 h-4 accent-[#6fd3c1]"
               />
               <span>Không rõ giờ sinh</span>
             </label>
 
             {calendar === 'lunar' ? (
-              <label className="touch-target inline-flex items-center gap-2 text-sm text-surface-text cursor-pointer">
+              <label className="touch-target inline-flex items-center gap-2 text-sm text-moon/90 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isLeapMonth}
                   onChange={(e) => setIsLeapMonth(e.target.checked)}
-                  className="w-4 h-4 accent-[#c0392b]"
+                  className="w-4 h-4 accent-[#6fd3c1]"
                 />
                 <span>Tháng nhuận</span>
               </label>
@@ -657,31 +651,29 @@ export function TuViClient() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-metal/25 pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-metal font-medium">Dạ Tý (23h–24h):</span>
-            <button
-              type="button"
-              onClick={() => setLateRatMode('next-day-at-23')}
-              className={`touch-target px-3 py-1.5 rounded border text-xs cursor-pointer ${
-                lateRatMode === 'next-day-at-23'
-                  ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                  : 'border-metal/40 bg-bg text-text-muted'
-              }`}
-            >
-              Đổi ngày lúc 23:00
-            </button>
-            <button
-              type="button"
-              onClick={() => setLateRatMode('same-day-until-24')}
-              className={`touch-target px-3 py-1.5 rounded border text-xs cursor-pointer ${
-                lateRatMode === 'same-day-until-24'
-                  ? 'border-metal bg-accent-secondary text-on-accent-secondary'
-                  : 'border-metal/40 bg-bg text-text-muted'
-              }`}
-            >
-              Giữ ngày cũ đến 24:00
-            </button>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-jade/14 pt-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-xs text-text-muted font-medium">Dạ Tý (23h–24h):</span>
+            <div className="tcc-seg-group grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setLateRatMode('next-day-at-23')}
+                className={`tcc-seg-btn touch-target px-3 py-1 text-xs cursor-pointer ${
+                  lateRatMode === 'next-day-at-23' ? 'tcc-seg-btn-active' : ''
+                }`}
+              >
+                Đổi ngày lúc 23:00
+              </button>
+              <button
+                type="button"
+                onClick={() => setLateRatMode('same-day-until-24')}
+                className={`tcc-seg-btn touch-target px-3 py-1 text-xs cursor-pointer ${
+                  lateRatMode === 'same-day-until-24' ? 'tcc-seg-btn-active' : ''
+                }`}
+              >
+                Giữ ngày cũ đến 24:00
+              </button>
+            </div>
           </div>
 
           <button
@@ -693,7 +685,7 @@ export function TuViClient() {
         </div>
 
         {formError ? (
-          <p role="alert" className="text-xs text-accent-text">
+          <p role="alert" className="text-xs text-cinnabar-text">
             {formError}
           </p>
         ) : null}
@@ -701,12 +693,12 @@ export function TuViClient() {
 
       {/* Cảnh báo & Ghi chú Lập Xuân - Tết */}
       {chart.warnings.length > 0 || chart.notes.length > 0 ? (
-        <div className="rounded border border-metal/50 bg-bg-elevated p-4 space-y-2 text-xs sm:text-sm">
-          <p className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-accent-text font-semibold">
+        <div className="rounded-xl border border-cinnabar-text/28 bg-cinnabar/8 p-4 space-y-2 text-xs sm:text-sm">
+          <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-cinnabar-text font-semibold">
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Ghi Chú Lập Lá Số</span>
           </p>
-          <ul className="space-y-1 text-surface-text">
+          <ul className="space-y-1 text-moon/90">
             {chart.warnings.map((w) => (
               <li key={w}>· {WARNING_LABELS[w]}</li>
             ))}
@@ -718,18 +710,18 @@ export function TuViClient() {
       ) : null}
 
       {/* Thanh điều khiển Mobile (375px): Trước / Sau & Toàn bàn */}
-      <div className="flex lg:hidden items-center justify-between gap-2 rounded border border-metal/45 bg-bg-elevated p-3">
+      <div className="flex lg:hidden items-center justify-between gap-2 tcc-panel p-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => stepMobilePalace(-1)}
             aria-label="Cung trước"
             disabled={mobileFullBoard}
-            className="touch-target inline-flex items-center justify-center rounded border border-metal/50 bg-bg px-3 text-surface-text disabled:opacity-40 cursor-pointer"
+            className="tcc-btn-secondary touch-target inline-flex items-center justify-center px-3 disabled:opacity-40 cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
-          <span className="px-2 text-xs font-medium text-surface-text">
+          <span className="px-2 text-xs font-medium text-moon">
             {mobileFullBoard
               ? 'Chế độ Toàn bàn'
               : `Cung ${orderedPalacesByRole[activeMobileRoleIndex].palaceName} (${activeMobileRoleIndex + 1}/12)`}
@@ -739,7 +731,7 @@ export function TuViClient() {
             onClick={() => stepMobilePalace(1)}
             aria-label="Cung sau"
             disabled={mobileFullBoard}
-            className="touch-target inline-flex items-center justify-center rounded border border-metal/50 bg-bg px-3 text-surface-text disabled:opacity-40 cursor-pointer"
+            className="tcc-btn-secondary touch-target inline-flex items-center justify-center px-3 disabled:opacity-40 cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -749,7 +741,7 @@ export function TuViClient() {
           type="button"
           onClick={() => setMobileFullBoard((v) => !v)}
           aria-pressed={mobileFullBoard}
-          className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal bg-accent-secondary text-on-accent-secondary text-xs font-medium cursor-pointer"
+          className="tcc-seg-btn tcc-seg-btn-active touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer"
         >
           {mobileFullBoard ? (
             <>
@@ -771,13 +763,13 @@ export function TuViClient() {
           {/* Tóm tắt Trung Cung trên Mobile + Ấn triện đóng xuống */}
           <div
             key={`mobile-seal-${chartSignatureKey}`}
-            className="rounded border border-metal/50 bg-bg-elevated p-4 flex items-center justify-between gap-3"
+            className="tcc-panel p-4 flex items-center justify-between gap-3"
           >
             <div className="space-y-1 text-xs">
-              <p className="text-metal font-semibold uppercase tracking-wider">
+              <p className="text-jade font-semibold uppercase tracking-wider">
                 {chart.gender === 'nam' ? 'Nam Mệnh' : 'Nữ Mệnh'} · {chart.cucName}
               </p>
-              <p className="text-surface-text font-heading text-lg font-bold">
+              <p className="text-moon font-heading text-lg font-bold">
                 {chart.lunarDay.yearPillar.name} · {chart.menhElementName}
               </p>
               <p className="text-text-muted">
@@ -860,7 +852,7 @@ export function TuViClient() {
             mobileFullBoard ? 'block overflow-x-auto pb-2' : 'hidden lg:block'
           }`}
         >
-          <div className="halo-jade relative min-w-[760px] rounded-md border border-jade/45 bg-bg-deep p-2.5 shadow-[0_0_38px_-14px_rgba(111,211,193,0.34)]">
+          <div className="relative min-w-[760px] rounded-xl border border-jade/25 bg-bg-deep p-3 shadow-[0_18px_40px_-24px_rgba(5,8,15,0.92)]">
             {/* Lập xong lá số: trận pháp bừng sáng linh quang một lần rồi dịu xuống */}
             <div
               key={`formation-ignite-${chartSignatureKey}-${chartCompletionPulse}`}
@@ -938,7 +930,7 @@ export function TuViClient() {
             </svg>
 
             {/* Toàn bộ nội dung chữ, thẻ 12 Cung và Ô Trung Tâm ở lớp z-10 với nền đặc (không bị tia cắt ngang) */}
-            <div className="relative z-10 grid grid-cols-4 grid-rows-4 gap-1.5">
+            <div className="relative z-10 grid grid-cols-4 grid-rows-4 gap-2">
               {chart.palaces.map((palace) => {
                 const pos = CHI_GRID_POS[palace.chiIndex];
                 const isSelected = palace.chiIndex === activeChi;
@@ -1197,19 +1189,19 @@ export function TuViClient() {
         {/* Cột phải (3/12 trên màn lớn): Khối Nhận diện Cách Cục */}
         <aside
           aria-label="Nhận diện Cách Cục Lá Số"
-          className="xl:col-span-3 rounded border border-metal/50 bg-bg-elevated p-4 sm:p-5 space-y-4"
+          className="xl:col-span-3 tcc-panel p-4 sm:p-5 space-y-4"
         >
-          <div className="flex items-start justify-between gap-2 border-b border-metal/30 pb-3">
+          <div className="flex items-start justify-between gap-2 border-b border-jade/16 pb-3">
             <div>
-              <p className="text-[11px] uppercase tracking-widest text-metal font-medium inline-flex items-center gap-1.5">
+              <p className="tcc-eyebrow inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Tam Phương Tứ Chính</span>
               </p>
-              <h3 className="font-heading text-xl font-bold text-surface-text mt-0.5">
+              <h3 className="font-heading text-xl font-bold text-moon mt-0.5">
                 Nhận Diện Cách Cục
               </h3>
             </div>
-            <span className="px-2 py-0.5 rounded bg-accent-primary text-on-accent-primary border border-metal text-xs font-semibold shrink-0">
+            <span className="px-2.5 py-0.5 rounded-full bg-jade-deep/65 text-moon border border-jade/55 text-xs font-semibold shrink-0">
               {matchedPatternCount} Khớp
             </span>
           </div>
@@ -1218,22 +1210,22 @@ export function TuViClient() {
             {patternMatches.map((pattern) => (
               <div
                 key={pattern.id}
-                className={`rounded border p-3 space-y-1.5 transition-colors ${
+                className={`rounded-lg border p-3 space-y-2 transition-colors ${
                   pattern.matched
-                    ? 'border-metal bg-bg ring-1 ring-inset ring-accent-primary/45'
-                    : 'border-metal/25 bg-bg/50 opacity-75'
+                    ? 'border-jade/45 bg-surface-raised/80'
+                    : 'border-jade/12 bg-bg/55 opacity-75'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-heading text-base font-bold text-surface-text leading-snug">
+                  <h4 className="font-heading text-base font-bold text-moon leading-snug">
                     {pattern.name}
                   </h4>
                   {pattern.matched ? (
-                    <span className="animate-seal-stamp px-2 py-0.5 rounded-xs bg-accent-primary text-on-accent-primary border border-metal text-[11px] font-bold uppercase tracking-wider shrink-0">
+                    <span className="animate-seal-stamp px-2 py-0.5 rounded-md bg-jade-deep/70 text-moon border border-jade/50 text-xs font-semibold shrink-0">
                       Khớp
                     </span>
                   ) : (
-                    <span className="px-1.5 py-0.5 rounded-xs border border-metal/30 text-[10px] text-text-muted shrink-0">
+                    <span className="px-2 py-0.5 rounded-md border border-jade/16 text-xs text-text-muted shrink-0">
                       Không khớp
                     </span>
                   )}
@@ -1244,7 +1236,7 @@ export function TuViClient() {
                 </p>
 
                 {pattern.matched && pattern.matchedPalaces.length > 0 ? (
-                  <p className="text-[11px] text-metal pt-1 border-t border-metal/20">
+                  <p className="text-xs text-jade pt-2 border-t border-jade/14">
                     Hội tại: {pattern.matchedPalaces.join(' · ')}
                   </p>
                 ) : null}
@@ -1260,20 +1252,20 @@ export function TuViClient() {
           role="dialog"
           aria-modal="false"
           aria-label={`Chi tiết sao ${inspectedStar.star.name}`}
-          className="rounded border-2 border-metal bg-bg-elevated p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="tcc-panel border-jade/40 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="space-y-1">
-            <p className="text-xs uppercase tracking-wider text-metal font-medium">
+            <p className="tcc-eyebrow">
               Cung {inspectedStar.palaceName} ({inspectedStar.chiName}) ·{' '}
               {inspectedStar.star.kind === 'chinh-tinh' ? 'Chính Tinh' : 'Phụ Tinh'}
             </p>
-            <h3 className="font-heading text-2xl font-bold text-surface-text flex flex-wrap items-center gap-2">
+            <h3 className="font-heading text-2xl font-bold text-moon flex flex-wrap items-center gap-2">
               <span>{inspectedStar.star.name}</span>
               {inspectedStar.star.brightness ? (
                 <BrightnessSealStamp code={inspectedStar.star.brightness} />
               ) : null}
               {inspectedStar.star.tuHoa ? (
-                <span className="text-sm text-metal">
+                <span className="text-sm text-jade">
                   · {TU_HOA_BADGE[inspectedStar.star.tuHoa].label}
                 </span>
               ) : null}
@@ -1293,7 +1285,7 @@ export function TuViClient() {
             {inspectedStar.star.kind === 'chinh-tinh' ? (
               <Link
                 href={`/phuong-dong/sao/${inspectedStar.star.id}`}
-                className="touch-target inline-flex items-center px-4 py-2 rounded border border-metal bg-accent-primary text-on-accent-primary text-xs sm:text-sm font-medium"
+                className="jade-plaque-btn sword-sheen touch-target inline-flex items-center px-4 py-2 text-xs sm:text-sm font-medium"
               >
                 Mở hồ sơ sao {inspectedStar.star.name} →
               </Link>
@@ -1302,7 +1294,7 @@ export function TuViClient() {
               type="button"
               onClick={() => setInspectedStar(null)}
               aria-label="Đóng chi tiết sao"
-              className="touch-target inline-flex items-center justify-center rounded border border-metal/50 bg-bg px-3 text-surface-text cursor-pointer"
+              className="tcc-btn-secondary touch-target inline-flex items-center justify-center px-3 cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -1314,23 +1306,23 @@ export function TuViClient() {
       <section
         key={`palace-panel-${activeChi}-${chartSignatureKey}`}
         aria-label={`Giải thích chi tiết cung ${selectedPalaceDetail.palaceName}`}
-        className="animate-reveal-once rounded border border-gold-muted/55 bg-surface p-5 sm:p-6 space-y-5"
+        className="animate-reveal-once tcc-panel p-5 sm:p-6 space-y-5"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-metal/30 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-jade/16 pb-4">
           <div className="space-y-1">
-            <p className="text-xs uppercase tracking-[0.2em] text-metal font-medium">
+            <p className="tcc-eyebrow">
               Giải Mã Cung Đang Chọn Trên Thiên Bàn · Bấm Vào Từng Cung Để Đổi
             </p>
-            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text flex flex-wrap items-center gap-2.5">
+            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-moon flex flex-wrap items-center gap-2.5">
               <span>
                 Cung {selectedPalaceDetail.palaceName} (Tọa {selectedPalaceDetail.chiName})
               </span>
               {selectedPalaceDetail.isThan ? (
-                <span className="px-2.5 py-0.5 rounded bg-accent-primary text-on-accent-primary text-xs font-semibold">
+                <span className="px-2.5 py-0.5 rounded-md bg-cinnabar text-on-accent-primary text-xs font-semibold">
                   Thân Cư Tại Đây
                 </span>
               ) : null}
-              <span className="px-2.5 py-0.5 rounded border border-metal/50 text-xs text-metal font-medium">
+              <span className="px-2.5 py-0.5 rounded-md border border-jade/30 bg-bg/80 text-xs text-jade font-medium tabular-figures">
                 Đại vận {selectedPalaceDetail.daiHanAge} tuổi
               </span>
             </h3>
@@ -1341,20 +1333,20 @@ export function TuViClient() {
         </div>
 
         {selectedPalaceDetail.tuanTrietNote ? (
-          <div className="rounded border border-metal/40 bg-bg px-4 py-3 text-xs sm:text-sm text-surface-text">
-            <strong className="text-metal">Ảnh hưởng Tuần / Triệt: </strong>
+          <div className="tcc-subcard border-jade/28 px-4 py-3 text-xs sm:text-sm text-moon/92">
+            <strong className="text-jade">Ảnh hưởng Tuần / Triệt: </strong>
             {selectedPalaceDetail.tuanTrietNote}
           </div>
         ) : null}
 
         {/* Bảng giải thích từng sao tọa thủ trong cung */}
         <div className="space-y-2.5">
-          <h4 className="font-heading text-lg font-bold text-metal">
+          <h4 className="font-heading text-lg font-bold text-jade">
             Vai Trò &amp; Trạng Thái Từng Sao Tọa Thủ Tại Cung {selectedPalaceDetail.palaceName}
           </h4>
 
           {selectedPalaceDetail.starsBreakdown.length === 0 ? (
-            <p className="rounded border border-metal/30 bg-bg p-4 text-xs sm:text-sm text-text-muted">
+            <p className="tcc-subcard p-4 text-xs sm:text-sm text-text-muted">
               Cung này hiện Vô Chính Diệu và không có phụ tinh trọng yếu đóng trực tiếp — sức mạnh của cung dựa chủ yếu vào các sao từ cung đối diện xung chiếu sang.
             </p>
           ) : (
@@ -1362,20 +1354,20 @@ export function TuViClient() {
               {selectedPalaceDetail.starsBreakdown.map((st) => (
                 <div
                   key={st.id}
-                  className="rounded border border-metal/35 bg-bg p-3.5 space-y-1.5"
+                  className="tcc-subcard p-3.5 space-y-1.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-heading text-lg font-bold text-surface-text">
+                    <span className="font-heading text-lg font-bold text-moon">
                       {st.name}
                     </span>
-                    <span className="px-2 py-0.5 rounded border border-metal/45 text-[11px] text-metal font-medium">
+                    <span className="px-2 py-0.5 rounded-md border border-jade/25 bg-surface/80 text-[11px] text-jade font-medium">
                       {st.kindLabel}
                     </span>
                   </div>
-                  <p className="text-[11px] text-accent-text font-medium">
+                  <p className="text-[11px] text-cinnabar-text font-medium">
                     {st.stateLabel}
                   </p>
-                  <p className="text-xs sm:text-sm text-surface-text/90 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-moon/90 leading-relaxed">
                     {st.explanation}
                   </p>
                 </div>
@@ -1385,21 +1377,21 @@ export function TuViClient() {
         </div>
 
         {/* Các cung Tam Phương Tứ Chính đang hội chiếu về */}
-        <div className="space-y-2.5 pt-2 border-t border-metal/25">
-          <h4 className="font-heading text-lg font-bold text-metal">
+        <div className="space-y-2.5 pt-3 border-t border-jade/14">
+          <h4 className="font-heading text-lg font-bold text-jade">
             Ba Cung Tam Phương Tứ Chính Chiếu Về Cung {selectedPalaceDetail.palaceName}
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {selectedPalaceDetail.conjoinedPalaces.map((cp) => (
               <div
                 key={`${cp.relation}-${cp.chiName}`}
-                className="rounded border border-metal/30 bg-bg p-3.5 space-y-1"
+                className="tcc-subcard p-3.5 space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-heading text-base font-bold text-surface-text">
+                  <span className="font-heading text-base font-bold text-moon">
                     Cung {cp.palaceName} ({cp.chiName})
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-accent-secondary text-on-accent-secondary text-[10px] font-semibold">
+                  <span className="px-2 py-0.5 rounded-md border border-jade/30 bg-jade-deep/40 text-moon text-[10px] font-semibold">
                     {cp.relation}
                   </span>
                 </div>
@@ -1559,20 +1551,20 @@ export function TuViClient() {
       {/* Bảng Sách Cổ Giấy Dó Kẻ Cột Dọc: Tổng hợp 14 Chính Tinh & Dấu Triện Độ Sáng */}
       <section
         aria-label="Sách cổ tổng hợp 14 Chính Tinh trên lá số"
-        className="rounded border border-metal/50 bg-bg-elevated p-5 sm:p-6 space-y-4 antique-book-columns"
+        className="tcc-panel p-5 sm:p-6 space-y-4 antique-book-columns"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-metal/30 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-jade/16 pb-3">
           <div>
-            <p className="text-xs uppercase tracking-widest text-metal font-medium">
+            <p className="tcc-eyebrow">
               Cổ Thư Tinh Diệu · Đóng Dấu Độ Sáng Theo Nhịp
             </p>
-            <h3 className="font-heading text-xl sm:text-2xl font-bold text-surface-text">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-moon">
               14 Chính Tinh Tọa Thủ Trên Lá Số Hiện Hành
             </h3>
           </div>
           <Link
             href="/phuong-dong/sao"
-            className="text-xs text-metal underline hover:text-surface-text"
+            className="text-xs text-jade underline underline-offset-4 hover:text-moon transition-colors"
           >
             Xem trọn bộ Cẩm Nang 14 Chính Tinh →
           </Link>
@@ -1618,10 +1610,10 @@ export function TuViClient() {
       </section>
 
       {/* Lịch sử tra cứu riêng tư trên thiết bị */}
-      <div className="rounded border border-metal/40 bg-bg-elevated p-5 space-y-3">
+      <div className="tcc-panel p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-heading text-lg font-bold text-surface-text">
+            <h3 className="font-heading text-lg font-bold text-moon">
               Lá Số Tử Vi Đã Lưu
             </h3>
             <p className="text-xs text-text-muted">
@@ -1632,7 +1624,7 @@ export function TuViClient() {
             <button
               type="button"
               onClick={() => saveHistoryList([])}
-              className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-metal/45 bg-bg text-xs text-accent-text cursor-pointer"
+              className="tcc-btn-danger-ghost touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Xóa tất cả</span>
@@ -1643,11 +1635,11 @@ export function TuViClient() {
         {history.length === 0 ? (
           <p className="text-xs text-text-muted">Chưa có lá số nào được lưu.</p>
         ) : (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {history.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-2 rounded border border-metal/30 bg-bg px-3 py-2"
+                className="tcc-subcard tcc-subcard-hover flex items-center justify-between gap-2 px-3.5 py-2"
               >
                 <button
                   type="button"
@@ -1658,7 +1650,7 @@ export function TuViClient() {
                   }
                   className="touch-target text-left min-w-0 cursor-pointer"
                 >
-                  <p className="text-sm font-heading font-semibold text-surface-text truncate">
+                  <p className="text-sm font-heading font-semibold text-moon truncate">
                     {item.cucName}
                   </p>
                   <p className="text-[11px] text-text-muted truncate">{item.label}</p>
@@ -1669,7 +1661,7 @@ export function TuViClient() {
                   onClick={() =>
                     saveHistoryList(history.filter((h) => h.id !== item.id))
                   }
-                  className="touch-target px-2 text-text-muted hover:text-accent-text cursor-pointer"
+                  className="touch-target px-2 text-text-muted hover:text-cinnabar-text cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -1708,45 +1700,45 @@ function PalaceCard({
   onSelect: () => void;
   onInspectStar: (star: TuViStarPlacement) => void;
 }) {
-  // Mỗi cung là một Ngọc Bài (.jade-tile) nền đặc (không bán trong suốt) để tia SVG z-0 không bao giờ cắt xuyên chữ
+  // Mỗi cung là một Ngọc Bài (.jade-tile) nền đặc 1px tinh tế (không phát sáng chồng chéo giữa nhiều cung)
   const borderClasses = tuHoaHighlight
-    ? 'border-jade !bg-surface-raised ring-2 ring-inset ring-jade shadow-[0_0_24px_-4px_rgba(111,211,193,0.58)]'
+    ? 'border-spirit-gold/80 !bg-surface-raised ring-1 ring-inset ring-spirit-gold/45'
     : isSelected
-      ? 'border-jade !bg-surface-raised ring-1 ring-inset ring-jade shadow-[0_0_18px_-4px_rgba(111,211,193,0.42)]'
+      ? 'border-jade/80 !bg-surface-raised ring-1 ring-inset ring-jade/45'
       : relationTag === 'Xung Chiếu'
-        ? 'border-cinnabar-text/85 !bg-surface-raised ring-1 ring-inset ring-cinnabar-text/55 shadow-[0_0_18px_-4px_rgba(240,113,103,0.36)]'
+        ? 'border-cinnabar-text/60 !bg-surface-raised'
         : relationTag === 'Tam Hợp'
-          ? 'border-jade/85 !bg-surface-raised ring-1 ring-inset ring-jade/60 shadow-[0_0_18px_-4px_rgba(111,211,193,0.4)]'
-          : 'border-jade/30 !bg-surface hover:border-jade/70';
+          ? 'border-jade/55 !bg-surface-raised'
+          : 'border-jade/20 !bg-surface hover:border-jade/55';
 
   return (
     <article
-      className={`jade-tile h-full min-h-[145px] p-2.5 flex flex-col justify-between gap-2 transition-all duration-300 ${borderClasses}`}
+      className={`jade-tile h-full min-h-[144px] p-3 flex flex-col justify-between gap-2 transition-colors duration-200 ${borderClasses}`}
     >
       {/* Đầu cung: Tên cung + Địa Chi + Nút chọn */}
-      <div className="flex items-start justify-between gap-1 border-b border-metal/20 pb-1.5">
+      <div className="flex items-start justify-between gap-1 border-b border-jade/16 pb-1.5">
         <button
           type="button"
           onClick={onSelect}
           aria-pressed={isSelected}
           className="text-left focus-visible:rounded cursor-pointer"
         >
-          <span className="font-heading text-sm font-bold text-surface-text uppercase">
+          <span className="font-heading text-sm font-bold text-moon uppercase">
             {palace.palaceName}
           </span>
           {palace.isThan ? (
-            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-accent-primary text-on-accent-primary text-[10px] font-medium">
+            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-cinnabar text-on-accent-primary text-[10px] font-semibold">
               THÂN
             </span>
           ) : null}
           {relationTag ? (
-            <span className="block text-[10px] text-metal font-medium">
+            <span className="block text-[10px] text-jade font-medium">
               {relationTag}
             </span>
           ) : null}
         </button>
 
-        <span className="text-[11px] font-medium text-metal shrink-0">
+        <span className="text-[11px] font-medium text-jade/85 shrink-0">
           {palace.chiName}
         </span>
       </div>
@@ -1763,7 +1755,7 @@ function PalaceCard({
                 type="button"
                 onClick={() => onInspectStar(star)}
                 aria-label={`Xem sao ${star.name}`}
-                className="px-1.5 py-0.5 rounded border border-metal/45 bg-bg text-xs font-semibold text-surface-text hover:border-metal cursor-pointer"
+                className="px-1.5 py-0.5 rounded-md border border-jade/28 bg-bg/95 text-xs font-semibold text-moon hover:border-jade/75 transition-colors cursor-pointer"
               >
                 {star.name}
                 {star.brightness ? ` (${star.brightness})` : ''}
@@ -1782,7 +1774,7 @@ function PalaceCard({
               onClick={() => onInspectStar(star)}
               aria-label={`Xem phụ tinh ${star.name}`}
               className={`text-[11px] px-1 rounded hover:underline cursor-pointer ${
-                star.nature === 'hung' ? 'text-accent-text' : 'text-text-muted'
+                star.nature === 'hung' ? 'text-cinnabar-text' : 'text-text-muted'
               }`}
             >
               {star.name}
@@ -1793,18 +1785,18 @@ function PalaceCard({
       </div>
 
       {/* Chân cung: Đại Hạn, Tiểu Hạn, Tuần/Triệt */}
-      <div className="flex items-center justify-between gap-1 border-t border-metal/20 pt-1 text-[10px] text-text-muted">
-        <span className="font-ritual font-bold text-metal">
+      <div className="flex items-center justify-between gap-1 border-t border-jade/14 pt-1 text-[10px] text-text-muted tabular-figures">
+        <span className="font-ritual font-bold text-jade/90">
           ĐH {palace.daiHanAge}
         </span>
         <div className="flex items-center gap-1">
           {palace.hasTuan ? (
-            <span className="px-1 rounded bg-accent-secondary text-on-accent-secondary">
+            <span className="px-1 rounded bg-jade-deep/65 text-moon font-medium">
               TUẦN
             </span>
           ) : null}
           {palace.hasTriet ? (
-            <span className="px-1 rounded bg-accent-primary text-on-accent-primary">
+            <span className="px-1 rounded bg-cinnabar text-on-accent-primary font-medium">
               TRIỆT
             </span>
           ) : null}

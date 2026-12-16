@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Sparkles } from 'lucide-react';
 import { BrandLogo } from '@/components/shell/BrandLogo';
 import { FooterHorizon } from '@/components/shell/FooterHorizon';
-import { useRealmShell } from '@/components/shell/RealmShellProvider';
+import { useAudio } from '@/components/audio/AudioProvider';
 
 const FOOTER_LINKS = [
   { label: 'Giới thiệu', href: '/gioi-thieu' },
@@ -14,7 +13,7 @@ const FOOTER_LINKS = [
 ] as const;
 
 export function SiteFooter() {
-  const { motionReduced, toggleMotion } = useRealmShell();
+  const { isMuted, setAudioMuted } = useAudio();
 
   return (
     <footer className="relative safe-bottom">
@@ -22,51 +21,61 @@ export function SiteFooter() {
       <FooterHorizon />
 
       <div className="bg-bg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
-        <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-2">
-          <BrandLogo compact showSubtitle={false} />
-          <p>
-            Nội dung mang tính tham khảo văn hóa, giải trí. Dữ liệu tra cứu không gửi lên máy chủ.
-          </p>
-        </div>
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+          <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-2">
+            <BrandLogo compact showSubtitle={false} />
+            <p>
+              Nội dung mang tính tham khảo văn hóa, giải trí. Dữ liệu tra cứu không gửi lên máy chủ.
+            </p>
+          </div>
 
-        {/* Lựa chọn: Âm thanh nền & Hiệu ứng chuyển động */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleMotion}
-            aria-pressed={!motionReduced}
-            aria-label={
-              motionReduced
-                ? 'Hiệu ứng chuyển động đang ở mức nhẹ, bấm để bật đầy đủ'
-                : 'Hiệu ứng chuyển động đang bật, bấm để chuyển sang mức nhẹ'
-            }
-            className="touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-jade/25 bg-surface/60 text-xs text-text-muted hover:text-moon hover:border-jade/55 transition-colors cursor-pointer"
-          >
-            <Sparkles
-              className={`w-3.5 h-3.5 ${motionReduced ? 'text-text-muted' : 'text-jade'}`}
-              aria-hidden="true"
-            />
-            <span>
-              Hiệu ứng chuyển động:{' '}
-              <strong className={motionReduced ? 'text-moon' : 'text-jade'}>
-                {motionReduced ? 'Tối giản' : 'Đang bật'}
-              </strong>
-            </span>
-          </button>
-        </div>
+          <div className="flex flex-col sm:items-end items-center gap-2">
+            <nav aria-label="Liên kết pháp lý" className="flex flex-wrap items-center justify-center gap-2">
+              {FOOTER_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="touch-target inline-flex items-center px-2 text-text-muted hover:text-moon underline-offset-4 hover:underline"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-        <nav aria-label="Liên kết pháp lý" className="flex flex-wrap items-center justify-center gap-2">
-          {FOOTER_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="touch-target inline-flex items-center px-2.5 text-text-muted hover:text-moon underline-offset-4 hover:underline"
+            {/* Điều khiển âm thanh kín đáo ở chân trang (đáp ứng nhu cầu tắt tiếng & khả năng truy cập) */}
+            <div
+              role="group"
+              aria-label="Điều khiển âm thanh"
+              className="inline-flex items-center gap-1.5 text-sm text-text-muted"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+              <span>Âm thanh:</span>
+              <button
+                type="button"
+                aria-pressed={!isMuted}
+                onClick={() => setAudioMuted(false)}
+                className={`px-1.5 py-1 rounded transition-colors cursor-pointer ${
+                  !isMuted
+                    ? 'text-moon font-medium underline underline-offset-4 decoration-jade/70'
+                    : 'text-text-muted hover:text-moon'
+                }`}
+              >
+                Bật
+              </button>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                aria-pressed={isMuted}
+                onClick={() => setAudioMuted(true)}
+                className={`px-1.5 py-1 rounded transition-colors cursor-pointer ${
+                  isMuted
+                    ? 'text-moon font-medium underline underline-offset-4 decoration-jade/70'
+                    : 'text-text-muted hover:text-moon'
+                }`}
+              >
+                Tắt
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

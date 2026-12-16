@@ -36,6 +36,61 @@
   --on-accent-primary: #fff8eb;
   --on-accent-secondary: #f4faf9;
   --ink-on-surface: #0a0f1a;
+
+  /* Vai trò màu biên & trạng thái (ánh xạ 100% về bảng màu Dạ Tiên Giới gốc) */
+  --border-subtle: rgba(111, 211, 193, 0.14);
+  --border-default: rgba(111, 211, 193, 0.22);
+  --border-strong: rgba(111, 211, 193, 0.56);
+  --status-success: var(--jade);
+  --status-warn: var(--spirit-gold);
+  --status-danger: var(--cinnabar-text);
+
+  /* Thang khoảng cách chuẩn 4/8px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Thang bo góc chuẩn (6, 10, 14, 20px) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Thang bóng đổ 3 mức mềm mại */
+  --shadow-sm: 0 4px 14px -8px rgba(5, 8, 15, 0.72);
+  --shadow-md: 0 12px 32px -18px rgba(5, 8, 15, 0.85);
+  --shadow-lg: 0 22px 48px -22px rgba(5, 8, 15, 0.94);
+
+  /* Thang z-index có tên rõ ràng */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-header: 30;
+  --z-dropdown: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Thang chữ co giãn bằng clamp() (body >= 16px, small >= 14px) */
+  --text-display: clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem);
+  --text-h1: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+  --text-h2: clamp(1.5rem, 1.28rem + 0.9vw, 2rem);
+  --text-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --text-body: clamp(1rem, 0.98rem + 0.12vw, 1.0625rem);
+  --text-small: clamp(0.875rem, 0.86rem + 0.08vw, 0.9375rem);
+
+  /* Thời lượng & easing chuyển động chuẩn */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -63,6 +118,18 @@
   --color-on-accent-primary: var(--on-accent-primary);
   --color-on-accent-secondary: var(--on-accent-secondary);
   --color-ink-on-surface: var(--ink-on-surface);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --radius-token-sm: var(--radius-sm);
+  --radius-token-md: var(--radius-md);
+  --radius-token-lg: var(--radius-lg);
+  --radius-token-xl: var(--radius-xl);
+
+  --shadow-token-sm: var(--shadow-sm);
+  --shadow-token-md: var(--shadow-md);
+  --shadow-token-lg: var(--shadow-lg);
 
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-serif: var(--font-cormorant), Georgia, serif;
@@ -72,12 +139,19 @@
 }
 
 html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--moon);
   font-family: var(--font-body);
   -webkit-text-size-adjust: 100%;
   scrollbar-width: thin;
   scrollbar-color: #24364d var(--bg-deep);
+}
+
+::selection {
+  background-color: rgba(111, 211, 193, 0.28);
+  color: var(--moon);
 }
 
 /* Toàn trang dùng trực tiếp nền giấy tối có vân sợi (giay-toi.webp, opacity 1, repeat),
@@ -98,7 +172,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: var(--z-bg);
   pointer-events: none;
   background-color: var(--bg);
   background-image: url("/images/giay-toi.webp");
@@ -135,11 +209,54 @@ time {
   font-feature-settings: "trad" 1, "fwid" 1;
 }
 
-/* Vùng đọc nội dung dài yên tĩnh: tối thiểu 16px trên mobile, line-height 1.7 */
+/* Vùng đọc nội dung dài yên tĩnh: tối thiểu 16px, line-height 1.7, độ rộng dòng 60–75 ký tự */
 .reading-text {
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.7;
   color: var(--moon);
+}
+
+.reading-measure {
+  max-width: 70ch;
+}
+
+/* Thang chữ co giãn chuẩn theo vai trò */
+.type-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+}
+
+.type-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  line-height: 1.18;
+  letter-spacing: 0.025em;
+}
+
+.type-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+}
+
+.type-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.type-small {
+  font-size: var(--text-small);
+  line-height: 1.55;
 }
 
 /* ==========================================================================
@@ -470,21 +587,24 @@ time {
   }
 }
 
-/* Nút hành động chính dạng "ngọc bài" (bo góc kiểu ngọc bội, nền --surface, viền --jade, ánh ngọc nhẹ) */
+/* Nút hành động chính dạng "ngọc bài" (bo góc kiểu ngọc bội, nền --surface, viền mảnh --jade + chỉ kim quang <5%) */
 .jade-plaque-btn {
   position: relative;
   background: linear-gradient(
     180deg,
-    rgba(26, 38, 56, 0.92) 0%,
-    rgba(18, 27, 42, 0.96) 100%
+    rgba(26, 38, 56, 0.94) 0%,
+    rgba(18, 27, 42, 0.98) 100%
   );
-  border: 1px solid rgba(111, 211, 193, 0.72);
+  border: 1px solid rgba(111, 211, 193, 0.56);
   border-radius: 12px 4px 12px 4px;
   box-shadow:
-    inset 0 0 0 1px rgba(111, 211, 193, 0.18),
-    inset 0 0 18px -6px rgba(111, 211, 193, 0.22),
-    0 8px 24px -10px rgba(5, 8, 15, 0.8);
+    inset 0 1px 0 rgba(227, 199, 122, 0.24),
+    0 8px 24px -12px rgba(5, 8, 15, 0.84);
   color: var(--moon);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
 }
 
 .jade-plaque-btn::before {
@@ -492,8 +612,173 @@ time {
   position: absolute;
   inset: 3px;
   border-radius: 9px 2px 9px 2px;
-  border: 1px solid rgba(111, 211, 193, 0.28);
+  border: 1px solid rgba(227, 199, 122, 0.28);
   pointer-events: none;
+  transition: border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jade-plaque-btn:hover {
+    border-color: rgba(227, 199, 122, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(227, 199, 122, 0.36),
+      0 10px 26px -12px rgba(5, 8, 15, 0.9);
+  }
+  .jade-plaque-btn:hover::before {
+    border-color: rgba(227, 199, 122, 0.5);
+  }
+}
+
+/* ==========================================================================
+   HỆ KHUNG & ĐIỀU KHIỂN ĐỒNG BỘ "DẠ TIÊN GIỚI"
+   (Viền mảnh tinh tế, chiều sâu mực đêm, bo góc phân cấp 12px -> 8px -> 6px)
+   ========================================================================== */
+.tcc-panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 30, 46, 0.94) 0%,
+    rgba(14, 22, 35, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(232, 238, 242, 0.06),
+    var(--shadow-md);
+}
+
+.tcc-subcard {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(10, 15, 26, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 238, 242, 0.04),
+    var(--shadow-sm);
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.tcc-subcard-hover:hover {
+  border-color: rgba(111, 211, 193, 0.38);
+  background: rgba(18, 27, 42, 0.92);
+}
+
+.tcc-input {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background-color: rgba(7, 11, 20, 0.92);
+  color: var(--moon);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.tcc-input:hover:not(:disabled) {
+  border-color: rgba(111, 211, 193, 0.42);
+}
+
+.tcc-input:focus {
+  outline: none;
+  border-color: rgba(111, 211, 193, 0.82);
+  box-shadow: 0 0 0 3px rgba(111, 211, 193, 0.14);
+}
+
+.tcc-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tcc-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.tcc-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jade);
+}
+
+.tcc-seg-group {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(111, 211, 193, 0.16);
+  background-color: rgba(7, 11, 20, 0.9);
+}
+
+.tcc-seg-btn {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.tcc-seg-btn:hover {
+  color: var(--moon);
+  background-color: rgba(26, 38, 56, 0.55);
+}
+
+.tcc-seg-btn-active {
+  border-color: rgba(111, 211, 193, 0.58);
+  background: linear-gradient(
+    180deg,
+    rgba(46, 125, 115, 0.52) 0%,
+    rgba(26, 70, 74, 0.62) 100%
+  );
+  color: var(--moon);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(232, 238, 242, 0.12);
+}
+
+.tcc-btn-secondary {
+  border-radius: 8px;
+  border: 1px solid rgba(111, 211, 193, 0.28);
+  background-color: rgba(10, 15, 26, 0.88);
+  color: var(--moon);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.tcc-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(111, 211, 193, 0.65);
+  background-color: rgba(26, 38, 56, 0.92);
+  box-shadow: 0 0 18px -8px rgba(111, 211, 193, 0.4);
+}
+
+.tcc-btn-danger-ghost {
+  border-radius: 8px;
+  border: 1px solid rgba(240, 113, 103, 0.3);
+  background-color: rgba(10, 15, 26, 0.84);
+  color: var(--cinnabar-text);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.tcc-btn-danger-ghost:hover {
+  border-color: rgba(240, 113, 103, 0.62);
+  background-color: rgba(192, 57, 43, 0.16);
 }
 
 /* Chữ Hán nền & nhãn phụ viết dọc cổ phong */
@@ -1433,161 +1718,87 @@ a,
   animation-play-state: paused;
 }
 
-/* Chế độ giảm chuyển động:
-   - Kích hoạt theo hệ điều hành (trừ khi người dùng bật tay data-motion="on") HOẶC khi người dùng tắt tay (data-motion="off").
-   - Tắt xoay, parallax, trôi nhanh, đốm bay; NHƯNG giữ vầng sáng lầu các nhấp nháy opacity dịu 6s & mây trôi cực chậm 180s. */
-:root[data-motion="off"] .animate-lantern,
-:root[data-motion="off"] .animate-wheel-slow,
-:root[data-motion="off"] .animate-wheel-mid,
-:root[data-motion="off"] .animate-wheel-reverse,
-:root[data-motion="off"] .animate-wheel-inner,
-:root[data-motion="off"] .animate-star-twinkle,
-:root[data-motion="off"] .animate-dipper-star,
-:root[data-motion="off"] .animate-qi-particle,
-:root[data-motion="off"] .animate-cloud-drift,
-:root[data-motion="off"] .animate-cloud-drift-slow,
-:root[data-motion="off"] .animate-bagua-120s,
-:root[data-motion="off"] .animate-bagua-inner-160s,
-:root[data-motion="off"] .animate-bagua-outer-70s,
-:root[data-motion="off"] .animate-bagua-mid-50s-reverse,
-:root[data-motion="off"] .animate-bagua-inner-90s,
-:root[data-motion="off"] .animate-bagua-comet-20s,
-:root[data-motion="off"] .animate-bagua-glint-12s,
-:root[data-motion="off"] .animate-mist-far,
-:root[data-motion="off"] .animate-mist-mid,
-:root[data-motion="off"] .animate-mist-near,
-:root[data-motion="off"] .animate-crane-glide,
-:root[data-motion="off"] .animate-moonbeams-slow,
-:root[data-motion="off"] .animate-incense-smoke,
-:root[data-motion="off"] .animate-moving-pulse,
-:root[data-motion="off"] .animate-hex-ink,
-:root[data-motion="off"] .animate-hao-drawer,
-:root[data-motion="off"] .animate-seal-stamp,
-:root[data-motion="off"] .animate-sound-pulse {
-  animation: none !important;
-}
-
-:root[data-motion="off"] .animate-qi-particle,
-:root[data-motion="off"] .animate-bagua-comet-20s {
-  display: none !important;
-}
-
-:root[data-motion="off"] .animate-pavilion-glow {
-  animation: lantern-pavilion-glow-gentle 6s ease-in-out infinite !important;
-}
-
-:root[data-motion="off"] .animate-cloud-ribbon-90s,
-:root[data-motion="off"] .animate-cloud-ribbon-60s-reverse,
-:root[data-motion="off"] .animate-cloud-ribbon-75s-mobile,
-:root[data-motion="off"] .animate-cloud-ribbon-layer2 {
-  animation-duration: 180s !important;
-}
-
-:root[data-motion="off"] .sword-sheen::after {
-  display: none;
-}
-
-:root[data-motion="off"] .sword-sheen:hover {
-  transform: none;
-}
-
-:root[data-motion="off"] .jade-plaque-glow {
-  transition: none;
-}
-
-:root[data-motion="off"] .horizontal-scroll-unroll,
-:root[data-motion="off"] .reveal-section-box,
-:root[data-motion="off"] .ink-bloom-box,
-:root[data-motion="off"] .scroll-unroll-body {
-  transform: none !important;
-  opacity: 1 !important;
-  transition: none !important;
-}
-
-:root[data-motion="off"] .ink-bloom-active,
-:root[data-motion="off"] .animate-page-ink-sweep,
-:root[data-motion="off"] .animate-jade-beam,
-:root[data-motion="off"] .animate-talisman-gold,
-:root[data-motion="off"] .animate-formation-ignite {
-  animation: none !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-}
-
+/* Chế độ giảm chuyển động của hệ điều hành (prefers-reduced-motion: reduce):
+   - Mặc định vòng Bát Quái và hiệu ứng Hero LUÔN CHẠY; chỉ tạm dừng khi offscreen hoặc tab ẩn.
+   - Chỉ ảnh hưởng người dùng đã tự bật giảm chuyển động trong hệ điều hành. */
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="on"]) .animate-lantern,
-  :root:not([data-motion="on"]) .animate-wheel-slow,
-  :root:not([data-motion="on"]) .animate-wheel-mid,
-  :root:not([data-motion="on"]) .animate-wheel-reverse,
-  :root:not([data-motion="on"]) .animate-wheel-inner,
-  :root:not([data-motion="on"]) .animate-star-twinkle,
-  :root:not([data-motion="on"]) .animate-dipper-star,
-  :root:not([data-motion="on"]) .animate-qi-particle,
-  :root:not([data-motion="on"]) .animate-cloud-drift,
-  :root:not([data-motion="on"]) .animate-cloud-drift-slow,
-  :root:not([data-motion="on"]) .animate-bagua-120s,
-  :root:not([data-motion="on"]) .animate-bagua-inner-160s,
-  :root:not([data-motion="on"]) .animate-bagua-outer-70s,
-  :root:not([data-motion="on"]) .animate-bagua-mid-50s-reverse,
-  :root:not([data-motion="on"]) .animate-bagua-inner-90s,
-  :root:not([data-motion="on"]) .animate-bagua-comet-20s,
-  :root:not([data-motion="on"]) .animate-bagua-glint-12s,
-  :root:not([data-motion="on"]) .animate-mist-far,
-  :root:not([data-motion="on"]) .animate-mist-mid,
-  :root:not([data-motion="on"]) .animate-mist-near,
-  :root:not([data-motion="on"]) .animate-crane-glide,
-  :root:not([data-motion="on"]) .animate-moonbeams-slow,
-  :root:not([data-motion="on"]) .animate-incense-smoke,
-  :root:not([data-motion="on"]) .animate-moving-pulse,
-  :root:not([data-motion="on"]) .animate-hex-ink,
-  :root:not([data-motion="on"]) .animate-hao-drawer,
-  :root:not([data-motion="on"]) .animate-seal-stamp,
-  :root:not([data-motion="on"]) .animate-sound-pulse {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-lantern,
+  .animate-wheel-slow,
+  .animate-wheel-mid,
+  .animate-wheel-reverse,
+  .animate-wheel-inner,
+  .animate-star-twinkle,
+  .animate-dipper-star,
+  .animate-qi-particle,
+  .animate-cloud-drift,
+  .animate-cloud-drift-slow,
+  .animate-bagua-120s,
+  .animate-bagua-inner-160s,
+  .animate-bagua-outer-70s,
+  .animate-bagua-mid-50s-reverse,
+  .animate-bagua-inner-90s,
+  .animate-bagua-comet-20s,
+  .animate-bagua-glint-12s,
+  .animate-mist-far,
+  .animate-mist-mid,
+  .animate-mist-near,
+  .animate-crane-glide,
+  .animate-moonbeams-slow,
+  .animate-incense-smoke,
+  .animate-moving-pulse,
+  .animate-hex-ink,
+  .animate-hao-drawer,
+  .animate-seal-stamp,
+  .animate-sound-pulse {
     animation: none !important;
   }
 
-  :root:not([data-motion="on"]) .animate-qi-particle,
-  :root:not([data-motion="on"]) .animate-bagua-comet-20s {
+  .animate-qi-particle,
+  .animate-bagua-comet-20s {
     display: none !important;
   }
 
-  :root:not([data-motion="on"]) .animate-pavilion-glow {
+  .animate-pavilion-glow {
     animation: lantern-pavilion-glow-gentle 6s ease-in-out infinite !important;
   }
 
-  :root:not([data-motion="on"]) .animate-cloud-ribbon-90s,
-  :root:not([data-motion="on"]) .animate-cloud-ribbon-60s-reverse,
-  :root:not([data-motion="on"]) .animate-cloud-ribbon-75s-mobile,
-  :root:not([data-motion="on"]) .animate-cloud-ribbon-layer2 {
+  .animate-cloud-ribbon-90s,
+  .animate-cloud-ribbon-60s-reverse,
+  .animate-cloud-ribbon-75s-mobile,
+  .animate-cloud-ribbon-layer2 {
     animation-duration: 180s !important;
   }
 
-  :root:not([data-motion="on"]) .sword-sheen::after {
+  .sword-sheen::after {
     display: none;
   }
 
-  :root:not([data-motion="on"]) .sword-sheen:hover {
+  .sword-sheen:hover {
     transform: none;
   }
 
-  :root:not([data-motion="on"]) .jade-plaque-glow {
+  .jade-plaque-glow {
     transition: none;
   }
 
-  :root:not([data-motion="on"]) .horizontal-scroll-unroll,
-  :root:not([data-motion="on"]) .reveal-section-box,
-  :root:not([data-motion="on"]) .ink-bloom-box,
-  :root:not([data-motion="on"]) .scroll-unroll-body {
+  .horizontal-scroll-unroll,
+  .reveal-section-box,
+  .ink-bloom-box,
+  .scroll-unroll-body {
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;
   }
 
-  :root:not([data-motion="on"]) .ink-bloom-active,
-  :root:not([data-motion="on"]) .animate-page-ink-sweep,
-  :root:not([data-motion="on"]) .animate-jade-beam,
-  :root:not([data-motion="on"]) .animate-talisman-gold,
-  :root:not([data-motion="on"]) .animate-formation-ignite {
+  .ink-bloom-active,
+  .animate-page-ink-sweep,
+  .animate-jade-beam,
+  .animate-talisman-gold,
+  .animate-formation-ignite {
     animation: none !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;

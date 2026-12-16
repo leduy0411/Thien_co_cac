@@ -93,14 +93,14 @@ export function ZodiacCard({ zodiac, className = '' }: ZodiacCardProps) {
         </div>
       </div>
 
-      {/* Khối nội dung tách biệt hoàn toàn bên dưới khung ảnh */}
-      <div className="flex flex-col flex-1 justify-between gap-2 px-2.5 py-2.5 sm:px-3.5 sm:py-3.5">
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-1.5">
-            <h3 className="font-body text-xs sm:text-sm font-bold tracking-wide sm:tracking-wider uppercase text-jade whitespace-nowrap">
+      {/* Khối nội dung tách biệt hoàn toàn bên dưới khung ảnh (tối đa 3 cỡ chữ, thang 4/8px) */}
+      <div className="flex flex-col flex-1 justify-between gap-2 p-3 sm:p-4">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-heading text-sm sm:text-base font-bold tracking-wide uppercase text-moon group-hover:text-jade transition-colors duration-300 whitespace-nowrap">
               {titleLabel}
             </h3>
-            <span className="shrink-0 px-1.5 sm:px-2 py-0.5 rounded bg-surface-raised border border-jade/30 font-body text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase text-moon">
+            <span className="shrink-0 px-2 py-0.5 rounded-md bg-bg-deep/85 border border-jade/22 font-body text-xs font-medium tracking-wider uppercase text-jade/90">
               {elementShort}
             </span>
           </div>
@@ -110,11 +110,11 @@ export function ZodiacCard({ zodiac, className = '' }: ZodiacCardProps) {
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-1.5 border-t border-jade/20 pt-2 text-[10px] sm:text-xs font-body">
-          <span className="text-text-muted whitespace-nowrap">
+        <div className="flex items-center justify-between gap-2 border-t border-jade/14 pt-2 text-xs font-body">
+          <span className="text-text-muted tabular-figures whitespace-nowrap">
             {compactHours}
           </span>
-          <span className="font-semibold text-jade whitespace-nowrap group-hover:translate-x-0.5 transition-transform duration-300">
+          <span className="font-medium text-jade/90 group-hover:text-jade whitespace-nowrap group-hover:translate-x-0.5 transition-all duration-300">
             Xem chi tiết →
           </span>
         </div>

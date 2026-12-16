@@ -69,11 +69,11 @@ export function ScrollUnrollCard({
       {/* Thanh trục gỗ tối phía trên kèm đầu núm ngọc bích */}
       <div
         aria-hidden="true"
-        className="relative mx-0.5 h-3.5 rounded-full bg-gradient-to-b from-[#1e2633] via-[#101622] to-[#070b14] border border-jade/35 shadow-[0_3px_10px_rgba(5,8,15,0.75)] flex items-center justify-between px-1.5"
+        className="relative mx-1 h-4 rounded-full bg-gradient-to-b from-[#1e2633] via-[#101622] to-[#070b14] border border-jade/25 shadow-[0_4px_12px_rgba(5,8,15,0.72)] flex items-center justify-between px-2"
       >
-        <span className="w-3 h-2 rounded-full bg-gradient-to-r from-jade-deep to-jade/80 shadow-[0_0_6px_rgba(111,211,193,0.4)]" />
-        <span className="h-px flex-1 mx-3 bg-gradient-to-r from-transparent via-jade/35 to-transparent" />
-        <span className="w-3 h-2 rounded-full bg-gradient-to-l from-jade-deep to-jade/80 shadow-[0_0_6px_rgba(111,211,193,0.4)]" />
+        <span className="w-3 h-2 rounded-full bg-gradient-to-r from-jade-deep to-jade/75" />
+        <span className="h-px flex-1 mx-3 bg-gradient-to-r from-transparent via-jade/28 to-transparent" />
+        <span className="w-3 h-2 rounded-full bg-gradient-to-l from-jade-deep to-jade/75" />
       </div>
 
       {/* Thân cuộn trục mở dần theo chiều dọc (scaleY + opacity, 600ms) */}
@@ -86,7 +86,7 @@ export function ScrollUnrollCard({
           transitionDuration: '600ms',
           transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className="scroll-unroll-body ink-card mx-2 px-5 py-5 sm:px-7 sm:py-7 will-change-transform"
+        className="scroll-unroll-body ink-card mx-2 px-5 py-6 sm:px-8 sm:py-8 will-change-transform"
       >
         <div className="relative z-[3]">{children}</div>
       </div>
@@ -94,11 +94,11 @@ export function ScrollUnrollCard({
       {/* Thanh trục gỗ tối phía dưới */}
       <div
         aria-hidden="true"
-        className="relative mx-0.5 h-3.5 rounded-full bg-gradient-to-b from-[#1e2633] via-[#101622] to-[#070b14] border border-jade/35 shadow-[0_4px_12px_rgba(5,8,15,0.8)] flex items-center justify-between px-1.5"
+        className="relative mx-1 h-4 rounded-full bg-gradient-to-b from-[#1e2633] via-[#101622] to-[#070b14] border border-jade/25 shadow-[0_4px_12px_rgba(5,8,15,0.78)] flex items-center justify-between px-2"
       >
-        <span className="w-3 h-2 rounded-full bg-gradient-to-r from-jade-deep to-jade/80 shadow-[0_0_6px_rgba(111,211,193,0.4)]" />
-        <span className="h-px flex-1 mx-3 bg-gradient-to-r from-transparent via-jade/35 to-transparent" />
-        <span className="w-3 h-2 rounded-full bg-gradient-to-l from-jade-deep to-jade/80 shadow-[0_0_6px_rgba(111,211,193,0.4)]" />
+        <span className="w-3 h-2 rounded-full bg-gradient-to-r from-jade-deep to-jade/75" />
+        <span className="h-px flex-1 mx-3 bg-gradient-to-r from-transparent via-jade/28 to-transparent" />
+        <span className="w-3 h-2 rounded-full bg-gradient-to-l from-jade-deep to-jade/75" />
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ export function RevealSection({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 60) {
+    if (rect.top <= window.innerHeight + 80) {
       const frame = window.requestAnimationFrame(revealNow);
       return () => window.cancelAnimationFrame(frame);
     }
@@ -58,14 +58,14 @@ export function RevealSection({
           observer.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+      { threshold: 0.01, rootMargin: '100px 0px 100px 0px' }
     );
 
     observer.observe(el);
 
     const onScrollFallback = () => {
       const r = el.getBoundingClientRect();
-      if (r.top <= window.innerHeight + 80) {
+      if (r.top <= window.innerHeight + 100) {
         trigger();
         observer.disconnect();
         window.removeEventListener('scroll', onScrollFallback);
@@ -73,9 +73,18 @@ export function RevealSection({
     };
     window.addEventListener('scroll', onScrollFallback, { passive: true });
 
+    // An toàn tuyệt đối: nếu trình duyệt không phát sự kiện observer sau thời gian chờ, vẫn hiện nội dung
+    const safetyTimer = window.setTimeout(() => {
+      if (el.getBoundingClientRect().top <= window.innerHeight * 1.6) {
+        trigger();
+        observer.disconnect();
+      }
+    }, 1500);
+
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScrollFallback);
+      window.clearTimeout(safetyTimer);
     };
   }, []);
 

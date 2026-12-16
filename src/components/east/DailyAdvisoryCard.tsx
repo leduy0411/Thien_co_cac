@@ -30,17 +30,17 @@ const HARMONY_BADGE_STYLE = {
   'rat-thuan': {
     badge: 'Rất thuận lợi',
     sealSub: 'ĐẠI THUẬN',
-    className: 'border-[#8fc1a9] bg-[#8fc1a9]/15 text-[#b8e2cd]',
+    className: 'border-jade/55 bg-jade-deep/35 text-jade',
   },
   'binh-hoa': {
     badge: 'Bình hòa ổn định',
     sealSub: 'BÌNH HÒA',
-    className: 'border-metal bg-metal/15 text-surface-text',
+    className: 'border-jade/30 bg-surface-raised/85 text-moon',
   },
   'can-than-trong': {
     badge: 'Cần thận trọng',
     sealSub: 'THẬN TRỌNG',
-    className: 'border-accent-primary bg-accent-primary/20 text-accent-text',
+    className: 'border-cinnabar-text/45 bg-cinnabar/18 text-cinnabar-text',
   },
 } as const;
 
@@ -87,29 +87,29 @@ export function DailyAdvisoryCard({
         className="space-y-6"
       >
         {/* Đầu thẻ: Tiêu đề + Ô chọn ngày xem ở góc trên */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-metal/35 pb-5">
-          <div className="space-y-1.5">
-            <p className="text-xs uppercase tracking-[0.2em] text-metal font-medium">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-jade/18 pb-6">
+          <div className="space-y-2">
+            <p className="tcc-eyebrow">
               Ứng Dụng Hành Sự Theo Ngày · Đối Chiếu Riêng Với Lá Số Đang Xem
             </p>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-surface-text">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-moon">
                 Nên Làm &amp; Kiêng Kỵ Ngày Xem
               </h2>
               <span
-                className={`px-3 py-1 rounded border text-xs font-semibold ${badgeMeta.className}`}
+                className={`px-3 py-1 rounded-full border text-xs font-semibold ${badgeMeta.className}`}
               >
                 {badgeMeta.badge}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-text-muted">
-              Hồ sơ đối chiếu: <strong className="text-surface-text">{subject.subjectLabel}</strong>
+              Hồ sơ đối chiếu: <strong className="text-moon">{subject.subjectLabel}</strong>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <label className="flex items-center gap-2 rounded border border-metal/55 bg-bg px-3 py-1.5">
-              <Calendar className="w-4 h-4 text-metal shrink-0" aria-hidden="true" />
+            <label className="flex items-center gap-2 rounded-lg border border-jade/24 bg-bg-deep/90 px-3 py-2 focus-within:border-jade/75 transition-colors">
+              <Calendar className="w-4 h-4 text-jade shrink-0" aria-hidden="true" />
               <span className="text-xs text-text-muted whitespace-nowrap">
                 Chọn ngày xem:
               </span>
@@ -120,7 +120,7 @@ export function DailyAdvisoryCard({
                 aria-label="Chọn ngày để xem việc nên làm và kiêng kỵ"
                 value={activeIso}
                 onChange={(e) => setSelectedIsoOverride(e.target.value)}
-                className="touch-target bg-transparent text-xs sm:text-sm text-surface-text font-medium focus:outline-none"
+                className="touch-target bg-transparent text-xs sm:text-sm text-moon font-medium tabular-figures focus:outline-none"
               />
             </label>
 
@@ -128,7 +128,7 @@ export function DailyAdvisoryCard({
               <button
                 type="button"
                 onClick={() => setSelectedIsoOverride(null)}
-                className="touch-target px-3 py-1.5 rounded border border-metal/45 bg-bg text-xs text-metal hover:border-metal cursor-pointer"
+                className="tcc-btn-secondary touch-target px-3 py-2 text-xs text-jade cursor-pointer"
               >
                 Về hôm nay
               </button>
@@ -139,63 +139,63 @@ export function DailyAdvisoryCard({
         </div>
 
         {/* Tóm tắt thông tin Lịch Pháp của ngày đang xem */}
-        <div className="rounded border border-metal/40 bg-bg p-4 space-y-3">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-metal/20 pb-3">
+        <div className="tcc-subcard p-4 sm:p-6 space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs border-b border-jade/14 pb-4 tabular-figures">
             <div>
               <span className="text-text-muted block">Ngày Dương / Âm lịch</span>
-              <strong className="text-surface-text font-semibold">
+              <strong className="text-moon font-semibold">
                 {formatIsoSolarDate(advisory.solarDate).split('-').reverse().join('/')} · Âm{' '}
                 {advisory.lunarDateFormatted}
               </strong>
             </div>
             <div>
               <span className="text-text-muted block">Can Chi &amp; Nạp Âm Ngày</span>
-              <strong className="text-surface-text font-semibold">
+              <strong className="text-moon font-semibold">
                 {advisory.dayPillar.name} ({advisory.dayNapAmName})
               </strong>
             </div>
             <div>
               <span className="text-text-muted block">Thập Nhị Kiến Trừ</span>
-              <strong className="text-metal font-semibold">
+              <strong className="text-jade font-semibold">
                 {advisory.truc.name}
               </strong>
             </div>
             <div>
               <span className="text-text-muted block">Tương Tác Với Bạn</span>
-              <strong className="text-surface-text font-semibold">
+              <strong className="text-moon font-semibold">
                 {advisory.chiRelation.label}
               </strong>
             </div>
           </div>
 
           <div className="space-y-1">
-            <h3 className="font-heading text-lg font-bold text-metal">
+            <h3 className="font-heading text-lg font-bold text-jade">
               {advisory.harmonyTitle} · {advisory.elementRelationLabel}
             </h3>
-            <p className="text-xs sm:text-sm text-surface-text leading-relaxed">
+            <p className="text-xs sm:text-sm text-moon/92 leading-relaxed">
               {advisory.harmonyRationale}
             </p>
           </div>
         </div>
 
-        {/* Hai cột Cổ phong: NÊN LÀM (Ngọc / Vàng đồng) & KIÊNG KỴ (Đỏ chu sa) */}
+        {/* Hai cột Dạ Tiên Giới: NÊN LÀM (Ngọc lam) & KIÊNG KỴ (Đỏ chu sa) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Cột Nên làm */}
-          <div className="rounded border border-[#8fc1a9]/55 bg-bg p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-[#8fc1a9]/25 pb-2.5">
-              <h3 className="font-heading text-xl font-bold text-[#b8e2cd] inline-flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#8fc1a9] shrink-0" aria-hidden="true" />
+          <div className="rounded-xl border border-jade/28 bg-jade-deep/10 p-4 sm:p-6 space-y-3">
+            <div className="flex items-center justify-between gap-2 border-b border-jade/18 pb-3">
+              <h3 className="font-heading text-xl font-bold text-jade inline-flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-jade shrink-0" aria-hidden="true" />
                 <span>Việc Nên Làm Trong Ngày</span>
               </h3>
-              <span className="px-2 py-0.5 rounded-xs border border-metal/60 bg-metal/15 text-[11px] font-semibold text-metal">
+              <span className="px-3 py-0.5 rounded-full border border-jade/40 bg-jade-deep/35 text-xs font-semibold text-jade">
                 Thuận Khí
               </span>
             </div>
 
-            <ul className="space-y-2.5 text-xs sm:text-sm text-surface-text leading-relaxed">
+            <ul className="space-y-3 text-sm text-moon/92 leading-relaxed">
               {advisory.shouldDoList.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#8fc1a9] shrink-0" />
+                <li key={idx} className="flex items-start gap-3">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-jade shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -203,21 +203,21 @@ export function DailyAdvisoryCard({
           </div>
 
           {/* Cột Kiêng kỵ */}
-          <div className="rounded border border-accent-primary/75 bg-bg p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-accent-primary/30 pb-2.5">
-              <h3 className="font-heading text-xl font-bold text-accent-text inline-flex items-center gap-2">
-                <ShieldAlert className="w-5 h-5 text-accent-text shrink-0" aria-hidden="true" />
+          <div className="rounded-xl border border-cinnabar-text/28 bg-cinnabar/8 p-4 sm:p-6 space-y-3">
+            <div className="flex items-center justify-between gap-2 border-b border-cinnabar-text/18 pb-3">
+              <h3 className="font-heading text-xl font-bold text-cinnabar-text inline-flex items-center gap-2">
+                <ShieldAlert className="w-5 h-5 text-cinnabar-text shrink-0" aria-hidden="true" />
                 <span>Điều Kiêng Kỵ &amp; Cần Tránh</span>
               </h3>
-              <span className="px-2 py-0.5 rounded-xs bg-accent-primary text-on-accent-primary text-[11px] font-semibold">
+              <span className="px-3 py-0.5 rounded-full border border-cinnabar-text/45 bg-cinnabar/22 text-cinnabar-text text-xs font-semibold">
                 Tiết Chế
               </span>
             </div>
 
-            <ul className="space-y-2.5 text-xs sm:text-sm text-surface-text leading-relaxed">
+            <ul className="space-y-3 text-sm text-moon/92 leading-relaxed">
               {advisory.shouldAvoidList.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-text shrink-0" />
+                <li key={idx} className="flex items-start gap-3">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-cinnabar-text shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -226,68 +226,68 @@ export function DailyAdvisoryCard({
         </div>
 
         {/* Mẹo hóa giải & Khung Giờ Hoàng Đạo trợ vận */}
-        <div className="rounded border border-metal/45 bg-bg p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-metal/25 pb-2.5">
-            <h3 className="font-heading text-lg sm:text-xl font-bold text-metal inline-flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-metal shrink-0" aria-hidden="true" />
+        <div className="tcc-subcard p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jade/14 pb-3">
+            <h3 className="font-heading text-lg sm:text-xl font-bold text-jade inline-flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-jade shrink-0" aria-hidden="true" />
               <span>Mẹo Hóa Giải Nhẹ Nhàng &amp; Điều Hòa Năng Lượng ({advisory.remedy.elementName})</span>
             </h3>
             <span className="text-xs text-text-muted inline-flex items-center gap-1">
-              <Compass className="w-3.5 h-3.5 text-metal" aria-hidden="true" />
+              <Compass className="w-3.5 h-3.5 text-jade" aria-hidden="true" />
               <span>{advisory.remedy.direction}</span>
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-            <div className="rounded border border-metal/25 bg-bg-elevated p-3 space-y-1">
-              <span className="text-xs uppercase tracking-wider text-metal font-medium">
+            <div className="rounded-lg border border-jade/14 bg-surface/85 p-4 space-y-1">
+              <span className="text-xs uppercase tracking-[0.12em] text-jade/90 font-medium">
                 Sắc Phục Trợ Vận
               </span>
-              <p className="text-surface-text leading-relaxed">
+              <p className="text-moon/92 leading-relaxed">
                 {advisory.remedy.colors}
               </p>
             </div>
 
-            <div className="rounded border border-metal/25 bg-bg-elevated p-3 space-y-1">
-              <span className="text-xs uppercase tracking-wider text-metal font-medium">
+            <div className="rounded-lg border border-jade/14 bg-surface/85 p-4 space-y-1">
+              <span className="text-xs uppercase tracking-[0.12em] text-jade/90 font-medium">
                 Hướng Thuận &amp; Khung Giờ Đẹp
               </span>
-              <p className="text-surface-text leading-relaxed">
+              <p className="text-moon/92 leading-relaxed">
                 Xuất hành / xoay hướng ngồi về <strong>{advisory.remedy.direction}</strong>. Giờ hợp tuổi:{' '}
-                <strong>{advisory.remedy.bestHoursText}</strong>.
+                <strong className="tabular-figures">{advisory.remedy.bestHoursText}</strong>.
               </p>
             </div>
 
-            <div className="rounded border border-metal/25 bg-bg-elevated p-3 space-y-1">
-              <span className="text-xs uppercase tracking-wider text-metal font-medium">
+            <div className="rounded-lg border border-jade/14 bg-surface/85 p-4 space-y-1">
+              <span className="text-xs uppercase tracking-[0.12em] text-jade/90 font-medium">
                 Thói Quen Giữ Khí
               </span>
-              <p className="text-surface-text leading-relaxed">
+              <p className="text-moon/92 leading-relaxed">
                 {advisory.remedy.habit}
               </p>
             </div>
           </div>
 
           {/* Dải 6 Giờ Hoàng Đạo trong ngày */}
-          <div className="space-y-1.5 pt-1">
+          <div className="space-y-2 pt-1">
             <p className="text-xs text-text-muted">
-              Sáu khung Giờ Hoàng Đạo trong ngày {advisory.dayPillar.name} (viền đồng sáng là giờ không xung tuổi của bạn):
+              Sáu khung Giờ Hoàng Đạo trong ngày {advisory.dayPillar.name} (viền ngọc sáng là giờ không xung tuổi của bạn):
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
               {advisory.auspiciousHours.map((slot) => (
                 <div
                   key={slot.chiIndex}
-                  className={`rounded border px-2.5 py-2 text-center ${
+                  className={`rounded-lg border px-3 py-2 text-center transition-colors ${
                     slot.isTopPick
-                      ? 'border-metal/70 bg-bg-elevated'
-                      : 'border-metal/25 bg-bg opacity-70'
+                      ? 'border-jade/55 bg-surface-raised/85'
+                      : 'border-jade/14 bg-bg/70 opacity-70'
                   }`}
                 >
-                  <p className="font-heading text-sm font-bold text-surface-text">
+                  <p className="font-heading text-sm font-bold text-moon">
                     Giờ {slot.chiName}
                   </p>
-                  <p className="text-[11px] text-metal">{slot.starName}</p>
-                  <p className="text-[11px] text-text-muted">{slot.range}</p>
+                  <p className="text-xs text-jade/90">{slot.starName}</p>
+                  <p className="text-xs text-text-muted tabular-figures">{slot.range}</p>
                 </div>
               ))}
             </div>

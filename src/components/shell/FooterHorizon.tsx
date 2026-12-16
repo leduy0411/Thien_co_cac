@@ -72,10 +72,9 @@ export function FooterHorizon() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const pref = document.documentElement.dataset.motion;
     const osReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Bật giảm chuyển động: giữ nguyên câu mặc định, không chuyển động đổi câu
-    if (pref === 'off' || (pref !== 'on' && osReduced)) {
+    // Bật giảm chuyển động của hệ điều hành: giữ nguyên câu mặc định
+    if (osReduced) {
       return;
     }
 
